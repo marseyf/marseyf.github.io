@@ -145,10 +145,14 @@ def render_homepage(site, papers):
         title, separator, subtitle = talk['title'].partition(': ')
         subtitle = subtitle[:1].upper() + subtitle[1:] if separator else ''
         media = ''.join(f'<a href="{link(talk[key])}">{label} {icon("arrow-up-right")}</a>' for key, label in [('slides', 'Slides'), ('video', 'Recording')] if talk.get(key))
+        session_link = f'<a href="{link(talk["url"])}">View session {icon("arrow-up-right")}</a>'
+        if talk.get('workflow_guide'):
+            guide_link = f'<a href="{link(talk["workflow_guide"])}">Read the workflow guide {icon("arrow-right")}</a>'
+            session_link = f'<div class="h-session-links">{session_link}{guide_link}</div>'
         talk_card = f'''<article class="h-talk-card"><p class="h-eyebrow">{talk_status} · <time datetime="{e(talk['date'])}">{date.fromisoformat(talk['date']):%d %b %Y}</time></p>
         <h4>{e(title)}</h4>{f'<p class="h-talk-subtitle">{e(subtitle)}</p>' if subtitle else ''}
         <p class="h-talk-place">{e(talk['event'])}<br>{e(talk['location'])}</p>
-        <div class="h-talk-links"><a href="{link(talk['url'])}">View session {icon('arrow-up-right')}</a>{media}<a href="outreach.html">Presentations &amp; resources {icon('arrow-up-right')}</a></div></article>'''
+        <div class="h-talk-links">{session_link}{media}<a href="outreach.html">Presentations &amp; resources {icon('arrow-up-right')}</a></div></article>'''
     topics = ''.join(f'<li><span aria-hidden="true">{i:02}</span>{e(topic)}</li>' for i, topic in enumerate(note['topics'], 1))
     markup += f'''<section class="h-screen h-outreach" id="talks" aria-labelledby="talks-title" data-nav="talks">
       <div class="h-section-body h-container">{heading('Talks & research notes', 'Presentations and explanations of my research.', 'talks-title')}

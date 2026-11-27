@@ -179,6 +179,7 @@ body.slate-homepage .h-note-card h4 a { color: var(--h-heading); }
 body.slate-homepage :is(.h-talk-subtitle, .h-note-subtitle) { font-size: var(--h-body-size); margin-top: 12px; line-height: 1.6; }
 body.slate-homepage .h-talk-place { margin-top: clamp(20px, 3svh, 36px); }
 body.slate-homepage .h-talk-links { border-top: 1px solid var(--h-rule); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 24px; padding-top: 15px; }
+body.slate-homepage .h-session-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 body.slate-homepage :is(.h-talk-links a, .h-text-link) { display: inline-flex; gap: 12px; align-items: center; min-height: 36px; font-size: var(--h-control); }
 body.slate-homepage .h-note-card { padding-top: 20px; }
 body.slate-homepage .h-note-subtitle + p { margin-top: 20px; }
