@@ -1,5 +1,9 @@
 freeze: true
+navbar: false
+body-classes: research-note
 format:
   html:
     toc: true
     code-fold: true
+    css: /assets/homepage.css
+    include-before-body: ../../_generated/note-header.html

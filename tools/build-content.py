@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from homepage import render_homepage
+from homepage import render_homepage, render_masthead
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_generated"
@@ -113,6 +113,7 @@ note_link = 'posts/diffusion-models-medical-image-synthesis/'
 note_card = f'<article class="note-feature"><p class="eyebrow">Research notes / Foundations</p><h3><a href="{note_link}">From noise to anatomy</a></h3><p>Diffusion models for medical image synthesis: denoising, conditioning, latent spaces, and evaluation.</p><a class="text-link" href="{note_link}">Read the article {icon("arrow-up-right")}</a></article>'
 
 write('home', render_homepage(site, papers))
+write('note-header', render_masthead(profile, '../../index.html'))
 
 write('news', '<div class="news-archive">' + news_list() + '</div>')
 write('outreach', f'<section class="talks-section"><h2>Talks &amp; presentations</h2>{talk_list()}</section><section class="outreach-resources"><h2>Explainers</h2>{note_card}</section>')

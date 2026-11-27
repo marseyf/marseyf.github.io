@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="385" viewBox="0 0 840 385" role="img" aria-labelledby="title desc">
+  <title id="title">One task, two independent development paths</title>
+  <desc id="desc">Both agents develop models on 300 subjects with subject-grouped cross-validation. One explores nnU-Net and custom architectures. The other ensembles two nnU-Net configurations. Both are evaluated on the same 60 held-out subjects.</desc>
+  <rect x="1" y="1" width="838" height="383" rx="10" fill="#f4f7f7" stroke="#bdcbce"/>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <text x="420" y="44" font-size="25" font-weight="600" fill="#18343e">300 development subjects</text>
+    <text x="420" y="72" font-size="17" fill="#435d64">One specification · subject-grouped cross-validation</text>
+    <g fill="none" stroke="#839ba0" stroke-width="2">
+      <path d="M420 88v18H225v26M420 106h195v26"/>
+      <path d="M225 226v22h195m195-22v22H420v25"/>
+    </g>
+    <circle cx="225" cy="132" r="4" fill="#218289"/>
+    <circle cx="615" cy="132" r="4" fill="#b16333"/>
+    <text x="225" y="164" fill="#12686d" font-size="20" font-weight="600">Agent A</text>
+    <text x="615" y="164" fill="#975024" font-size="20" font-weight="600">Agent B</text>
+    <g fill="#27444b" font-size="18">
+      <text x="225" y="194">2D and 3D nnU-Net</text>
+      <text x="225" y="217">and custom architectures</text>
+      <text x="615" y="194">Two nnU-Net configurations</text>
+      <text x="615" y="217">and an ensemble</text>
+    </g>
+    <rect x="105" y="274" width="630" height="84" rx="6" fill="#213f48"/>
+    <text x="420" y="310" fill="#fff" font-size="24" font-weight="600">60 held-out subjects</text>
+    <text x="420" y="338" fill="#d2e1e3" font-size="17">Same cases · overlap and boundary distance by structure</text>
+  </g>
+</svg>

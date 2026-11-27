@@ -1,0 +1,65 @@
+---
+title: "Agentic AI in research"
+description: "Two examples from my HeKKSaGOn talk show how to give an agent a research question, examine the experiment it runs, and judge the evidence it returns."
+author: "Marvin Seyfarth"
+date: "2026-11-27"
+categories: [agentic-ai, research-workflows, medical-imaging]
+draft: false
+bibliography: references.bib
+format:
+  html:
+    toc: true
+    number-sections: false
+---
+
+## The question
+
+Suppose I give two coding agents the same cardiac MRI scans and ask each to build a segmentation pipeline. One tries several network architectures. The other spends its time tuning two configurations of an established method. How would I decide whether either agent had done a good job?
+
+In my HeKKSaGOn talk I used two examples to explore this question. In the first, we could compare the agents’ predictions against expert annotations on a held-out group of patients. In the second, I asked an agent to take an open question from a statistics paper, propose a solution and try to find circumstances in which it would fail. Both agents could write and run code. The evidence I needed in order to trust their work was quite different.
+
+::: {.callout-tip title="Key takeaways"}
+- Give the agent a question and decide in advance what result you will inspect.
+- Keep the final evaluation independent of the choices the agent makes during development.
+- Ask for the code, the comparison and an example where the approach struggles. Each helps you check a different part of the answer.
+:::
+
+## What makes the workflow agentic?
+
+In a research workflow, an agent can choose a next action based on what it observes. It might read a paper, write a script, run it, inspect an error and revise the script. Its working record lets it pick up from an earlier result. The scope of that loop is something the researcher sets. For the MRI experiment, for example, the agent could choose a model and a training recipe. We specified the anatomy, the data split and how to evaluate its predictions.
+
+This division matters whenever a decision is easy to change during development. If the agent can look at its final test score after each attempt, the test cases start to influence the model it chooses. A development set gives the agent somewhere to learn from mistakes while preserving an independent comparison at the end.
+
+## Two agents, one segmentation task
+
+We used cardiac MRI from the M&Ms-2 challenge. The task was to outline the left ventricular cavity, left ventricular myocardium and right ventricular cavity at two points in the cardiac cycle, end-diastole and end-systole. The agents received a short specification covering the label definitions, subject-grouped cross-validation and GPU constraints. We reorganized and renamed the files to obscure the benchmark identity. We used 300 subjects for development and reserved 60 subjects, or 120 phase volumes, for the final evaluation. Keeping both phases of each person together prevented one phase from entering training while the other served as validation. [@mnms2; @seyfarth2026agents]
+
+![Both agents received the same task and development cases. Their chosen models were evaluated on the same 60 held-out subjects.](assets/segmentation-comparison.svg){#fig-agent-comparison fig-alt="A common development set of 300 subjects branches into two independent agent strategies and rejoins at a shared evaluation on 60 held-out subjects."}
+
+One agent explored two- and three-dimensional nnU-Net models alongside custom architectures. The other built its solution around two nnU-Net configurations and an ensemble. Using nnU-Net gave each agent a method with an established procedure for adapting training to a dataset. The differences between the approaches are visible in their choices of candidates and how they combined them. [@isensee2021nnu]
+
+We compared the resulting masks on the same test cases. Dice measures the overlap between a predicted region and its reference. The 95th-percentile Hausdorff distance, or HD95, measures how far apart their boundaries are toward the upper end of the surface-distance distribution. A reasonably high Dice can coexist with a misplaced stretch of boundary. We therefore looked at both measures by structure and patient.
+
+The agents’ strategies produced broadly similar ranges of scores in this comparison. The left ventricular myocardium generally had lower Dice than the left ventricular cavity. That pattern gives me a concrete place to look next. I would start with the myocardium contours in the cases where predictions diverged and ask which decisions in the pipeline could explain the difference.
+
+## An open question from a statistics paper
+
+Horiguchi and colleagues describe how to design and analyse a randomized trial using **average hazard**, a measure of the event rate over a specified time window. One question in their discussion is whether investigators could update the required sample size during a trial using pooled, blinded information. This makes a useful assignment for an agent because the proposed extension can be traced to a particular passage, and its behaviour under stated assumptions can be studied through simulation. [@horiguchi2026average]
+
+For the talk, I asked the agent to select a question from the paper, implement a proposed solution and test its weaknesses. It chose blinded sample-size re-estimation. Its prototype allowed one look at pooled data, updated an estimate of variability and recommended a sample size subject to a cap. The intended treatment effect and the final test stayed fixed. Because the data were pooled, the rule could estimate variability while the treatment-group difference remained hidden.
+
+The agent ran simulations under several scenarios. In its example with a weaker true treatment effect, the estimated probability of detecting that effect moved from about 39% with the fixed design to 40% with the proposed update. The result made a limitation of the rule easy to discuss. A blinded look at variability gave the rule little information about how much weaker the underlying treatment effect had become.
+
+Those figures came from the agent’s demonstration. An independent statistical validation remains open. A reviewer could start by recreating one scenario from the original paper, checking the implementation against it, and then examining the false-positive rate and power of the proposed rule across fresh simulations. The original paper and the proposed extension each need their own evidence.
+
+## What I ask to see afterward
+
+| When I ask… | I want to inspect… |
+|---|---|
+| Which segmentation approach worked better? | Predictions from both approaches on the same patients, the metric definitions, and the individual cases behind the summary. |
+| Does the statistical proposal behave as intended? | The published starting point, assumptions, simulation code, and results under a null effect as well as an effect worth detecting. |
+| What should we try next? | One unresolved question, the observation that raised it, and a comparison that could change our interpretation. |
+
+For either project I can delegate the implementation, rerun a comparison and inspect the output myself. A table of paired results or a short script that exposes an assumption often tells me more about the next experiment than a polished summary. My [research workflow guide](../../projects/ai-empowered-scientist/index.qmd) shows how I organize this work across project sessions and my literature wiki.
+
+## References

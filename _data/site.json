@@ -97,6 +97,10 @@
         "Evaluating synthetic data"
       ],
       "url": "posts/diffusion-models-medical-image-synthesis/"
-    }
+    },
+    "further_notes": [
+      {"title": "Multimodal AI in medical imaging", "url": "posts/multimodal-ai-in-medical-imaging/"},
+      {"title": "Agentic AI in research", "url": "posts/agentic-ai-in-research/"}
+    ]
   }
 }

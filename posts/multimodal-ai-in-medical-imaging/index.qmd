@@ -1,0 +1,71 @@
+---
+title: "Multimodal AI in medical imaging"
+description: "How models connect images, reports and patient measurements, and how their training objectives change what we can ask them to do."
+author: "Marvin Seyfarth"
+date: "2026-11-27"
+categories: [medical-imaging, multimodal-learning, generative-models]
+draft: false
+bibliography: references.bib
+format:
+  html:
+    toc: true
+    number-sections: false
+---
+
+## The question
+
+Imagine you have a collection of chest X-rays and their reports. What could a model learn from these pairs? You might want to find a report that describes a new image, generate an image from a description, or draft the findings for a new examination. The training examples could look very similar in all three cases. The model needs a different learning objective for each.
+
+In my lecture on multimodal generative AI, I use this distinction to read model architectures. I first ask what the model receives, what it must produce, and what counts as a correct answer. Those questions also help explain why a cardiac MRI model can learn from patient measurements during training and still be useful when only an image is available.
+
+::: {.callout-tip title="Key takeaways"}
+- **Match.** An image encoder and a text encoder can learn a common space where a similarity score ranks possible matches.
+- **Generate.** A report can guide an image generator. In the other direction, image features can guide a language model as it writes a report.
+- **Predict.** Images, measurements and notes can contribute to a single prediction. The question is how much each input helps on the intended task.
+:::
+
+## Matching images and text
+
+An encoder maps an input to numbers called an *embedding*. In CLIP, one encoder takes images and another takes text. During training, a batch contains paired images and captions. Each image embedding is compared with every text embedding in the batch. The model learns to rank the recorded caption highly for its image and the recorded image highly for its caption. After training, a user can encode a query once and rank the stored embeddings by similarity [@radford2021clip].
+
+![A batch of three image–text pairs. The diagonal contains the recorded pairs. Each row ranks texts for one image and each column ranks images for one text. Scores are illustrative, from the lecture exercise.](assets/matching-matrix.png){#fig-matching fig-alt="Three-by-three similarity matrix. The rows are images A, B and C, the columns texts A, B and C. Diagonal scores are 0.81, 0.77 and 0.86. Read a row to retrieve texts and a column to retrieve images."}
+
+In @fig-matching, image B gives texts A, B and C scores of 0.22, 0.77 and 0.28. Text B ranks first. Read down column B and image B again ranks first. This small exercise exposes an assumption in the training signal. Two studies in the same batch might both have reports describing normal findings. They came from different examinations, yet each report could be a reasonable description of either image. Evaluation should therefore specify whether success means finding the paired study or retrieving clinically similar content.
+
+## What counts as a modality?
+
+A modality might be a scan, a report, a sequence of measurements or a table of patient factors. They contain information at different scales. An image contains spatial detail. A patient-level measurement can describe the whole examination without saying which pixels account for it. An encoder can retain one vector per image patch when spatial detail matters, or produce one vector for comparing entire examinations.
+
+ViTa illustrates another use of paired inputs. Its developers first trained an encoder to reconstruct masked cardiac MRI content, then aligned imaging features with patient-level tabular information. They assessed the learned representation on tasks including phenotype prediction, disease classification and segmentation. This gives the table a specific role. It helps shape the image features during pretraining, and the image encoder can subsequently be reused for an image-based task [@zhang2025vita].
+
+## Generating one modality from another
+
+For **text-to-image generation**, the model learns a distribution of images given a description. In RoentGen, encoded text guides a denoiser operating in a compressed representation of a chest X-ray. A decoder converts that representation back to pixels. Repeating the process with a new noise sample can produce a different image for the same description. This matters because a report may specify the finding and its side while leaving many details of the anatomy open [@bluethgen2025roentgen].
+
+A segmentation map supplies another kind of condition. In our VolDiT work, a control adapter turns a three-dimensional mask into features that guide a diffusion transformer during volume generation. The requested anatomy now has a position and extent. This makes it possible to compare the requested mask against the anatomy recovered from the generated volume. Image quality and anatomical agreement answer separate questions [@seyfarth2026voldit].
+
+For **image-to-text generation**, the output changes from pixels to words. MAIRA-2 encodes chest X-rays and maps their features into a language model. With the images and reporting context available, the model predicts a report one token at a time. In its grounded reporting task, an individual finding can also carry a location. A reviewer can then ask whether the finding is present, whether the text describes it accurately and whether the indicated region supports it [@bannur2024maira].
+
+## Combining inputs for a prediction
+
+Sometimes the desired output is a single value. In the HAIM framework, different feature extractors process clinical images, text, tabular data and time series. The resulting features feed a predictive model. This is one form of *fusion*, in which information from several modalities enters a common decision. A different design could combine predictions from separate models or let features from the modalities interact earlier [@soenksen2022haim].
+
+For a proposed study, I would define the moment of prediction before choosing the fusion method. Which measurements and reports already exist at that time? If a report documents the outcome itself, giving it to the model answers a much easier question. I would then compare the combined model with each single-input model on the same held-out patients and repeat the comparison when an input is missing. This shows where the additional modality earned its place.
+
+## Choosing the evaluation
+
+| What the model produces | A question I would test |
+|---|---|
+| A ranked list of reports | Where does the paired report rank? Are other high-ranking reports also relevant to the query? |
+| A synthetic image | If I change one condition and hold the starting noise fixed, does the requested feature change in the image? |
+| A generated report | Which findings are correct, missing or unsupported? For a grounded report, does each reported location agree with the image? |
+| A predicted outcome | What does the second modality add on the same patients, and how does performance change when that input is absent? |
+
+## The short answer
+
+“Multimodal” tells us that several kinds of information are involved. The training objective tells us what the model can do with them. When I read a new paper, I draw the inputs on the left, the output on the right, and the training target between them. It usually becomes clear whether the most informative next step is to inspect a retrieved example, change a condition, or remove one input and measure the difference.
+
+## References
+
+::: {#refs}
+:::

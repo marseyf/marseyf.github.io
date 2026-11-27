@@ -18,6 +18,29 @@ def icon(name):
     return f'<i class="bi bi-{name}" aria-hidden="true"></i>'
 
 
+def socials(profile, label):
+    entries = [('linkedin', 'linkedin', 'LinkedIn'),
+               ('lab_github', 'bank2', 'Cardio-AI lab on GitHub'),
+               ('github', 'github', 'Personal GitHub')]
+    return f'<nav class="h-socials" aria-label="{e(label)}">' + ''.join(
+        f'<a href="{link(profile[key])}" aria-label="{title}" title="{title}">{icon(symbol)}</a>'
+        for key, symbol, title in entries if profile.get(key)
+    ) + '</nav>'
+
+
+def render_masthead(profile, home=''):
+    about_current = '' if home else 'aria-current="location"'
+    talks_current = 'aria-current="true"' if home else ''
+    tools = socials(profile, 'Professional profiles')
+    if home:
+        tools = f'''<div class="h-nav-tools">{tools}<button type="button" class="quarto-color-scheme-toggle" aria-label="Switch light or dark mode" title="Switch light or dark mode" onclick="window.quartoToggleColorScheme()">{icon('circle-half')}</button></div>'''
+    return f'''<header class="h-nav"><div class="h-nav-inner h-container">
+      <a class="h-wordmark" href="{home}#about">{e(profile['name'])}</a>
+      <nav class="h-nav-sections" aria-label="Homepage sections">
+        <a href="{home}#about" {about_current}>About</a><a href="{home}#publications">Publications</a><a href="{home}#news">News</a><a href="{home}#talks" {talks_current}>Talks &amp; notes</a>
+      </nav>{tools}</div></header>'''
+
+
 def render_homepage(site, papers):
     profile, content = site['profile'], site['homepage']
     by_id = {paper['id']: paper for paper in papers}
@@ -31,15 +54,6 @@ def render_homepage(site, papers):
     milestone = content['milestone']
     talk = sorted(site['talks'], key=lambda item: item['date'], reverse=True)[0] if site['talks'] else None
     note = content['note']
-
-    def socials(label):
-        entries = [('linkedin', 'linkedin', 'LinkedIn'),
-                   ('lab_github', 'bank2', 'Cardio-AI lab on GitHub'),
-                   ('github', 'github', 'Personal GitHub')]
-        return f'<nav class="h-socials" aria-label="{e(label)}">' + ''.join(
-            f'<a href="{link(profile[key])}" aria-label="{title}" title="{title}">{icon(symbol)}</a>'
-            for key, symbol, title in entries if profile.get(key)
-        ) + '</nav>'
 
     def onward(target, title, number, extra=''):
         return f'''<footer class="h-screen-footer h-container">{extra}
@@ -93,11 +107,7 @@ def render_homepage(site, papers):
 
     markup = f'''<link rel="stylesheet" href="assets/homepage.css?v=2">
     <a class="skip-link h-skip-link" href="#main-content">Skip to main content</a>
-    <header class="h-nav"><div class="h-nav-inner h-container">
-      <a class="h-wordmark" href="#about">{e(profile['name'])}</a>
-      <nav class="h-nav-sections" aria-label="Homepage sections">
-        <a href="#about" aria-current="location">About</a><a href="#publications">Publications</a><a href="#news">News</a><a href="#talks">Talks &amp; notes</a>
-      </nav>{socials('Professional profiles')}</div></header>
+    {render_masthead(profile)}
     <div class="h-home" id="main-content" tabindex="-1">
     <section class="h-screen h-introduction profile-band" id="about" aria-labelledby="hero-title" data-nav="about">
       <div class="h-profile h-container"><div class="h-profile-copy">
@@ -152,7 +162,11 @@ def render_homepage(site, papers):
         talk_card = f'''<article class="h-talk-card"><p class="h-eyebrow">{talk_status} · <time datetime="{e(talk['date'])}">{date.fromisoformat(talk['date']):%d %b %Y}</time></p>
         <h4>{e(title)}</h4>{f'<p class="h-talk-subtitle">{e(subtitle)}</p>' if subtitle else ''}
         <p class="h-talk-place">{e(talk['event'])}<br>{e(talk['location'])}</p>
-        <div class="h-talk-links">{session_link}{media}<a href="outreach.html">Presentations &amp; resources {icon('arrow-up-right')}</a></div></article>'''
+        <div class="h-talk-links">{session_link}{media}</div></article>'''
+    further_notes = ''.join(
+        f'<li><a href="{link(item["url"])}">{e(item["title"])} {icon("arrow-right")}</a></li>'
+        for item in content['further_notes']
+    )
     topics = ''.join(f'<li><span aria-hidden="true">{i:02}</span>{e(topic)}</li>' for i, topic in enumerate(note['topics'], 1))
     markup += f'''<section class="h-screen h-outreach" id="talks" aria-labelledby="talks-title" data-nav="talks">
       <div class="h-section-body h-container">{heading('Talks & research notes', 'Presentations and explanations of my research.', 'talks-title')}
@@ -161,9 +175,9 @@ def render_homepage(site, papers):
             <p class="h-eyebrow">{e(note['category'])} · <time datetime="{e(note['date'])}">{date.fromisoformat(note['date']):%d %b %Y}</time></p>
             <h4><a href="{link(note['url'])}">{e(note['title'])}</a></h4><p class="h-note-subtitle">{e(note['subtitle'])}</p><p>{e(note['text'])}</p>
             <ol class="h-note-topics">{topics}</ol><a class="h-text-link" href="{link(note['url'])}">Read the article {icon('arrow-up-right')}</a>
-          </article></div></div>
+          </article><ul class="h-further-notes">{further_notes}</ul></div></div>
       </div>
-      <aside class="h-contact" aria-labelledby="contact-title"><h3 id="contact-title">Find me online</h3>{socials('Find me online')}</aside>
+      <aside class="h-contact" aria-labelledby="contact-title"><h3 id="contact-title">Find me online</h3>{socials(profile, 'Find me online')}</aside>
       <footer class="h-end-footer h-container"><p>{e(profile['name'])} <span aria-hidden="true">·</span> {e(profile['institution'])}</p><a href="#about">Back to top {icon('arrow-up')}</a><span class="h-screen-number" aria-label="Section {screen_count} of {screen_count}">{screen_count:02} / {screen_count:02}</span></footer>
     </section></div><script src="assets/homepage.js?v=1" defer></script>'''
     return markup
