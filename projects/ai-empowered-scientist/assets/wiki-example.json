@@ -1,0 +1,549 @@
+{
+  "groups": [
+    {
+      "id": "applications",
+      "label": "Medical imaging"
+    },
+    {
+      "id": "methods",
+      "label": "Diffusion methods"
+    },
+    {
+      "id": "latent",
+      "label": "Latent representations"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "space-time",
+      "label": "Spatiotemporal synthesis",
+      "group": "applications",
+      "type": "concept",
+      "public": true,
+      "x": 0.12,
+      "y": 0.84
+    },
+    {
+      "id": "metrics",
+      "label": "Evaluation metrics",
+      "group": "evaluation",
+      "type": "concept",
+      "public": true,
+      "x": 0.13,
+      "y": 0.49
+    },
+    {
+      "id": "ldm",
+      "label": "Latent diffusion models",
+      "group": "latent",
+      "type": "concept",
+      "public": true,
+      "x": 0.45,
+      "y": 0.76
+    },
+    {
+      "id": "cardiodit",
+      "label": "CardioDiT",
+      "group": "applications",
+      "type": "paper",
+      "public": true,
+      "x": 0.28,
+      "y": 0.65,
+      "url": "https://papers.miccai.org/miccai-2026/0151-Paper5984.html"
+    },
+    {
+      "id": "voldit",
+      "label": "VolDiT",
+      "group": "applications",
+      "type": "paper",
+      "public": true,
+      "x": 0.23,
+      "y": 0.33,
+      "url": "https://papers.miccai.org/miccai-2026/1142-Paper5961.html"
+    },
+    {
+      "id": "dit",
+      "label": "Diffusion transformers",
+      "group": "methods",
+      "type": "concept",
+      "public": true,
+      "x": 0.48,
+      "y": 0.39
+    },
+    {
+      "id": "ldm-paper",
+      "label": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "group": "latent",
+      "type": "paper",
+      "public": true,
+      "x": 0.74,
+      "y": 0.81,
+      "url": "https://arxiv.org/abs/2112.10752"
+    },
+    {
+      "id": "dit-paper",
+      "label": "Scalable Diffusion Models with Transformers",
+      "group": "methods",
+      "type": "paper",
+      "public": true,
+      "x": 0.68,
+      "y": 0.22,
+      "url": "https://arxiv.org/abs/2212.09748"
+    },
+    {
+      "id": "ddpm",
+      "label": "Denoising Diffusion Probabilistic Models",
+      "group": "methods",
+      "type": "paper",
+      "public": true,
+      "x": 0.84,
+      "y": 0.49,
+      "url": "https://arxiv.org/abs/2006.11239"
+    },
+    {
+      "id": "compression",
+      "label": "Perceptual compression",
+      "group": "latent",
+      "type": "concept",
+      "public": true,
+      "x": 0.54,
+      "y": 0.9
+    },
+    {
+      "id": "diffusion",
+      "label": "Diffusion models",
+      "group": "methods",
+      "type": "concept",
+      "public": true,
+      "x": 0.62,
+      "y": 0.58
+    },
+    {
+      "id": "unet",
+      "label": "U-Net",
+      "group": "methods",
+      "type": "concept",
+      "public": true,
+      "x": 0.84,
+      "y": 0.32
+    }
+  ],
+  "edges": [
+    {
+      "source": "metrics",
+      "target": "cardiodit",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "metrics",
+      "target": "space-time",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "cardiodit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "voldit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "ldm-paper",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "ddpm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "compression",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "diffusion",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "cardiodit",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "cardiodit",
+      "target": "space-time",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "cardiodit",
+      "target": "voldit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "cardiodit",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "space-time",
+      "target": "metrics",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "space-time",
+      "target": "cardiodit",
+      "type": "compares",
+      "weight": 1
+    },
+    {
+      "source": "space-time",
+      "target": "voldit",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "space-time",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "space-time",
+      "target": "compression",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "voldit",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "voldit",
+      "target": "cardiodit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "voldit",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "voldit",
+      "target": "dit-paper",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "voldit",
+      "target": "compression",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "cardiodit",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "space-time",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "voldit",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "ldm-paper",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "dit-paper",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "diffusion",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm-paper",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm-paper",
+      "target": "compression",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm-paper",
+      "target": "diffusion",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ldm-paper",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "cardiodit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "voldit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "ldm-paper",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "ddpm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "dit-paper",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ddpm",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ddpm",
+      "target": "ldm-paper",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ddpm",
+      "target": "compression",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ddpm",
+      "target": "diffusion",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "ddpm",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "metrics",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "ldm",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "cardiodit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "space-time",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "voldit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "compression",
+      "target": "ldm-paper",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "diffusion",
+      "target": "ldm",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "diffusion",
+      "target": "dit",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "diffusion",
+      "target": "ldm-paper",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "diffusion",
+      "target": "ddpm",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "diffusion",
+      "target": "unet",
+      "type": "related",
+      "weight": 1
+    },
+    {
+      "source": "unet",
+      "target": "dit",
+      "type": "open-question",
+      "weight": 1
+    },
+    {
+      "source": "unet",
+      "target": "ldm-paper",
+      "type": "cites",
+      "weight": 1
+    },
+    {
+      "source": "unet",
+      "target": "diffusion",
+      "type": "related",
+      "weight": 1
+    }
+  ],
+  "trails": [
+    {
+      "question": "What connects VolDiT and CardioDiT?",
+      "answer": "Both papers use diffusion transformers to synthesize medical images. VolDiT studies control over the anatomy of a 3D volume. CardioDiT adds time as a fourth dimension to generate a sequence of cardiac MRI volumes.",
+      "ids": [
+        "voldit",
+        "dit",
+        "cardiodit"
+      ],
+      "sources": [
+        {
+          "label": "VolDiT",
+          "url": "https://papers.miccai.org/miccai-2026/1142-Paper5961.html"
+        },
+        {
+          "label": "CardioDiT",
+          "url": "https://papers.miccai.org/miccai-2026/0151-Paper5984.html"
+        }
+      ]
+    },
+    {
+      "question": "How did the diffusion transformer reach cardiac MRI?",
+      "answer": "Peebles and Xie replaced the U-Net in a latent diffusion model with a transformer and studied how it scaled on images. CardioDiT uses the same backbone family to model a beating heart in three spatial dimensions and time.",
+      "ids": [
+        "dit-paper",
+        "dit",
+        "cardiodit"
+      ],
+      "sources": [
+        {
+          "label": "Scalable Diffusion Models with Transformers",
+          "url": "https://arxiv.org/abs/2212.09748"
+        },
+        {
+          "label": "CardioDiT",
+          "url": "https://papers.miccai.org/miccai-2026/0151-Paper5984.html"
+        }
+      ]
+    }
+  ]
+}

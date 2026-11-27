@@ -1,0 +1,133 @@
+---
+title: "How I work with AI agents"
+description: "From the ESC Digital & AI Summit: how a research question becomes a checked result. Explore a research wiki and set up your own with a coding agent."
+image: assets/paper-study.webp
+page-layout: full
+body-classes: agent-field-guide
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+search: false
+filters:
+  - ../../tools/remove-home-title.lua
+resources:
+  - assets/paper-study.webp
+  - assets/wiki-example.json
+  - assets/auditorium.webp
+  - assets/voldit-review.webp
+  - assets/cardiodit-review.webp
+  - operations.js
+  - guide.css
+  - wiki-exhibit.css
+  - wiki-exhibit.js
+---
+
+```{=html}
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="wiki-exhibit.css">
+<div class="guide-shell" id="top">
+<header class="guide-masthead">
+  <a class="byline" href="../../index.html">Marvin Seyfarth</a>
+  <nav aria-label="Guide navigation"><a href="#workflow">The workflow</a><a href="#chapter-knowledge">Research wiki</a><a href="https://esc365.escardio.org/presentation/325313">ESC talk</a></nav>
+</header>
+<section class="guide-hero" aria-labelledby="guide-title">
+  <header class="hero-copy">
+    <p class="eyebrow">ESC Digital &amp; AI Summit</p>
+    <h1 id="guide-title">How I work<br><em>with AI agents.</em></h1>
+    <p class="dek">From papers to models and back. A research workflow I can check, question and reuse.</p>
+  </header>
+  <img class="hero-art" src="assets/paper-study.webp" alt="A translucent amber sheet connects a diagram to the paper above it." width="1536" height="1024" fetchpriority="high">
+</section>
+<section class="wiki-invite" aria-label="Explore the research wiki">
+  <div class="route-preview" aria-hidden="true"><canvas></canvas></div>
+  <div><h2><a href="#chapter-knowledge">Inside my research wiki</a></h2><p>Follow a connection from a method to its source.</p></div>
+</section>
+<section class="operations" id="workflow" aria-labelledby="workflow-title">
+  <div class="ops-intro"><h2 id="workflow-title">Research <br>Operations</h2><p>I ask my orchestrator a question. It checks the project and its evidence, then assigns the work.</p></div>
+  <div class="routing" aria-label="Project chats and the research wiki connect to an orchestrator and four specialist roles">
+    <div class="left-port project-port">Project chats<small>CardioDiT · VolDiT</small></div>
+    <div class="left-port wiki-port">Research wiki<small>Papers · methods · findings</small></div>
+    <svg class="routes" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M225 91 H290 C360 91 352 139 420 139 M225 212 H290 C360 212 352 161 420 161"/>
+      <path data-path="0" pathLength="1" d="M490 138 H560 C615 138 625 35 683 35 H758"/>
+      <path data-path="1" pathLength="1" d="M490 146 H570 C623 146 638 111 681 111 H758"/>
+      <path data-path="2" pathLength="1" d="M490 154 H570 C623 154 638 188 681 188 H758"/>
+      <path data-path="3" pathLength="1" d="M490 162 H560 C615 162 625 264 683 264 H758"/>
+    </svg>
+    <div class="hub"><i></i>Orchestrator</div>
+    <div class="role-ports" role="group" aria-label="Follow a subagent assignment">
+      <button type="button" aria-pressed="false" disabled>Designer</button><button type="button" aria-pressed="true" disabled>Builder</button>
+      <button type="button" aria-pressed="false" disabled>Visual QA</button><button type="button" aria-pressed="false" disabled>Reviewer</button>
+    </div>
+  </div>
+  <p class="handoff" aria-live="polite"><strong>Builder</strong> <span>Implements the agreed design or experiment and returns a working version for review.</span></p>
+  <p class="ops-decision">I approve the plan and decide what the results support.</p>
+  <section class="assignment"><h3>A question for Research Operations</h3>
+    <blockquote>“Could phase alignment improve the motion CardioDiT generates?”</blockquote>
+    <p>This was the proposed experiment I showed at ESC. Before a training run, I want to know what we have already tried and what evidence would justify the comparison.</p>
+    <div class="talk-columns"><section><h4>Query the project</h4><p>The orchestrator uses my project registry to find the existing CardioDiT chat on the workstation. It asks for the current plan, completed work and open decisions.</p></section>
+    <section><h4>Query the wiki</h4><p>It follows the link between CardioDiT and a study of five cardiac landmarks, checks the cited source and brings the evidence into the brief.</p><p><a href="https://papers.miccai.org/miccai-2026/0151-Paper5984.html">CardioDiT</a> · <a href="https://doi.org/10.1016/j.media.2026.104142">Landmark study</a></p></section>
+    <section><h4>Agree on a plan</h4><p>We set the comparison, success criteria and compute limit. Each subagent gets a role, the evidence it can use and a result to return.</p></section></div>
+    <noscript><p>The designer proposes a concept, the builder implements it, visual QA tests the result, and the reviewer checks the evidence.</p></noscript>
+  </section>
+</section>
+<section class="evidence-return"><h2>What comes back to me</h2>
+  <p>I ask for an HTML overview I can inspect. Two examples from my ESC talk show why the output depends on the question.</p>
+  <div class="outputs">
+    <figure><a href="assets/voldit-review.webp" aria-label="Open the VolDiT comparison at full size"><img src="assets/voldit-review.webp" width="1910" height="1074" alt="VolDiT evaluation overview comparing reconstruction measures" loading="lazy"></a><figcaption><h3>VolDiT</h3><p>I compare the reported measures and follow the source links.</p></figcaption></figure>
+    <figure><a href="assets/cardiodit-review.webp" aria-label="Open the CardioDiT review at full size"><img src="assets/cardiodit-review.webp" width="1910" height="1074" alt="The CardioDiT overview with saved cardiac cine examples" loading="lazy"></a><figcaption><h3>CardioDiT</h3><p>I inspect the generated cardiac motion alongside the evaluation context.</p></figcaption></figure>
+  </div>
+  <div class="return-decision"><h3>My decision</h3><p>I decide what the evidence supports and what to test next. The orchestrator records the decision in the project and returns approved findings to the wiki. My feedback can also change the instructions for the next project.</p></div>
+</section>
+<article class="wiki-exhibit" id="chapter-knowledge">
+  <div class="wk-heading"><h2>Inside my research wiki</h2><p>Explore twelve pages from my wiki. Select a point to read its source and follow its connections.</p></div>
+  <div class="atlas" hidden>
+    <div class="atlas-header"><span>Research graph</span><span class="atlas-count"></span></div>
+    <div class="atlas-spread"><div class="plot" role="group" aria-label="Wiki pages"><canvas aria-hidden="true"></canvas></div>
+      <section class="inspector" aria-label="Selected wiki page" aria-live="polite"></section></div>
+    <div class="legend" aria-label="Page topics"></div>
+  </div>
+  <p class="atlas-error" hidden>Explore the two examples below to follow the papers and their sources.</p>
+  <section class="readings" aria-labelledby="readings-title"><h3 id="readings-title">Two questions for the wiki</h3><div class="reading-grid">
+<article><h4>What connects VolDiT and CardioDiT?</h4><p>Both papers use diffusion transformers to synthesize medical images. VolDiT studies control over the anatomy of a 3D volume. CardioDiT adds time as a fourth dimension to generate a sequence of cardiac MRI volumes.</p><p class="sources"><a href="https://papers.miccai.org/miccai-2026/1142-Paper5961.html">VolDiT</a> · <a href="https://papers.miccai.org/miccai-2026/0151-Paper5984.html">CardioDiT</a></p><button class="text-action trail" data-trail="0" hidden>Trace on graph</button></article><article><h4>How did the diffusion transformer reach cardiac MRI?</h4><p>Peebles and Xie replaced the U-Net in a latent diffusion model with a transformer and studied how it scaled on images. CardioDiT uses the same backbone family to model a beating heart in three spatial dimensions and time.</p><p class="sources"><a href="https://arxiv.org/abs/2212.09748">Scalable Diffusion Models with Transformers</a> · <a href="https://papers.miccai.org/miccai-2026/0151-Paper5984.html">CardioDiT</a></p><button class="text-action trail" data-trail="1" hidden>Trace on graph</button></article></div></section>
+  <section class="wiki-setup" id="wiki-setup" aria-labelledby="wiki-setup-title">
+    <h3 id="wiki-setup-title">Set up your own LLM wiki</h3>
+    <p>Create a folder called <code>research-wiki</code> and open it in Codex or Claude Code. Paste the prompt below. Your agent will build the wiki, ready for the first source you choose.</p>
+    <div class="setup-columns">
+      <figure class="setup-tree"><figcaption>What your agent will create</figcaption>
+<pre>research-wiki/
+├── AGENTS.md
+├── raw/
+└── wiki/
+    ├── index.md
+    ├── log.md
+    ├── papers/
+    ├── concepts/
+    └── syntheses/</pre>
+      <p>Keep your original papers and notes in <code>raw/</code>. Open <code>wiki/index.md</code> to browse what your agent has written.</p></figure>
+      <div class="wiki-prompt"><h4>Give your agent this prompt</h4>
+      <blockquote id="starter-prompt"><p>Set up a local research wiki in this folder. Use Andrej Karpathy’s LLM Wiki guide as the starting point. <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</a></p>
+      <p>Create raw/ for my original sources. Under wiki/, create papers/, concepts/ and syntheses/, plus index.md to help me find pages and log.md to record changes. Use plain Markdown and relative links so I can browse the wiki in Obsidian.</p>
+      <p>Write the maintenance instructions in AGENTS.md. When I add a source, keep the original intact, write a paper or source note, and update any related pages. When I ask a question, cite the page, table or passage behind the answer. When I ask for a health check, look for broken links, duplicate notes and claims that need evidence.</p>
+      <p>Create the files now. Show me where to start, then ask which source I’d like to add first.</p></blockquote>
+      <button class="text-action" id="copy-prompt" type="button" hidden>Copy the prompt</button> <span id="copy-status" role="status"></span></div>
+    </div>
+    <section class="wiki-rules" id="wiki-rules" aria-labelledby="wiki-rules-title">
+      <h4 id="wiki-rules-title">As your wiki grows</h4>
+      <p>This gives you the foundation. As you use the wiki, add your own rules to <code>AGENTS.md</code>. Here are three I use in my research.</p>
+      <ul>
+        <li><strong>Give each concept one home.</strong> In my wiki, “DiT” is an alias for “Diffusion Transformers.” Ask your agent to check existing names before creating a page. For distinct but related ideas, use a synthesis page to explain how they fit together.</li>
+        <li><strong>Choose what search should surface.</strong> A paper that compares two methods deserves more weight for a comparison question than one that mentions both. You can rank pages by citations and links by how often you follow them. Keep those counts separate so you can see why a result came up.</li>
+        <li><strong>Decide what happens when a paper arrives.</strong> I ask my agent to discuss the main finding with me, update the concept pages it affects, and link each change back to the paper. The next time I open a topic, the finding is already there.</li>
+      </ul>
+    </section>
+  </section>
+</article>
+<section class="talk-close" id="esc-talk"><div><p>ESC Digital &amp; AI Summit</p><h2>From papers to<br>models and back</h2><a href="https://esc365.escardio.org/presentation/325313">View the talk on ESC 365</a></div></section>
+<section class="upcoming"><h2>Workshops &amp; workflow reviews</h2><span>Coming soon</span></section>
+<footer class="guide-colophon"><a href="../../index.html">Marvin Seyfarth</a><a href="#top">Back to top</a></footer>
+</div>
+<script src="operations.js" defer></script>
+<script src="wiki-exhibit.js" defer></script>
+```

@@ -1,0 +1,46 @@
+.atlas {
+  --mint:#b2e8cf; --dim:#b9c9c1;
+  background:radial-gradient(ellipse at 27% 48%,#25463d 0%,#142c26 41%,#10221e 79%);
+  color:#edf5ee;border-radius:20px;overflow:hidden;padding:clamp(1rem,3vw,2.4rem);
+}
+.atlas-header {display:flex;justify-content:space-between;color:var(--mint);gap:1rem}
+.atlas-header span {white-space:nowrap}
+.atlas-count {color:var(--dim);font-weight:450;letter-spacing:.025em;text-transform:none;font-size:.81rem}
+.atlas-spread {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,2.2vw,2.3rem)}
+.plot {position:relative;min-width:0;height:clamp(300px,32vw,420px)}
+.plot canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.graph-node {position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;display:grid;place-items:center;cursor:pointer;background:transparent;border:0;border-radius:50%;padding:0;z-index:1}
+.graph-node::before {content:"";width:var(--size);height:var(--size);border-radius:50%;background:var(--dot);box-shadow:0 0 12px color-mix(in srgb,var(--dot) 45%,transparent)}
+.graph-node:is([aria-pressed=true],[data-in-trail=true])::before {outline:1px solid var(--dot);outline-offset:4px}
+.graph-node span {position:absolute;pointer-events:none;top:calc(50% + 10px);left:50%;transform:translateX(-50%);color:#e4efe8;font:500 .68rem/1.2 var(--sans);white-space:nowrap;text-shadow:0 0 4px #112820,0 1px 5px #112820}
+.graph-node:hover,.graph-node:focus-visible {z-index:3}
+.graph-node:is(:hover,:focus-visible,[aria-pressed=true]) span {background:#162e27;border-radius:4px;padding:.13rem .28rem;top:calc(50% + 8px)}
+.inspector {border-left:1px solid #536a60;padding-left:clamp(1.2rem,2.8vw,2.7rem);overflow-wrap:anywhere}
+.inspector .page-kind {color:var(--dim);font-size:.65rem}
+.inspector h3 {color:#f3f5ef;font-size:clamp(1.4rem,2.3vw,2.15rem);margin:.42rem 0 .65rem}
+.inspector p {font-size:.87rem;line-height:1.55;color:#d0dfd6}
+.inspector .note-links {margin-top:1rem}
+.inspector a,.inspector .text-action {color:var(--mint);font-size:.81rem;text-decoration-color:#6e9787}
+.inspector .text-action {margin-right:.65rem;padding:0;text-align:left}
+.inspector .source-list {display:flex;gap:.3rem .8rem;flex-wrap:wrap;margin-top:.7rem}
+.legend {display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;padding-top:1rem;border-top:1px solid #425b51;color:var(--dim);font-size:.75rem}
+.legend span {display:flex;align-items:center;gap:.42rem}
+.legend span::before {content:"";width:.44rem;height:.44rem;border-radius:50%;background:var(--dot)}
+.atlas :focus-visible {outline-color:var(--mint)!important}
+@media(max-width:740px){
+ .atlas-spread{grid-template-columns:1fr;gap:0}.plot{height:clamp(265px,64vw,330px)}
+ .inspector{padding:.95rem 0 1.1rem;border-left:0;border-top:1px solid #425b51}
+ .inspector .note-links {margin-top:.5rem}.graph-node span{font-size:.61rem}
+ .graph-node[data-minor=true]:not([aria-pressed=true]):not(:focus-visible):not(:hover):not([data-in-trail=true]) span{display:none}
+}
+.atlas {--mint:#f2bd78;--dim:#d2c7ba;background:transparent;border-radius:0;color:#fff4e7}
+.atlas-spread {display:block}
+.plot {height:clamp(290px,33vw,510px);background:radial-gradient(ellipse at 42% 60%,#211b19,transparent 65%)}
+.graph-node span {font-size:clamp(.65rem,1.1vw,.94rem);color:#e5d7c6;text-shadow:0 1px 5px #141315}
+.graph-node:is([aria-pressed=true],[data-in-trail=true])::before {background:#edaa49;outline-color:#edaa49}
+.graph-node:is(:hover,:focus-visible,[aria-pressed=true]) span {background:#211b19}
+.inspector {border:0;border-top:1px solid #4f4841;padding:1.15rem 0;max-width:100%}
+.inspector h3 {color:#fff4e7;font-size:clamp(1.2rem,2.1vw,1.9rem)}
+.inspector p {color:#d2c7ba;max-width:80ch}.inspector .note-links p{display:inline;margin-right:.65rem}
+.inspector a,.inspector .text-action {text-decoration-color:#8c7253}.legend {border-color:#4f4841}
+@media(min-width:741px){.graph-node[data-minor=true]:not([aria-pressed=true]):not(:focus-visible):not(:hover):not([data-in-trail=true]) span{display:none}}

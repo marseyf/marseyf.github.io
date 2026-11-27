@@ -1,0 +1,166 @@
+@font-face {
+  font-family: Guide Inter;
+  src: url("../../assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body.agent-field-guide {
+  --paper:#faf9f5; --ink:#192620; --muted:#4e6058; --accent:#286756; --line:#d5dcd5;
+  --sans:"Guide Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Iowan Old Style",Palatino,Georgia,serif;
+  --site-ink:var(--ink); --site-canvas:var(--paper); --site-focus:var(--accent);
+  margin:0; padding:0!important; background:var(--paper); color:var(--ink);color-scheme:light;
+  font:400 1rem/1.6 var(--sans); -webkit-font-smoothing:antialiased;
+}
+.agent-field-guide #quarto-content,.agent-field-guide #quarto-document-content {
+  width:100%;max-width:none;display:block;margin:0;padding:0;
+}
+.agent-field-guide :is(#quarto-header,.quarto-secondary-nav,#quarto-margin-sidebar,.quarto-color-scheme-toggle,.nav-footer) {display:none!important}
+.guide-shell {width:min(1160px,89%);margin:auto}
+.guide-shell *, .guide-shell *::before,.guide-shell *::after {box-sizing:border-box}
+.guide-shell :is(h1,h2,h3,h4,p,blockquote) {margin:0;padding:0;border:0}
+.guide-shell :is(h1,h2,h3,h4) {font-family:var(--sans);color:inherit;text-wrap:balance;line-height:1.08}
+.guide-shell :is(h1,h2,h3,h4)::after {content:none}
+.guide-shell h2 {font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.06em;font-weight:580}
+.guide-shell h3 {font-size:clamp(1.3rem,2vw,1.7rem);letter-spacing:-.045em;font-weight:580}
+.guide-shell a,.guide-shell .text-action {color:var(--accent);text-decoration:underline;text-decoration-color:#94b1a3;text-underline-offset:.25em;text-decoration-thickness:1px}
+.guide-shell a:hover,.guide-shell .text-action:hover {text-decoration-color:currentColor}
+.guide-shell :is(a,button):focus-visible {outline:2px solid #3c927e;outline-offset:3px}
+.guide-shell button {font:inherit}
+.guide-shell .text-action {cursor:pointer;background:transparent;border:0;padding:.3rem 0;font-size:.86rem;font-weight:550}
+.guide-masthead,.guide-masthead nav,.guide-colophon,.upcoming {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.guide-masthead {min-height:70px;border-bottom:1px solid var(--line)}
+.guide-masthead nav {gap:clamp(.65rem,2vw,1.8rem)}
+.guide-masthead a,.guide-colophon a {text-decoration:none;color:var(--ink)}
+.guide-masthead a:hover,.guide-colophon a:hover {text-decoration:underline}
+.guide-masthead .byline {font-weight:620;letter-spacing:-.04em}
+.guide-masthead nav,.guide-colophon {font-size:.84rem}
+.guide-hero {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:2%;padding:clamp(3.5rem,7.4vw,7.1rem) 0}
+.guide-hero #title-block-header {margin:0;padding:0}
+.guide-shell .eyebrow,.atlas-header,.page-kind {font:600 .72rem/1.5 var(--sans);letter-spacing:.11em;text-transform:uppercase}
+.guide-shell .eyebrow {color:var(--accent);margin-bottom:1.45rem}
+.guide-shell .hero-copy h1 {font:580 clamp(3.3rem,6.6vw,6.2rem)/1.01 var(--sans);letter-spacing:-.073em}
+.hero-copy em {font-family:var(--serif);font-weight:400;letter-spacing:-.07em}
+.guide-shell .dek {margin-top:1.6rem;max-width:34ch;color:var(--muted);font-size:clamp(1.1rem,1.55vw,1.42rem);line-height:1.48}
+.hero-art {display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.talk-story {padding:clamp(2.5rem,5vw,5rem) 0;border-block:1px solid var(--line)}
+.talk-columns,.reading-grid {display:grid;gap:clamp(1.4rem,4vw,4rem)}
+.talk-columns {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2.5rem}
+.talk-columns p,.reading-grid p,.wiki-setup p {margin-top:.75rem;color:var(--muted)}
+.talk-columns p:has(a),.sources,.wiki-check a {font-size:.85rem}
+.wiki-exhibit {padding:clamp(3.5rem,7vw,6rem) 0}
+.wk-heading {display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.8rem}
+.wk-heading p {max-width:39ch;color:var(--muted)}
+.readings {margin-top:clamp(2rem,4vw,3.5rem)}
+.reading-grid {grid-template-columns:1fr 1fr;margin-top:1.3rem}
+.reading-grid article {border-top:1px solid var(--line);padding-top:1.15rem}
+.reading-grid h4 {font-size:1.1rem;letter-spacing:-.03em;line-height:1.4;font-weight:620}
+.reading-grid .trail {margin-top:.45rem}
+.wiki-setup {margin-top:clamp(3rem,6vw,6rem);padding:clamp(1.4rem,4.5vw,4rem);background:#edf1e9;border-radius:20px;display:grid;grid-template-columns:1fr 1.55fr;column-gap:clamp(1.6rem,6vw,6rem)}
+.wiki-setup h3 {font-size:clamp(1.8rem,3.3vw,2.7rem);letter-spacing:-.06em}
+.wiki-prompt blockquote {color:var(--ink);font:400 clamp(1.12rem,1.7vw,1.42rem)/1.53 var(--serif)}
+.wiki-prompt .text-action {margin-top:.8rem}
+#copy-status {font-size:.8rem}
+.wiki-setup .wiki-check {grid-column:1/-1;border-top:1px solid #ccd7ca;margin-top:1.5rem;padding-top:1.2rem;max-width:none;font-size:.94rem}
+.upcoming {border-block:1px solid var(--line);padding:2rem 0}
+.upcoming h2 {font-size:clamp(1.35rem,2.7vw,2rem);letter-spacing:-.045em}
+.upcoming span {font-size:.85rem;color:var(--muted);white-space:nowrap}
+.guide-colophon {padding:1.35rem 0 2.2rem}
+.guide-shell [hidden] {display:none!important}
+@media(max-width:740px) {
+  .guide-shell {width:90%}.guide-hero {grid-template-columns:1fr;gap:2rem;padding:3rem 0 2rem}
+  .hero-art {width:min(100%,480px);margin:auto}.guide-shell .hero-copy h1 {font-size:clamp(3.2rem,11vw,5rem)}
+  .talk-columns,.reading-grid,.wiki-setup {grid-template-columns:1fr}.talk-columns {margin-top:1.55rem}
+  .wk-heading {display:block}.wk-heading p {margin-top:.85rem}
+  .wiki-prompt {margin-top:1.35rem}.upcoming {flex-wrap:wrap}
+}
+@media(max-width:370px){.guide-masthead nav{gap:.55rem;font-size:.75rem}.guide-masthead .byline{font-size:.9rem}}
+
+/* Each chapter uses the same page margins, with a different reading surface. */
+body.agent-field-guide {--paper:#f8f3eb;--ink:#171513;--muted:#554e47;--accent:#9f4318;--line:#cfc3b4}
+.guide-shell {width:100%;--gutter:max(5vw, calc((100% - 1400px)/2))}
+.guide-shell > :is(header,section,aside,footer),.wiki-exhibit> :is(.wk-heading,.atlas,.readings,.wiki-setup,.atlas-error) {padding-inline:var(--gutter)}
+.guide-shell :is(section,article)[id] {scroll-margin-top:75px}
+.guide-masthead {position:sticky;top:0;z-index:5;min-height:60px;background:var(--paper);border:0}
+.guide-masthead .byline {font-size:clamp(1rem,1.5vw,1.35rem)}
+.guide-hero {background:#f7eee3;grid-template-columns:1fr 1.15fr;min-height:min(67vh,680px);gap:0;position:relative;padding-block:4.7vw;overflow:hidden}
+.hero-copy {position:relative;z-index:1}.guide-shell .hero-copy h1 {font-weight:680;letter-spacing:-.072em;font-size:clamp(3.2rem,6.6vw,6.7rem)}
+.hero-copy em {font:inherit;letter-spacing:inherit}.guide-shell .eyebrow {text-transform:none;letter-spacing:-.025em;font-size:clamp(1rem,1.65vw,1.45rem)}
+.guide-shell .dek {font-size:clamp(1.05rem,1.9vw,1.65rem);max-width:37ch;color:var(--ink)}
+.hero-art {width:110%;max-width:none;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 12%,#000 89%,transparent)}
+.wiki-invite {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:8%;background:#151314;color:#fff4e6;padding-block:2.4rem}
+.route-preview canvas {display:block;width:100%;height:clamp(150px,17vw,270px)}
+.wiki-invite h2 {max-width:10ch;font-size:clamp(2rem,3.8vw,3.8rem)}.wiki-invite h2 a {color:inherit;text-decoration:none}
+.wiki-invite p {margin-top:.7rem;max-width:30ch;color:#dbd1c5}
+.operations {padding-block:clamp(3rem,7vw,7.5rem)}
+.ops-intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.ops-intro h2 {font-size:clamp(3.4rem,7.7vw,8rem);letter-spacing:-.077em;line-height:.95}
+.ops-intro p {border-left:2px solid #b47443;padding-left:clamp(1rem,3vw,3rem);font-size:clamp(1.1rem,2.4vw,2.15rem);line-height:1.28;max-width:33ch}
+.routing {position:relative;height:clamp(220px,28vw,390px);margin:2rem 0 1rem}
+.routes {position:absolute;width:100%;height:100%;inset:0;fill:none;stroke:#9b8d7e;stroke-width:1.4;overflow:visible}
+.routes path {vector-effect:non-scaling-stroke}.routes .active {stroke:#ad581e;stroke-width:2}
+.routes .signal {stroke:#efad38;stroke-width:4;stroke-dasharray:.18 1.2;animation:travel 1.45s ease-in-out forwards}
+@keyframes travel {0%{stroke-dashoffset:.18}48%,55%{stroke-dashoffset:-1}100%{stroke-dashoffset:.19}}
+.left-port {position:absolute;left:0;transform:translateY(-50%);width:22.3%;font-size:clamp(1rem,2.45vw,2.3rem);line-height:1.1;font-weight:580;letter-spacing:-.045em}
+.left-port small {display:block;font:400 clamp(.73rem,1.15vw,1rem)/1.3 var(--sans);letter-spacing:0;margin-top:.35rem;color:var(--muted)}
+.project-port {top:30.3%}.wiki-port {top:70.6%}
+.hub {position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);height:clamp(85px,14vw,200px);aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;gap:.45rem;background:radial-gradient(circle at 50% 40%,#4a3c28,#211e19 63%);color:#fff8eb;font-size:clamp(.75rem,1.6vw,1.65rem);font-weight:520;letter-spacing:-.04em}
+.hub i {width:14%;aspect-ratio:1;background:#ffb847;border-radius:50%;box-shadow:0 0 17px #e58b3760}
+.role-ports {position:absolute;inset:0 0 0 75.8%;display:grid;grid-template-rows:repeat(4,1fr)}
+.role-ports button {border:0;background:transparent;color:var(--ink);font:550 clamp(.93rem,2.3vw,2.15rem)/1 var(--sans);text-align:left;letter-spacing:-.045em;padding:0 0 0 1.2rem;cursor:pointer;position:relative}
+.role-ports button::before {content:"";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:.65rem;height:.65rem;border-radius:50%;background:#494139}
+.role-ports button[aria-pressed=true]::before {background:#ffbb56;outline:1px solid #ae622c}
+.handoff {border-block:1px solid var(--line);padding:.8rem 0;min-height:3.2rem;color:var(--muted)}.handoff strong {color:var(--accent);margin-right:.5rem}
+.ops-decision {font-size:clamp(1.4rem,2.8vw,2.65rem);letter-spacing:-.04em;padding-block:1.25rem}
+.assignment {border-top:1px solid var(--line);padding-top:clamp(2.5rem,5vw,5rem);margin-top:2rem}
+.assignment h3 {font-size:clamp(2rem,4vw,3.7rem)}.assignment blockquote {color:var(--accent);font:500 clamp(1.25rem,2.4vw,2.2rem)/1.25 var(--sans);margin:1.4rem 0}
+.assignment>p,.evidence-return>p {max-width:70ch;font-size:clamp(1rem,1.3vw,1.2rem)}
+.talk-columns {border-top:1px solid var(--line);padding-top:1.5rem}.talk-columns h4 {font-size:1.35rem}
+.evidence-return {background:#211f1e;color:#fcf7ed;padding-block:clamp(3rem,6vw,6rem)}
+.evidence-return>p,.outputs figcaption p,.return-decision p {margin-top:1rem;color:#dbd2c7}
+.outputs {display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:2.5rem 0}
+.outputs figure {margin:0}.outputs a,.outputs img {display:block}.outputs img {width:100%;height:auto}.outputs h3 {margin-top:1rem}
+.return-decision {display:grid;grid-template-columns:1fr 3fr;gap:1.5rem;align-items:baseline;border-top:1px solid #5b524a;padding-top:1.5rem}
+.return-decision h3 {color:#f4b276}.return-decision p {margin:0;max-width:65ch}
+.wiki-exhibit {background:#141315;color:#faf3e9;padding:clamp(2rem,5vw,5rem) 0 0;border:0}
+.wk-heading {align-items:baseline}.wk-heading p,.readings p {color:#d7cdc1}
+.readings {padding-block:1.5rem 3.5rem}.reading-grid article {border-color:#5b5149}
+.readings :is(a,.text-action) {color:#f1c493;text-decoration-color:#9c8060}
+.wiki-setup {display:block;margin:0;border-radius:0;color:var(--ink);background:var(--paper);padding-block:clamp(3rem,6vw,6rem)}
+.wiki-setup h3 {font-size:clamp(2rem,4.4vw,4rem)}
+.wiki-setup > p {max-width:65ch}
+.setup-columns {display:grid;grid-template-columns:minmax(14rem,.82fr) minmax(0,1.6fr);align-items:start;gap:clamp(2rem,6vw,6rem);margin-top:2.2rem}
+.setup-tree {margin:0}
+.setup-tree figcaption,.wiki-prompt h4 {font:600 1.06rem/1.4 var(--sans);color:var(--ink)}
+.setup-tree pre {margin:1rem 0;padding:1rem 1.25rem;border-left:2px solid #b66b31;background:#eee8df;color:var(--ink);font:400 .92rem/1.65 ui-monospace,Menlo,monospace}
+.setup-tree p {max-width:34ch}
+.wiki-setup .wiki-prompt {margin:0}
+.wiki-prompt blockquote {margin-top:1rem}
+.wiki-prompt blockquote p {font:400 clamp(1.04rem,1.4vw,1.21rem)/1.5 var(--serif);color:var(--ink);margin:0 0 .85rem}
+.wiki-prompt blockquote a {display:block;margin-top:.22rem;overflow-wrap:anywhere;font:400 .85rem/1.5 var(--sans)}
+.wiki-rules {margin-top:clamp(2.5rem,5vw,4rem);padding-top:2rem;border-top:1px solid var(--line);scroll-margin-top:2rem}
+.wiki-rules h4 {font:580 clamp(1.5rem,2.7vw,2.2rem)/1.15 var(--sans);letter-spacing:-.04em}
+.wiki-rules > p,.wiki-rules ul {max-width:72ch}
+.wiki-rules ul {margin:1rem 0 0;padding-left:1.2rem}
+.wiki-rules li + li {margin-top:.7rem}
+@media(max-width:740px){.setup-columns{grid-template-columns:1fr}}
+.talk-close {background:linear-gradient(90deg,transparent 30%,#100e0bb3),url(assets/auditorium.webp) center/cover;display:flex;align-items:end;justify-content:end;min-height:clamp(360px,53vw,700px);text-align:right;color:#fff5e8;padding-block:clamp(2rem,5vw,5rem)}
+.talk-close p {color:#ffbc72;margin-bottom:.6rem}.talk-close a {display:inline-block;margin-top:1.4rem;color:inherit}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){html:has(body.agent-field-guide){scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.routes .signal{display:none}}
+@media(max-width:740px){
+ .guide-hero{grid-template-columns:1fr;padding-block:2.5rem 1rem}.hero-art{width:100%;max-width:550px;margin:.3rem auto}
+ .wiki-invite{grid-template-columns:1fr;gap:.3rem;padding-block:1rem 2rem}.wiki-invite h2{max-width:none}
+ .ops-intro{grid-template-columns:1fr;gap:1rem}.ops-intro h2 br{display:none}.ops-intro h2{font-size:clamp(2.7rem,10vw,4.4rem)}.ops-intro h2 br::after{content:" "}
+ .routing{height:215px}.role-ports button{padding-left:.6rem}.left-port small{font-size:.67rem}
+ .hub{height:clamp(68px,19vw,108px);font-size:clamp(.65rem,2.6vw,.95rem)}
+ .outputs,.return-decision{grid-template-columns:1fr;gap:1.5rem}.guide-shell .wk-heading p {margin-top:.8rem}
+ .guide-shell .wiki-setup {padding-block:2.7rem}.guide-masthead nav {gap:.7rem}
+}
+.agent-field-guide .guide-shell {display:block}
+.hero-art {
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 84%,transparent);
+  mask-composite:intersect;
+}
+.agent-field-guide .skip-link:not(:focus) {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:370px){.role-ports button{font-size:.84rem}}
