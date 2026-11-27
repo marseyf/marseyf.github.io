@@ -1,8 +1,0 @@
----
-title: "About"
-description: "Marvin Seyfarth, Institute for Artificial Intelligence in Cardiovascular Medicine, University Hospital Heidelberg."
-page-layout: full
-toc: false
----
-
-{{< portfolio about >}}

@@ -85,22 +85,25 @@
         "voldit"
       ]
     },
-    "note": {
-      "title": "From noise to anatomy",
-      "subtitle": "Diffusion models for medical image synthesis",
-      "category": "Foundations",
-      "date": "2026-07-27",
-      "text": "An introduction to denoising, conditioning, latent spaces, and evaluation.",
-      "topics": [
-        "From noise to images",
-        "Structure and conditioning",
-        "Evaluating synthetic data"
-      ],
-      "url": "posts/diffusion-models-medical-image-synthesis/"
-    },
-    "further_notes": [
-      {"title": "Multimodal AI in medical imaging", "url": "posts/multimodal-ai-in-medical-imaging/"},
-      {"title": "Agentic AI in research", "url": "posts/agentic-ai-in-research/"}
+    "notes": [
+      {
+        "title": "From noise to anatomy",
+        "description": "How diffusion models generate medical images and what to look for when evaluating them.",
+        "thumbnail": "assets/home-diffusion-ct.webp",
+        "url": "posts/diffusion-models-medical-image-synthesis/"
+      },
+      {
+        "title": "Multimodal AI in medical imaging",
+        "description": "Why learn from images and reports together? A guide to encoders, shared representations and fusion.",
+        "thumbnail": "assets/home-preview.webp",
+        "url": "posts/multimodal-ai-in-medical-imaging/"
+      },
+      {
+        "title": "Agentic AI in research",
+        "description": "How agents use tools and results to choose their next step, from segmenting a heart to refining an MRI autoencoder.",
+        "thumbnail": "assets/home-preview.webp",
+        "url": "posts/agentic-ai-in-research/"
+      }
     ]
   }
 }

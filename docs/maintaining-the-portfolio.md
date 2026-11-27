@@ -8,7 +8,7 @@ Edit `_data/site.json` for the profile, News, and Talks & Outreach. Edit `_data/
 
 The slate homepage follows five screens: introduction and latest news, two publication screens, News, and Talks & Research Notes. At standard desktop sizes (1366 × 768 and larger), each screen fills the viewport below the navigation. Smaller windows use natural document flow. Expanding News may lengthen its screen. Section links scroll smoothly unless the visitor requests reduced motion.
 
-Homepage-only copy and presentation settings live in the `homepage` object in `_data/site.json`: the second About paragraph, featured milestone, publication order, short talk preview, featured research note, and additional note links in `further_notes`. The shared profile, news records, talks, and publications remain the source of their corresponding content. `tools/homepage.py` renders the homepage; the archive includes still come from `tools/build-content.py`. News initially shows three records; the centered button reveals older records above itself. If JavaScript is unavailable, every record is visible. Existing About, News, Publications, and article URLs remain available.
+Homepage-only copy and presentation settings live in the `homepage` object in `_data/site.json`: the second About paragraph, featured milestone, publication order, short talk preview, research note previews in `notes`. Each note preview has a title, description, article URL and thumbnail path relative to the article folder. The shared profile, news records, talks, and publications supply their corresponding content. `tools/homepage.py` renders the homepage; the pre-render hook also writes the shared research-note masthead. News initially shows three records; the centered button reveals older records above itself. If JavaScript is unavailable, every record is visible. Direct readers to the homepage sections `#about`, `#publications`, `#news`, `#talks`, and `#notes`.
 
 ISO dates (`YYYY-MM-DD`) keep sorting reliable; the upcoming talk label is calculated at build time. Rebuild after an event to update that label. Resource links appear only when a URL is supplied.
 
@@ -16,17 +16,17 @@ ISO dates (`YYYY-MM-DD`) keep sorting reliable; the upcoming talk label is calcu
 
 The homepage uses self-hosted Source Sans 3, flat slate backgrounds, and pale teal accents. Its desktop type scale is fixed by role: name 52 px, section headings 36 px, subheadings 24 px, item titles 20 px, body 17 px, metadata/authors 14 px, and controls 15 px. Headings use semibold weight with restrained tracking; descriptive copy uses regular weight. Mobile reduces the larger heading sizes and keeps body text at 16 px. Do not introduce viewport-dependent desktop scaling or per-section font sizes. The homepage loads `assets/homepage.js`. Research notes also load `assets/homepage.css` for the shared masthead. Their article layout, figures, citations and table of contents use the Quarto post template. At shorter desktop heights, publication resource links sit alongside author lines to preserve readable text and viewport fit.
 
-The archive pages retain Source Serif 4 and Source Sans 3 through `styles.css`. Project pages retain their independent shared stylesheet, `assets/project-pages.css`. Do not change those styles to adjust the homepage. Font provenance and licenses are recorded in `assets/fonts/`.
+The research notes use Source Serif 4 and Source Sans 3 through `styles.css`. Project pages retain their independent shared stylesheet, `assets/project-pages.css`. Do not change those styles to adjust the homepage. Font provenance and licenses are recorded in `assets/fonts/`.
 
 ### Portrait and social icons
 
 The homepage uses the original uploaded portrait at `assets/profile.png`, displayed at its original 3:4 aspect ratio without cropping or image generation. To replace it, supply an actual portrait, update `profile.portrait` and `profile.portrait_alt`, and update the intrinsic dimensions in `tools/homepage.py` if needed. Keep the original asset unless a replacement is explicitly requested.
 
-The `linkedin`, `lab_github`, and `github` values control labeled icon links in the homepage navigation, contact band, and About archive. A null value hides the corresponding icon. Icons have accessible names and native hover tooltips.
+The `linkedin`, `lab_github`, and `github` values control labeled icon links in the homepage navigation, contact band, and research-note masthead. A null value hides the corresponding icon. Icons have accessible names and native hover tooltips.
 
 ### News
 
-Append an object with `date`, `title`, `text`, and `url` to `news`. Use an actual announcement or publication date, not an inferred conference acceptance date. The initial records were checked against the linked arXiv and publisher pages. An optional `homepage_text` supplies a shorter homepage summary while the archive keeps the full `text`. The featured milestone has no invented acceptance date and is edited separately under `homepage.milestone`.
+Append an object with `date`, `title`, `text`, and `url` to `news`. Use an actual announcement or publication date, not an inferred conference acceptance date. The initial records were checked against the linked arXiv and publisher pages. An optional `homepage_text` supplies a shorter homepage summary for entries that also have a full `text` field. The featured milestone has no invented acceptance date and is edited separately under `homepage.milestone`.
 
 ### Talks and outreach
 
@@ -50,7 +50,7 @@ Use `type` for Talk, Poster, Workshop, or Panel. Leave optional links null until
 
 ## Publications and future project pages
 
-Each publication has a stable `id`, authors, summary, abstract, citation, type, and resource URLs. `year` is the citation year. Conference year and online date can differ; preserve those in the citation and optional date fields. The publication archive uses descending citation year, then data-file order within each year. The homepage displays every paper in groups of four, ordered by `homepage.publication_order`, with concise author lines and separate Paper/Code links. New records omitted from that order are appended automatically; update the order when curating the next screen. Full author lists, abstracts, and citations remain in the shared data and archive. The earlier `featured` fields are retained as metadata but do not restrict the homepage list.
+Each publication has a stable `id`, authors, summary, abstract, citation, type, and resource URLs. `year` is the citation year. Conference year and online date can differ; preserve those in the citation and optional date fields. The homepage displays every paper in groups of four, ordered by `homepage.publication_order`, with concise author lines and separate Paper/Code links. New records omitted from that order are appended automatically; update the order when curating the next screen. Full author lists, abstracts, and citations remain in the shared data. The earlier `featured` fields are retained as metadata but do not restrict the homepage list.
 
 CardioDiT is the first project page at `projects/cardiodit/`. Publication titles link only to their configured `project_url`; records without a project page use plain titles, with Paper and Code links still available. To add the next page, create `projects/<id>/index.qmd` and set its `project_url` to `projects/<id>/`. The project render glob is already enabled. Keep IDs stable so existing publication anchors continue to work. The verifier requires each configured project URL to resolve to a page with one H1.
 

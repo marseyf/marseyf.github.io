@@ -1,7 +1,9 @@
 ---
 title: "Agentic AI in research"
-description: "Two examples from my HeKKSaGOn talk show how to give an agent a research question, examine the experiment it runs, and judge the evidence it returns."
+description: "How an AI agent chooses its next step, and how we checked its work in two cardiac MRI experiments."
 author: "Marvin Seyfarth"
+image: assets/home-preview.webp
+image-alt: "Two coding agents work independently on the same segmentation task."
 date: "2026-11-27"
 categories: [agentic-ai, research-workflows, medical-imaging]
 draft: false
@@ -12,54 +14,64 @@ format:
     number-sections: false
 ---
 
-## The question
+## What is an AI agent?
 
-Suppose I give two coding agents the same cardiac MRI scans and ask each to build a segmentation pipeline. One tries several network architectures. The other spends its time tuning two configurations of an established method. How would I decide whether either agent had done a good job?
+Suppose I have a study protocol and a table of twelve synthetic patient records. I want to know how many people meet the inclusion criteria. A language model can explain how to do the calculation. To give me a count that I can check, it needs access to the protocol and the data.
 
-In my HeKKSaGOn talk I used two examples to explore this question. In the first, we could compare the agents’ predictions against expert annotations on a held-out group of patients. In the second, I asked an agent to take an open question from a statistics paper, propose a solution and try to find circumstances in which it would fail. Both agents could write and run code. The evidence I needed in order to trust their work was quite different.
+I could write a script that always reads the protocol, filters the table and returns a count. An **agent** can use the same tools, but it gets to choose what to do next. It might ask to read the protocol first. Once it sees the criteria, it can use them to request a calculation. If a tool reports a missing column, the agent can inspect the table before trying again. Each result informs the next decision. For a calculation I already know how to perform, the script is enough. The room to choose starts to matter when I ask a question like “Which training change should we try next?” [@yao2023react]
 
-::: {.callout-tip title="Key takeaways"}
-- Give the agent a question and decide in advance what result you will inspect.
-- Keep the final evaluation independent of the choices the agent makes during development.
-- Ask for the code, the comparison and an example where the approach struggles. Each helps you check a different part of the answer.
-:::
+![The model requests the protocol. Software reads it and returns the eligibility criteria. These become available to the model when it chooses its next action.](assets/agent-feedback-loop.webp){#fig-agent-loop fig-alt="A loop links the model's request, execution by a tool and the returned eligibility criteria."}
 
-## What makes the workflow agentic?
+## Following one result back to its source
 
-In a research workflow, an agent can choose a next action based on what it observes. It might read a paper, write a script, run it, inspect an error and revise the script. Its working record lets it pick up from an earlier result. The scope of that loop is something the researcher sets. For the MRI experiment, for example, the agent could choose a model and a training recipe. We specified the anatomy, the data split and how to evaluate its predictions.
+A **tool** is an operation the model can request, such as reading a file or running an analysis. The model supplies the arguments. The software around it, often called the **harness**, checks the request, runs the tool and returns the result. That result is the agent’s **observation**. The harness can also restrict which files the agent can open, record calls and errors, and stop a run when it reaches its time or compute budget.
 
-This division matters whenever a decision is easy to change during development. If the agent can look at its final test score after each attempt, the test cases start to influence the model it chooses. A development set gives the agent somewhere to learn from mistakes while preserving an independent comparison at the end.
+The instructions, recent actions and observations available when the model makes a decision form its **context**. For work that spans many experiments, I also want a record that survives the current session. A simple form of **memory** is an experiment log. An agent can read the previous hypothesis, configuration and score before proposing its next change.
 
-## Two agents, one segmentation task
+In the synthetic cohort, the protocol specifies age **at least 50 years** and left ventricular ejection fraction (LVEF) **below 50%**. We exclude records missing either value. Six of the twelve meet the criteria. If the agent asks for age at least 40 and LVEF below 55%, the same tool runs successfully and returns nine. To check the answer, I compare the arguments with the protocol and rerun the count on the table. This catches an error that a check of the tool’s syntax would miss.
 
-We used cardiac MRI from the M&Ms-2 challenge. The task was to outline the left ventricular cavity, left ventricular myocardium and right ventricular cavity at two points in the cardiac cycle, end-diastole and end-systole. The agents received a short specification covering the label definitions, subject-grouped cross-validation and GPU constraints. We reorganized and renamed the files to obscure the benchmark identity. We used 300 subjects for development and reserved 60 subjects, or 120 phase volumes, for the final evaluation. Keeping both phases of each person together prevented one phase from entering training while the other served as validation. [@mnms2; @seyfarth2026agents]
+![The protocol supplies the thresholds, and the analysis returns the count. Keeping both observations lets a reviewer trace the draft back to its two sources.](assets/cohort-trace.webp){#fig-cohort-trace fig-alt="A five-step trace reads the protocol, retrieves the age and LVEF rules, calls the analysis, obtains six eligible records and drafts a report."}
 
-![Both agents received the same task and development cases. Their chosen models were evaluated on the same 60 held-out subjects.](assets/segmentation-comparison.svg){#fig-agent-comparison fig-alt="A common development set of 300 subjects branches into two independent agent strategies and rejoins at a shared evaluation on 60 held-out subjects."}
+## How does a model learn to use a tool?
 
-One agent explored two- and three-dimensional nnU-Net models alongside custom architectures. The other built its solution around two nnU-Net configurations and an ensemble. Using nnU-Net gave each agent a method with an established procedure for adapting training to a dataset. The differences between the approaches are visible in their choices of candidates and how they combined them. [@isensee2021nnu]
+Reading the protocol can change what the agent does next even when the language model’s weights stay fixed. The eligibility criteria are now in its context. Training plays a different role. It can make a model more likely to choose a useful action the next time it encounters a similar task.
 
-We compared the resulting masks on the same test cases. Dice measures the overlap between a predicted region and its reference. The 95th-percentile Hausdorff distance, or HD95, measures how far apart their boundaries are toward the upper end of the surface-distance distribution. A reasonably high Dice can coexist with a misplaced stretch of boundary. We therefore looked at both measures by structure and patient.
+Toolformer gives a concrete example. Starting with a few demonstrations of each tool, the researchers had a language model propose calls in ordinary text. They kept examples where the returned answer helped predict the words that followed, then trained the model on those examples. A calculator call became worth learning when its result helped complete the passage. In our cohort example, the choice of feedback matters just as much. Rewarding any successful calculation would give the count of nine as much credit as the correct count of six. [@schick2023toolformer]
 
-The agents’ strategies produced broadly similar ranges of scores in this comparison. The left ventricular myocardium generally had lower Dice than the left ventricular cavity. That pattern gives me a concrete place to look next. I would start with the myocardium contours in the cases where predictions diverged and ask which decisions in the pipeline could explain the difference.
+## Can two agents build a cardiac segmentation pipeline?
 
-## An open question from a statistics paper
+We gave two coding agents the same cardiac MRI task. Each had to build a pipeline to outline the left ventricular cavity, the left ventricular myocardium and the right ventricular cavity. We used short-axis images from the M&Ms-2 challenge and reorganized and renamed the files to obscure the benchmark identity. The agents had 300 subjects for development. We kept both cardiac phases of each person together in fivefold cross-validation and reserved a further 60 subjects for the final comparison. [@seyfarth2026agents; @mnms2]
 
-Horiguchi and colleagues describe how to design and analyse a randomized trial using **average hazard**, a measure of the event rate over a specified time window. One question in their discussion is whether investigators could update the required sample size during a trial using pooled, blinded information. This makes a useful assignment for an agent because the proposed extension can be traced to a particular passage, and its behaviour under stated assumptions can be studied through simulation. [@horiguchi2026average]
+From the same brief, the agents made different choices. Agent A tried two- and three-dimensional nnU-Net models and three custom architectures. Agent B developed two nnU-Net configurations and combined their predictions. Both could draw on nnU-Net’s established procedure for adapting segmentation models to a dataset. [@isensee2021nnu]
 
-For the talk, I asked the agent to select a question from the paper, implement a proposed solution and test its weaknesses. It chose blinded sample-size re-estimation. Its prototype allowed one look at pooled data, updated an estimate of variability and recommended a sample size subject to a cap. The intended treatment effect and the final test stayed fixed. Because the data were pooled, the rule could estimate variability while the treatment-group difference remained hidden.
+![The two agents’ choices of models and ensembles. Agent A explored a wider range of architectures, while Agent B compared configurations of nnU-Net.](assets/agent-model-choices.png){#fig-agent-comparison fig-alt="Diagrams of two independent model searches, including nnU-Net variants and three custom candidates for Agent A."}
 
-The agent ran simulations under several scenarios. In its example with a weaker true treatment effect, the estimated probability of detecting that effect moved from about 39% with the fixed design to 40% with the proposed update. The result made a limitation of the rule easy to discuss. A blinded look at variability gave the rule little information about how much weaker the underlying treatment effect had become.
+We compared the predictions with expert contours on 120 held-out volumes, one at end-diastole and one at end-systole for each of the 60 subjects. Dice measures how much two regions overlap. The 95th-percentile Hausdorff distance (HD95) measures how far apart their boundaries are near the upper end of the distance distribution. Together they let us see when an apparently good overlap hides a local boundary error.
 
-Those figures came from the agent’s demonstration. An independent statistical validation remains open. A reviewer could start by recreating one scenario from the original paper, checking the implementation against it, and then examining the false-positive rate and power of the proposed rule across fresh simulations. The original paper and the proposed extension each need their own evidence.
+![Segmentation scores on the same held-out subjects. Higher Dice indicates better overlap. Lower HD95 indicates closer boundaries.](assets/held-out-segmentation.png){#fig-agent-scores fig-alt="Box plots compare three model strategies by structure. Myocardium Dice tends to be lower than left ventricular cavity Dice. HD95 in millimetres is plotted on a logarithmic scale."}
 
-## What I ask to see afterward
+The score distributions broadly overlapped, and the myocardium generally had lower Dice than the left ventricular cavity. I would start a closer review there, by looking at the actual contours on cases where the models disagreed.
 
-| When I ask… | I want to inspect… |
-|---|---|
-| Which segmentation approach worked better? | Predictions from both approaches on the same patients, the metric definitions, and the individual cases behind the summary. |
-| Does the statistical proposal behave as intended? | The published starting point, assumptions, simulation code, and results under a null effect as well as an effect worth detecting. |
-| What should we try next? | One unresolved question, the observation that raised it, and a comparison that could change our interpretation. |
+## Can an agent improve a cine MRI autoencoder?
 
-For either project I can delegate the implementation, rerun a comparison and inspect the output myself. A table of paired results or a short script that exposes an assumption often tells me more about the next experiment than a polished summary. My [research workflow guide](../../projects/ai-empowered-scientist/index.qmd) shows how I organize this work across project sessions and my literature wiki.
+For a second study, we gave one agent an existing model and asked it to improve how well it reconstructed a cardiac cine sequence. The autoencoder took a 256 × 256 image through 32 time frames, compressed it and tried to reconstruct it. We scored the reconstruction with a fixed validation loss combining absolute pixel error and a perceptual loss. A lower value was better. [@seyfarth2026autoresearch]
+
+We ran the same agent in three separate workspaces. In each, it read the experiment history, recorded a hypothesis, made an allowed change and trained the model. It kept improvements and reverted other changes. Each workspace had a budget of 30 experiments, with up to three hours per experiment. What changed across the three searches was the guidance and the set of changes the agent could make.
+
+| Instructions and permissions | Best validation loss |
+|---|---:|
+| **P0.** We specified the task and workflow. The agent could tune hyperparameters in the training configuration. | 0.0378 |
+| **P1.** We added information about the architecture and data, and allowed changes to training augmentation. | 0.0461 |
+| **P2.** We added expert guidance on unstable training, the option to consult literature and full access to the training code. | 0.0303 |
+
+![Validation loss over the three searches. Circles show individual experiments, lines the best loss so far, and stars the best run. The intermediate trajectories were digitized from the original plots and are approximate. The labels give the reported best scores.](assets/autoresearch-search.webp){#fig-autoresearch fig-alt="P2 reaches the lowest validation loss at 0.0303, followed by P0 at 0.0378 and P1 at 0.0461."}
+
+P2 found the lowest validation loss. P1 finished above P0 despite its extra context and permissions. Each specification changed several things together, so these searches cannot isolate the effect of expert guidance, code access or augmentation. The agent also used validation loss to decide which changes to keep. Testing the selected configurations on fresh cases would answer a different question about how well those improvements carry over.
+
+## What I ask to see after an experiment
+
+For the segmentation task, I want the models’ predictions on the same unseen patients and the contours behind the scores. For the autoencoder, I want the history of changes, the corresponding scores and the saved configuration that produced the best one. Both requests follow from the question we gave the agent. Deciding up front what evidence would answer it makes the work much easier to review.
+
+My [research workflow guide](../../projects/ai-empowered-scientist/index.qmd) shows how I organize these records across projects and use my literature wiki to give agents access to earlier work.
 
 ## References

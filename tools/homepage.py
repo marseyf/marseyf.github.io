@@ -53,10 +53,9 @@ def render_homepage(site, papers):
     screen_count = len(groups) + 3
     milestone = content['milestone']
     talk = sorted(site['talks'], key=lambda item: item['date'], reverse=True)[0] if site['talks'] else None
-    note = content['note']
 
-    def onward(target, title, number, extra=''):
-        return f'''<footer class="h-screen-footer h-container">{extra}
+    def onward(target, title, number):
+        return f'''<footer class="h-screen-footer h-container">
         <a class="h-next" href="#{target}">{e(title)} {icon('arrow-down')}</a>
         <span class="h-screen-number" aria-label="Section {number} of {screen_count}">{number:02} / {screen_count:02}</span></footer>'''
 
@@ -131,12 +130,11 @@ def render_homepage(site, papers):
         identifier = 'publications' if i == 0 else f'publications-{i + 1}'
         next_id = f'publications-{i + 2}' if i + 1 < len(groups) else 'news'
         next_title = 'Continue publications' if i + 1 < len(groups) else 'Research updates'
-        research_link = '<a class="h-secondary-link" href="research.html">Research directions ' + icon('arrow-up-right') + '</a>' if i + 1 == len(groups) else ''
         legacy = '<span id="research" class="h-anchor" aria-hidden="true"></span>' if i == 0 else ''
         markup += f'''<section class="h-screen h-publications" id="{identifier}" aria-labelledby="{identifier}-title" data-nav="publications">{legacy}
         <div class="h-section-body h-container">{heading('Publications', content['publications_subtitle'], identifier + '-title', f'{i + 1:02} / {len(groups):02}')}
         <div class="h-publication-list">{''.join(publication(p) for p in group)}</div></div>
-        {onward(next_id, next_title, i + 2, research_link)}</section>'''
+        {onward(next_id, next_title, i + 2)}</section>'''
 
     news = sorted(site['news'], key=lambda item: item['date'], reverse=True)
     older_news = ''
@@ -163,19 +161,17 @@ def render_homepage(site, papers):
         <h4>{e(title)}</h4>{f'<p class="h-talk-subtitle">{e(subtitle)}</p>' if subtitle else ''}
         <p class="h-talk-place">{e(talk['event'])}<br>{e(talk['location'])}</p>
         <div class="h-talk-links">{session_link}{media}</div></article>'''
-    further_notes = ''.join(
-        f'<li><a href="{link(item["url"])}">{e(item["title"])} {icon("arrow-right")}</a></li>'
-        for item in content['further_notes']
+    note_previews = ''.join(
+        f'''<li><a class="h-note-preview" href="{link(note['url'])}">
+        <img src="{link(note['url'] + note['thumbnail'])}" width="320" height="200" loading="lazy" decoding="async" alt="">
+        <div><h4>{e(note['title'])}</h4><p>{e(note['description'])}</p></div></a></li>'''
+        for note in content['notes']
     )
-    topics = ''.join(f'<li><span aria-hidden="true">{i:02}</span>{e(topic)}</li>' for i, topic in enumerate(note['topics'], 1))
     markup += f'''<section class="h-screen h-outreach" id="talks" aria-labelledby="talks-title" data-nav="talks">
       <div class="h-section-body h-container">{heading('Talks & research notes', 'Presentations and explanations of my research.', 'talks-title')}
         <div class="h-outreach-grid"><div><h3 class="h-column-title">Talks &amp; outreach</h3>{talk_card}</div>
-          <div id="notes"><h3 class="h-column-title">Research notes</h3><article class="h-note-card">
-            <p class="h-eyebrow">{e(note['category'])} · <time datetime="{e(note['date'])}">{date.fromisoformat(note['date']):%d %b %Y}</time></p>
-            <h4><a href="{link(note['url'])}">{e(note['title'])}</a></h4><p class="h-note-subtitle">{e(note['subtitle'])}</p><p>{e(note['text'])}</p>
-            <ol class="h-note-topics">{topics}</ol><a class="h-text-link" href="{link(note['url'])}">Read the article {icon('arrow-up-right')}</a>
-          </article><ul class="h-further-notes">{further_notes}</ul></div></div>
+          <div id="notes"><h3 class="h-column-title">Research notes</h3>
+          <ul class="h-note-list">{note_previews}</ul></div></div>
       </div>
       <aside class="h-contact" aria-labelledby="contact-title"><h3 id="contact-title">Find me online</h3>{socials(profile, 'Find me online')}</aside>
       <footer class="h-end-footer h-container"><p>{e(profile['name'])} <span aria-hidden="true">·</span> {e(profile['institution'])}</p><a href="#about">Back to top {icon('arrow-up')}</a><span class="h-screen-number" aria-label="Section {screen_count} of {screen_count}">{screen_count:02} / {screen_count:02}</span></footer>

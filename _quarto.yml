@@ -18,12 +18,6 @@ project:
     - python3 tools/build-content.py
   render:
     - index.qmd
-    - research.qmd
-    - publications.qmd
-    - blog.qmd
-    - about.qmd
-    - news.qmd
-    - outreach.qmd
     - "projects/**/*.qmd"
     - "posts/**/*.qmd"
     - "!posts/first-article/**"

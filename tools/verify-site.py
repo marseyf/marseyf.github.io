@@ -66,16 +66,18 @@ for path, page in pages.items():
         elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
             errors.append(f'{path.relative_to(SITE)}: missing anchor {link}')
 
-routes = ['index', 'research', 'publications', 'blog', 'about', 'news', 'outreach']
-for name in routes:
-    path = (SITE / f'{name}.html').resolve()
-    if path not in pages:
-        errors.append(f'Missing page: {name}')
-    elif pages[path].h1 != 1:
-        errors.append(f'{name}: expected one H1, got {pages[path].h1}')
+home_page = pages[(SITE / 'index.html').resolve()]
+if home_page.h1 != 1 or home_page.profile_h1 != 1:
+    errors.append('Homepage must have one H1 in its profile panel')
 
-if pages[(SITE / 'index.html').resolve()].profile_h1 != 1:
-    errors.append('Homepage name must stay inside the colored profile panel')
+legacy_routes = {f'{name}.html' for name in ('about', 'news', 'publications', 'research', 'outreach', 'blog')}
+search_entries = json.loads((SITE / 'search.json').read_text())
+search_paths = {urlsplit(entry['href']).path.lstrip('/') for entry in search_entries}
+for route in sorted(legacy_routes):
+    if (SITE / route).exists() or route in search_paths:
+        errors.append(f'Retired page present in output or search: {route}')
+if (SITE / 'blog.xml').exists():
+    errors.append('Retired blog listing feed present in output')
 
 for project in ['voldit', 'cardiodit']:
     project_page = (SITE / f'projects/{project}/index.html').resolve()
@@ -94,9 +96,17 @@ for css_path in [SITE / 'assets/homepage.css', SITE / 'assets/project-pages.css'
             errors.append(f'{css_path.name}: missing CSS resource {url}')
 
 home = (SITE / 'index.html').read_text()
-pub = pages[(SITE / 'publications.html').resolve()]
 data = json.loads((ROOT / '_data/publications.json').read_text())
-profile = json.loads((ROOT / '_data/site.json').read_text())['profile']
+site_data = json.loads((ROOT / '_data/site.json').read_text())
+profile = site_data['profile']
+for note in site_data['homepage']['notes']:
+    note_dir = SITE / note['url']
+    note_page = (note_dir / 'index.html').resolve()
+    if note_page not in pages or pages[note_page].h1 != 1:
+        errors.append(f'Missing research note or invalid H1: {note["title"]}')
+    if not (note_dir / note['thumbnail']).is_file():
+        errors.append(f'Missing research-note preview image: {note["title"]}')
+
 if profile['portrait'] not in pages[(SITE / 'index.html').resolve()].links:
     errors.append('Homepage must use the configured original portrait')
 for project in ['voldit', 'cardiodit']:
@@ -104,7 +114,7 @@ for project in ['voldit', 'cardiodit']:
     if 'assets/homepage.' in project_html or 'slate-homepage' in project_html:
         errors.append(f'{project}: homepage styles or scripts leaked into project page')
 for paper in data:
-    if paper['id'] not in pub.ids or paper['id'] not in pages[(SITE / 'index.html').resolve()].ids:
+    if paper['id'] not in home_page.ids:
         errors.append(f'Missing publication: {paper["id"]}')
     if paper.get('project_url'):
         project_page = (SITE / paper['project_url'] / 'index.html').resolve()
@@ -122,12 +132,14 @@ if '{{<' in home or '```' in home:
     errors.append('Unrendered shortcode or code fence on homepage')
 if re.search(r'class="(?:portfolio-home|home-columns)[^"]*page-columns', home):
     errors.append('Quarto margin layout overrides the homepage grid')
-if 'posts/first-article' in (SITE / 'search.json').read_text():
+if any(path.startswith('posts/first-article/') for path in search_paths):
     errors.append('Draft included in search')
 if (SITE / 'posts/first-article/index.html').exists():
     errors.append('Draft page published')
-if '2026-11-13' not in (SITE / 'outreach.html').read_text():
-    errors.append('Missing ESC talk date')
+if site_data['talks']:
+    talk_date = max(talk['date'] for talk in site_data['talks'])
+    if f'datetime="{talk_date}"' not in home:
+        errors.append('Missing latest talk date on the homepage')
 if any(p.name.startswith('_data') for p in SITE.iterdir()):
     errors.append('Source content data copied to public output')
 
