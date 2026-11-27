@@ -20,7 +20,7 @@ The research notes use Source Serif 4 and Source Sans 3 through `styles.css`. Pr
 
 ### Portrait and social icons
 
-The homepage uses the original uploaded portrait at `assets/profile.png`, displayed at its original 3:4 aspect ratio without cropping or image generation. To replace it, supply an actual portrait, update `profile.portrait` and `profile.portrait_alt`, and update the intrinsic dimensions in `tools/homepage.py` if needed. Keep the original asset unless a replacement is explicitly requested.
+The homepage portrait is set by `profile.portrait` and `profile.portrait_alt`. The 3:4 frame uses `.h-portrait img` in `assets/homepage.css` to crop the conference photograph for desktop and mobile. When replacing it, check the framing and update the image dimensions in `tools/homepage.py`.
 
 The `linkedin`, `lab_github`, and `github` values control labeled icon links in the homepage navigation, contact band, and research-note masthead. A null value hides the corresponding icon. Icons have accessible names and native hover tooltips.
 

@@ -104,7 +104,7 @@ def render_homepage(site, papers):
         <h3><a href="{link(talk['url'])}">{e(content['talk_preview_title'])} {icon('arrow-up-right')}</a></h3>
         <p>{e(talk['event'])} · {e(talk['location'].split(',')[0])}</p></article>'''
 
-    markup = f'''<link rel="stylesheet" href="assets/homepage.css?v=2">
+    markup = f'''<link rel="stylesheet" href="assets/homepage.css?v=4">
     <a class="skip-link h-skip-link" href="#main-content">Skip to main content</a>
     {render_masthead(profile)}
     <div class="h-home" id="main-content" tabindex="-1">
@@ -116,7 +116,7 @@ def render_homepage(site, papers):
         </header>
         <div class="h-about"><h2>About me</h2><p>{e(profile['intro'])}</p><p>{e(content['about_detail'])}</p></div>
       </div>
-      <img class="h-portrait" src="{link(profile['portrait'])}" width="288" height="384" alt="{e(profile['portrait_alt'])}" fetchpriority="high" decoding="async">
+      <div class="h-portrait"><img src="{link(profile['portrait'])}" width="1800" height="2400" alt="{e(profile['portrait_alt'])}" fetchpriority="high" decoding="async"></div>
       </div>
       <aside class="h-latest" aria-labelledby="latest-title"><div class="h-container">
         <h2 id="latest-title">Latest news</h2><div class="h-latest-grid">

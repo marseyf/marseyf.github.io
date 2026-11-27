@@ -206,13 +206,21 @@ if len(palettes) != 2:
     errors.append('Expected light and dark palettes')
 
 home_css = (ROOT / 'assets/homepage.css').read_text()
-home_colors = dict(re.findall(r'(--h-[\w-]+):\s*(#[0-9a-fA-F]{6})', home_css))
-for foreground in ['--h-heading', '--h-body', '--h-secondary', '--h-accent']:
-    for background in ['--h-canvas', '--h-panel', '--h-nav']:
-        a, b = sorted([luminance(home_colors[foreground]), luminance(home_colors[background])])
+color_blocks = [block for block in re.findall(r'\{([^{}]+)\}', home_css) if '--h-canvas:' in block]
+if len(color_blocks) != 2:
+    errors.append('Expected shared light and dark research note palettes')
+for block in color_blocks:
+    colors = dict(re.findall(r'(--h-[\w-]+):\s*(#[0-9a-fA-F]{6})', block))
+    pairs = [(fg, bg) for fg in ('--h-heading', '--h-body', '--h-secondary', '--h-accent')
+             for bg in ('--h-canvas', '--h-panel', '--h-nav')]
+    if '--h-wine' in colors:
+        pairs.extend([('--h-ivory', '--h-wine'), ('--h-rose', '--h-wine'),
+                      ('--h-ivory', '--h-deep-wine'), ('--h-rose', '--h-deep-wine')])
+    for fg, bg in pairs:
+        a, b = sorted([luminance(colors[fg]), luminance(colors[bg])])
         if (b+.05)/(a+.05) < 4.5:
-            errors.append(f'Homepage contrast below 4.5:1: {foreground} / {background}')
+            errors.append(f'Homepage or research note contrast below 4.5:1: {fg} / {bg}')
 
 if errors:
     raise SystemExit('Site checks failed:\n- ' + '\n- '.join(errors))
-print(f'Passed: {len(pages)} HTML pages, local links/assets/anchors, {len(data)} publications, original homepage portrait, project style isolation, 3D/4D volume integrity, profile icons, draft exclusion, and light/dark/slate text contrast.')
+print(f'Passed: {len(pages)} HTML pages, local links/assets/anchors, {len(data)} publications, original homepage portrait, project style isolation, 3D/4D volume integrity, profile icons, draft exclusion, and text contrast.')

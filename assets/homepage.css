@@ -1,4 +1,4 @@
-/* The slate homepage and the masthead shared with its research notes. */
+/* Homepage and research note styles. */
 @font-face {
   font-family: "Homepage Sans";
   src: url("fonts/SourceSans3VF-Upright.ttf.woff2") format("woff2");
@@ -7,14 +7,18 @@
   font-display: swap;
 }
 :is(body.slate-homepage, body.research-note) {
-  --h-canvas: #344e5a;
-  --h-nav: #304752;
-  --h-panel: #42616c;
-  --h-heading: #f1f5f6;
-  --h-body: #dbe5e8;
-  --h-secondary: #cbdbe0;
-  --h-accent: #a9e0de;
-  --h-rule: #718b95;
+  --h-canvas: #f8f5f6;
+  --h-nav: #f8f5f6;
+  --h-panel: #f0e6e9;
+  --h-heading: #361e2e;
+  --h-body: #432d3b;
+  --h-secondary: #65515e;
+  --h-accent: #982d50;
+  --h-rule: #b89ba7;
+  --h-wine: #5c2d3f;
+  --h-deep-wine: #462030;
+  --h-ivory: #fff6ed;
+  --h-rose: #ffb0c4;
   --h-font: "Homepage Sans", "Segoe UI", sans-serif;
   /* One scale by text role; desktop type does not grow with the viewport. */
   --h-name: 3.25rem;
@@ -30,7 +34,7 @@ body.slate-homepage {
   --site-canvas: var(--h-canvas);
   --site-ink: var(--h-heading);
   --site-focus: var(--h-accent);
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--h-canvas);
   color: var(--h-body);
   font: 400 var(--h-body-size)/1.6 var(--h-font);
@@ -120,10 +124,26 @@ body.slate-homepage .h-about { margin-top: clamp(26px, 4svh, 44px); }
 body.slate-homepage .h-about h2, body.slate-homepage .h-latest h2 { font-size: var(--h-subheading); }
 body.slate-homepage .h-about p { margin-top: 14px; max-width: 68ch; }
 body.slate-homepage .h-portrait {
-  display: block; width: auto; height: min(54svh, 560px); max-width: 100%;
-  aspect-ratio: 3 / 4; justify-self: end; border-radius: 6px; object-fit: contain;
+  position: relative; overflow: hidden; width: min(40.5svh, 420px, 100%);
+  aspect-ratio: 3 / 4; justify-self: end; border-radius: 6px;
 }
-body.slate-homepage .h-latest { background: var(--h-panel); padding-block: clamp(22px, 3svh, 32px); }
+body.slate-homepage .h-portrait img {
+  position: absolute; top: 0; left: 0; width: 168%; max-width: none; height: auto;
+  transform: translate(-16%, -4%);
+}
+body.slate-homepage .h-latest {
+  --h-heading: var(--h-ivory);
+  --h-body: var(--h-ivory);
+  --h-accent: var(--h-rose);
+  background: var(--h-wine); padding-block: clamp(22px, 3svh, 32px);
+}
+body.slate-homepage .h-introduction .h-screen-footer {
+  --h-accent: var(--h-ivory);
+  --h-secondary: var(--h-ivory);
+  background: var(--h-deep-wine);
+  box-shadow: 0 0 0 100vmax var(--h-deep-wine);
+  clip-path: inset(0 -100vmax);
+}
 body.slate-homepage .h-latest h2 { margin-bottom: 16px; }
 body.slate-homepage .h-latest-grid { display: grid; grid-template-columns: 1fr 1fr; }
 body.slate-homepage .h-latest-grid article + article { border-left: 1px solid var(--h-rule); padding-left: clamp(32px, 5vw, 80px); }
@@ -245,7 +265,7 @@ body.slate-homepage .h-end-footer > a { white-space: nowrap; }
   :is(body.slate-homepage, body.research-note) .h-nav .h-socials { border: 0; }
   body.slate-homepage .h-screen { min-height: calc(100svh - var(--h-nav-height)); }
   body.slate-homepage .h-profile { padding-block: 40px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
-  body.slate-homepage .h-portrait { max-height: 400px; margin-top: 8px; }
+  body.slate-homepage .h-portrait { max-width: min(100%, 300px); margin-top: 8px; }
   body.slate-homepage .h-section-body { padding-top: 40px; }
   body.slate-homepage .h-section-heading { margin-bottom: 32px; }
   body.slate-homepage .h-publication { grid-template-columns: 1fr 3fr; gap: 24px; padding-block: 24px; }
@@ -290,7 +310,59 @@ body.slate-homepage .h-end-footer > a { white-space: nowrap; }
   body.slate-homepage .h-end-footer .h-screen-number { bottom: 20px; }
 }
 
-body.research-note { padding-top: var(--h-nav-height); }
+body.research-note {
+  --site-canvas: var(--h-canvas);
+  --site-surface: var(--h-panel);
+  --site-surface-raised: var(--h-nav);
+  --site-ink: var(--h-heading);
+  --site-muted: var(--h-secondary);
+  --site-line: var(--h-rule);
+  --site-line-strong: var(--h-secondary);
+  --site-cyan: var(--h-accent);
+  --site-cyan-soft: var(--h-panel);
+  --site-focus: var(--h-accent);
+  --bs-body-bg: var(--h-canvas);
+  --bs-body-color: var(--h-body);
+  --bs-emphasis-color: var(--h-heading);
+  --bs-border-color: var(--h-rule);
+  color-scheme: light;
+  background: var(--h-canvas);
+  color: var(--h-body);
+  padding-top: var(--h-nav-height);
+}
+body.research-note.quarto-dark {
+  --h-canvas: #241b21;
+  --h-nav: #30212a;
+  --h-panel: #392a33;
+  --h-heading: #fff6ed;
+  --h-body: #efe4e8;
+  --h-secondary: #d6bcc6;
+  --h-accent: #ffb0c4;
+  --h-rule: #886b78;
+  color-scheme: dark;
+}
+body.research-note .sidebar nav[role="doc-toc"] > ul a { border-left-color: var(--h-rule); }
+body.research-note .sidebar nav[role="doc-toc"] li > a:is(.active, :hover) {
+  color: var(--h-accent) !important;
+  border-left-color: var(--h-accent);
+}
+body.research-note :is(.sidebar, figcaption, caption) { color: var(--h-secondary); }
+body.research-note .quarto-title .quarto-category { color: var(--h-secondary); opacity: 1; }
+body.research-note div.callout-tip.callout { border-color: var(--h-rule); border-left-color: var(--h-accent); }
+body.research-note div.callout-tip.callout-style-default > .callout-header {
+  background: var(--h-panel);
+  color: var(--h-heading);
+  opacity: 1;
+}
+body.research-note div.callout-tip .callout-icon::before {
+  background-image: none;
+  content: "\f46b";
+  font-family: bootstrap-icons;
+  color: var(--h-accent);
+}
+body.research-note .nav-footer { background: var(--h-deep-wine); color: var(--h-ivory); }
+body.research-note .nav-footer a { color: var(--h-ivory); }
+body.research-note .nav-footer a:is(:hover, :focus-visible) { color: var(--h-rose); outline-color: var(--h-rose); }
 html:has(body.research-note) { scroll-padding-top: calc(var(--h-nav-height, 68px) + 1rem); }
 body.research-note .h-nav { font: 400 1rem/1.6 var(--h-font); color: var(--h-heading); }
 body.research-note .h-nav a { text-decoration: none; }
