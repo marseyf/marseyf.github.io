@@ -61,7 +61,7 @@
     }
   ],
   "homepage": {
-    "about_detail": "My research connects high-resolution image synthesis with computational efficiency, anatomical and temporal structure, diversity, and memorization.",
+    "about_detail": "My research connects high-resolution image synthesis with computational efficiency, anatomical and temporal structure, diversity, and memorization. I’m also interested in agentic AI and how to build tools that fit the way I work as a researcher.",
     "publications_subtitle": "Generative medical imaging, from models to evaluation.",
     "publication_order": [
       "cardiodit",
