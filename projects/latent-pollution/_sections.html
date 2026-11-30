@@ -1,0 +1,169 @@
+<section class="v-section" id="explore" aria-labelledby="explore-title">
+  <header class="v-section-heading"><h2 id="explore-title">Training and synthesis across resolutions</h2><p>Compare the eight published benchmarks behind the driving illustration.</p></header>
+<div class="lp-showcase" data-switcher>
+  <div class="study-controls" role="group" aria-label="Select model dimensionality">
+    <button type="button" data-show="volume">3D volumes</button>
+    <button type="button" data-show="image">2D images</button>
+  </div>
+  <div data-view="volume" class="lp-chart-view">
+    <div class="lp-chart-callout">
+      <p class="lp-readout-label">Synthesis · 10,000 volumes</p>
+      <p class="lp-hero-reading"><strong>362.3</strong><span>kg CO₂e</span></p>
+      <p class="lp-caption-text">Estimated emissions at 256² × 192 voxels using the study’s EU-27 electricity mix.</p>
+    </div>
+    <div class="lp-log-chart">
+      <table aria-label="3D volumes, estimated emissions in kilograms of carbon dioxide equivalent">
+        <thead><tr><th scope="col">Resolution</th><th scope="col" class="lp-track-cell"><span class="visually-hidden">Emissions on a log scale</span></th><th scope="col" class="lp-num-head"><i class="lp-key-train" aria-hidden="true"></i>Train</th><th scope="col" class="lp-num-head"><i class="lp-key-generate" aria-hidden="true"></i>Generate</th></tr></thead>
+        <tbody>
+        <tr data-resolution="64³">
+          <th scope="row">64³</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 21.73%; --generate: 44.36%"><span></span></div></td>
+          <td class="lp-train-value">0.74</td><td class="lp-generate-value">5.95</td>
+        </tr>
+        <tr data-resolution="128³">
+          <th scope="row">128³</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 32.53%; --generate: 64.03%"><span></span></div></td>
+          <td class="lp-train-value">2.0</td><td class="lp-generate-value">36.4</td>
+        </tr>
+        <tr data-resolution="192³">
+          <th scope="row">192³</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 43.51%; --generate: 79.60%"><span></span></div></td>
+          <td class="lp-train-value">5.5</td><td class="lp-generate-value">152.8</td>
+        </tr>
+        <tr data-resolution="256² × 192">
+          <th scope="row">256² × 192</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 48.86%; --generate: 88.98%"><span></span></div></td>
+          <td class="lp-train-value">9.0</td><td class="lp-generate-value">362.3</td>
+        </tr>
+        </tbody>
+      </table>
+      <p class="lp-scale-note">Each vertical guide marks a tenfold increase, from 0.1 to 1,000 kg CO₂e.</p>
+    </div>
+  </div>
+  <div data-view="image" class="lp-chart-view">
+    <div class="lp-chart-callout">
+      <p class="lp-readout-label">Synthesis · 10,000 images</p>
+      <p class="lp-hero-reading"><strong>18.2</strong><span>kg CO₂e</span></p>
+      <p class="lp-caption-text">Estimated emissions at 512² pixels using the study’s EU-27 electricity mix.</p>
+    </div>
+    <div class="lp-log-chart">
+      <table aria-label="2D images, estimated emissions in kilograms of carbon dioxide equivalent">
+        <thead><tr><th scope="col">Resolution</th><th scope="col" class="lp-track-cell"><span class="visually-hidden">Emissions on a log scale</span></th><th scope="col" class="lp-num-head"><i class="lp-key-train" aria-hidden="true"></i>Train</th><th scope="col" class="lp-num-head"><i class="lp-key-generate" aria-hidden="true"></i>Generate</th></tr></thead>
+        <tbody>
+        <tr data-resolution="192²">
+          <th scope="row">192²</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 15.05%; --generate: 39.58%"><span></span></div></td>
+          <td class="lp-train-value">0.40</td><td class="lp-generate-value">3.83</td>
+        </tr>
+        <tr data-resolution="256²">
+          <th scope="row">256²</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 15.05%; --generate: 41.09%"><span></span></div></td>
+          <td class="lp-train-value">0.4</td><td class="lp-generate-value">4.4</td>
+        </tr>
+        <tr data-resolution="320²">
+          <th scope="row">320²</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 17.47%; --generate: 45.15%"><span></span></div></td>
+          <td class="lp-train-value">0.5</td><td class="lp-generate-value">6.4</td>
+        </tr>
+        <tr data-resolution="512²">
+          <th scope="row">512²</th>
+          <td class="lp-track-cell" aria-hidden="true"><div class="lp-log-track" style="--train: 22.44%; --generate: 56.50%"><span></span></div></td>
+          <td class="lp-train-value">0.79</td><td class="lp-generate-value">18.2</td>
+        </tr>
+        </tbody>
+      </table>
+      <p class="lp-scale-note">Each vertical guide marks a tenfold increase, from 0.1 to 1,000 kg CO₂e.</p>
+    </div>
+  </div>
+  <p class="study-source lp-figure-source">Estimates cover 150,000 training iterations or 10,000 generated samples. <a href="https://arxiv.org/html/2407.14892v1#S3.F1">Figure 1 and reported means</a></p>
+</div>
+
+  <div class="study-panel lp-grid-context">
+    <details class="lp-factors-table">
+      <summary>Compare the selected workload across six electricity mixes</summary>
+      <div class="lp-table-scroll" tabindex="0" role="region" aria-label="Electricity mix comparison">
+        <table class="study-table"><caption>Annual grid factors used in the study. Calculated emissions apply to the selected workload.</caption>
+          <thead><tr><th scope="col">Grid</th><th scope="col">g CO₂e/kWh</th><th scope="col">Calculated kg CO₂e</th></tr></thead>
+          <tbody id="lp-grid-factors">
+            <tr><th scope="row">EU-27</th><td>251</td><td>90.6</td></tr>
+            <tr><th scope="row">Sweden</th><td>7</td><td>2.53</td></tr>
+            <tr><th scope="row">Germany</th><td>366</td><td>132.1</td></tr>
+            <tr><th scope="row">Poland</th><td>666</td><td>240.3</td></tr>
+            <tr><th scope="row">China</th><td>582</td><td>210</td></tr>
+            <tr><th scope="row">USA</th><td>390</td><td>140.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="study-source">The calculator holds facility energy per iteration or generated sample constant. It recovers this energy from the published EU-27 estimate, then multiplies by the selected 2022 grid factor. <a href="https://arxiv.org/html/2407.14892v1#S2.E1">Equation 1</a> · <a href="https://arxiv.org/html/2407.14892v1#S3.T1">Table 1</a></p>
+  </div>
+  <a class="v-next" href="#method">How the estimates were made <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="method" aria-labelledby="method-title">
+  <header class="v-section-heading">
+    <h2 id="method-title">From power draw to a carbon estimate</h2>
+    <p>The authors instrumented diffusion training and sampling on NVIDIA A100 hardware.</p>
+  </header>
+  <div class="study-panel lp-method">
+    <figure class="lp-ct-example">
+      <div class="lp-ct-image"><img id="lp-ct-slice" src="assets/ct-example/slice-09.webp" width="320" height="320" loading="lazy" alt="Axial level 9 of 17 sampled from the same public CT-ORG scan"></div>
+      <div class="lp-ct-depth" hidden><label for="lp-ct-level">Axial level</label><output id="lp-ct-output" for="lp-ct-level">9 of 17</output><input id="lp-ct-level" type="range" min="1" max="17" step="1" value="9" aria-controls="lp-ct-slice" aria-valuetext="Level 9 of 17"></div>
+      <figcaption>One 2D CT slice at a time through a real volume, sampled every 15 mm from abdomen to chest. Rister et al., <a href="https://doi.org/10.7937/tcia.2019.tt7f4v7o">CT-ORG / TCIA</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · <a href="assets/ct-example/source.json">Display settings</a></figcaption>
+    </figure>
+    <div class="lp-measures">
+    <div class="lp-measure">
+      <h3>Measured on the machine</h3>
+      <dl>
+        <div><dt>Training</dt><dd><strong>6,000</strong> iterations</dd></div>
+        <div><dt>Synthesis</dt><dd><strong>50</strong> samples</dd></div>
+      </dl>
+      <p>Carbontracker recorded CPU and GPU power. The experiments used a pretrained VQ-GAN and tracked the diffusion stage.</p>
+    </div>
+    <div class="lp-measure">
+      <h3>Projected to a benchmark run</h3>
+      <dl>
+        <div><dt>Training</dt><dd><strong>150,000</strong> iterations</dd></div>
+        <div><dt>Synthesis</dt><dd><strong>10,000</strong> samples</dd></div>
+      </dl>
+      <p>The study scaled energy use to each workload, applied a facility power usage effectiveness factor of 1.55, then multiplied by grid carbon intensity.</p>
+    </div>
+    </div>
+    <div class="lp-equation"><span>Facility energy <small>kWh</small></span><b aria-hidden="true">×</b><span>Grid intensity <small>kg CO₂e/kWh</small></span><b aria-hidden="true">=</b><span>Emissions <small>kg CO₂e</small></span></div>
+  </div>
+  <p class="study-source lp-method-source">The benchmark used 120 in-house CT scans. The separate CT-ORG example illustrates image dimensions. The authors used 0.251 kg CO₂e/kWh for the EU-27 average. <a href="https://arxiv.org/html/2407.14892v1#S2.SS4">Measurement protocol</a></p>
+  <a class="v-next" href="#results">Compare design choices <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="results" aria-labelledby="results-title">
+  <header class="v-section-heading">
+    <h2 id="results-title">Which choices changed the footprint?</h2>
+    <p>The study varied denoising steps, architecture size, and GPU count in separate experiments.</p>
+  </header>
+  <div class="study-panel lp-results" data-switcher>
+    <div class="study-controls" role="group" aria-label="Choose an emissions experiment">
+      <button type="button" data-show="steps">Sampling steps</button>
+      <button type="button" data-show="size">Model size</button>
+      <button type="button" data-show="gpus">GPU count</button>
+    </div>
+    <div data-view="steps" class="lp-results-view">
+      <div><h3>Shorter denoising trajectories</h3><p>Moving from 50 to 200 steps raised estimated synthesis emissions from 9.3 to 32.3 kg CO₂e for 10,000 volumes. The paper identifies image quality as a separate trade-off.</p><p class="study-source"><a href="https://arxiv.org/html/2407.14892v1#S3.F4">Figure 4b</a></p></div>
+      <table class="study-table lp-result-table"><caption>3D synthesis · EU-27 grid</caption><thead><tr><th scope="col">Denoising steps</th><th scope="col">kg CO₂e</th></tr></thead><tbody>
+        <tr><th scope="row">50</th><td>9.3</td></tr><tr><th scope="row">100</th><td>16.9</td></tr><tr><th scope="row">200</th><td>32.3</td></tr>
+      </tbody></table>
+    </div>
+    <div data-view="size" class="lp-results-view">
+      <div><h3>Larger 3D networks</h3><p>At a fixed 192³ resolution, increasing network size raised emissions in both phases. The architectures differed in channels, residual blocks, and attention layers.</p><p class="study-source"><a href="https://arxiv.org/html/2407.14892v1#S3.F2">Figure 2b</a></p></div>
+      <table class="study-table lp-result-table"><caption>Estimated kg CO₂e · EU-27 grid</caption><thead><tr><th scope="col">Architecture</th><th scope="col">Training</th><th scope="col">Synthesis</th></tr></thead><tbody>
+        <tr><th scope="row">Small</th><td>3.2</td><td>17.6</td></tr><tr><th scope="row">Medium</th><td>4.4</td><td>58.8</td></tr><tr><th scope="row">Large</th><td>5.5</td><td>152.8</td></tr>
+      </tbody></table>
+    </div>
+    <div data-view="gpus" class="lp-results-view">
+      <div><h3>Distributing 3D training</h3><p>The study estimated 5.5 kg CO₂e on one GPU and 5.9 kg on four GPUs. The authors reported no significant reduction from distributing this workload.</p><p class="study-source"><a href="https://arxiv.org/html/2407.14892v1#S3.F4">Figure 4a</a></p></div>
+      <table class="study-table lp-result-table"><caption>3D training · EU-27 grid</caption><thead><tr><th scope="col">Configuration</th><th scope="col">kg CO₂e</th></tr></thead><tbody>
+        <tr><th scope="row">One GPU</th><td>5.5</td></tr><tr><th scope="row">Four GPUs</th><td>5.9</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <a class="v-next" href="#resources">Read the paper <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

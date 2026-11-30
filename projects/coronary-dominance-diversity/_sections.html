@@ -1,0 +1,70 @@
+<section class="v-section" id="explore" aria-labelledby="explore-title">
+  <header class="v-section-heading"><h2 id="explore-title">Compare coronary dominance</h2><p>The model generated 60 coronary CT angiograms. Four had anatomical errors that prevented classification.</p></header>
+  <div class="study-panel cd-compare" id="cd-compare">
+    <div class="cd-compare-head">
+      <h3>Share of scans</h3>
+      <div class="study-controls" role="group" aria-label="Choose a denominator for synthetic scans" id="cd-denominators" hidden>
+        <button type="button" data-group="classified" aria-pressed="true">56 classifiable</button><button type="button" data-group="all" aria-pressed="false">All 60 generated</button>
+      </div>
+    </div>
+    <div class="cd-legend" aria-hidden="true"><span class="cd-label-real">Real</span><span class="cd-label-synthetic">Synthetic</span></div>
+    <div class="cd-bars">
+      <div class="cd-category">
+        <h4>Right-dominant</h4>
+        <div><div class="cd-chart-line"><span class="visually-hidden">Real</span><div class="cd-track" aria-hidden="true"><i style="width:78.4%"></i></div><strong>78.4%</strong></div>
+          <div class="cd-chart-line cd-generated" data-count="55" data-reported="98.2"><span class="visually-hidden">Synthetic</span><div class="cd-track" aria-hidden="true"><i style="width:98.2%"></i></div><strong>98.2%</strong></div></div>
+      </div>
+      <div class="cd-category">
+        <h4>Left-dominant</h4>
+        <div><div class="cd-chart-line"><span class="visually-hidden">Real</span><div class="cd-track" aria-hidden="true"><i style="width:13%"></i></div><strong>13.0%</strong></div>
+          <div class="cd-chart-line cd-generated" data-count="1" data-reported="1.8"><span class="visually-hidden">Synthetic</span><div class="cd-track" aria-hidden="true"><i style="width:1.8%"></i></div><strong>1.8%</strong></div></div>
+      </div>
+      <div class="cd-category">
+        <h4>Co-dominant</h4>
+        <div><div class="cd-chart-line"><span class="visually-hidden">Real</span><div class="cd-track" aria-hidden="true"><i style="width:8.4%"></i></div><strong>8.4%</strong></div>
+          <div class="cd-chart-line cd-generated" data-count="0" data-reported="0"><span class="visually-hidden">Synthetic</span><div class="cd-track" aria-hidden="true"><i style="width:0%"></i></div><strong>0%</strong></div></div>
+      </div>
+      <div class="cd-category" id="cd-exclusions" hidden>
+        <h4>Unclassifiable</h4>
+        <div><div class="cd-missing">Real percentage unreported</div>
+          <div class="cd-chart-line cd-generated" data-count="4"><span class="visually-hidden">Synthetic</span><div class="cd-track" aria-hidden="true"><i></i></div><strong>6.7%</strong></div></div>
+      </div>
+    </div>
+    <p class="study-note" id="cd-denominator-note" aria-live="polite">The synthetic percentages use the 56 classifiable scans. The real percentages are those printed for the study cohort.</p>
+    <noscript><p class="study-note">With all 60 generated scans in the denominator, 91.7% were right-dominant, 1.7% left-dominant, 0% co-dominant and 6.7% unclassifiable.</p></noscript>
+  </div>
+  <p class="study-source cd-centered">Real cohort, 136 scans. Synthetic percentages for all 60 scans are calculated from the reported outcomes. <a href="https://doi.org/10.1093/ehjdh/ztaf143.029">ESC abstract</a></p>
+  <a class="v-next" href="#method">How the scans were assessed <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="method" aria-labelledby="method-title">
+  <header class="v-section-heading"><h2 id="method-title">Two readings of the same model</h2><p>A visual quality review and a separate anatomical audit asked different questions of the generated scans.</p></header>
+  <div class="cd-method">
+    <figure>
+      <a class="cd-paper-image" href="assets/figure-1-ratings.jpg" aria-label="Open the complete published figure on visual quality and anatomical diversity"><img src="assets/figure-1-ratings.jpg" loading="lazy" width="790" height="446" alt="Figure 1 pairs a blinded visual quality assessment with the study’s schematic of mode collapse across dominance patterns."></a>
+      <figcaption class="study-source">Figure 1, Ghanaat et al. © 2026 The Authors. <a href="https://doi.org/10.1093/ehjdh/ztaf143.029">Abstract</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
+    </figure>
+    <div class="cd-method-notes">
+      <div><h3>Train and sample</h3><p>Of 136 photon-counting coronary CT angiograms, 120 were used for training and 16 for validation. The latent diffusion model produced 60 new volumes.</p></div>
+      <div><h3>Rate visual quality</h3><p>A radiologist assessed 10 randomly selected scans per group under blinding, scoring realism, anatomical correctness, slice consistency and diagnostic quality.</p></div>
+      <div><h3>Label the coronary supply</h3><p>A trained observer classified the dominance pattern in the real and synthetic data. The authors compared category frequencies using a chi-squared goodness-of-fit test.</p></div>
+    </div>
+  </div>
+  <a class="v-next" href="#results">See the observed distributions <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="results" aria-labelledby="results-title">
+  <header class="v-section-heading"><h2 id="results-title">One pattern dominated the output</h2><p>Of 56 classifiable generated scans, 55 were right-dominant and one was left-dominant.</p></header>
+  <div class="cd-result-layout">
+    <figure>
+      <a class="cd-paper-image" href="assets/figure-2-distribution.jpg" aria-label="Open the complete published figure of dominance counts and expected ranges"><img src="assets/figure-2-distribution.jpg" loading="lazy" width="790" height="327" alt="Figure 2 plots observed real and synthetic dominance counts against reference ranges from the literature, with a separate category for unclassifiable scans."></a>
+      <figcaption class="study-source">Figure 2, Ghanaat et al. © 2026 The Authors. <a href="https://doi.org/10.1093/ehjdh/ztaf143.029">Abstract</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
+    </figure>
+    <div class="cd-results-notes">
+      <h3>Anatomical diversity</h3>
+      <p>Co-dominance accounted for 8.4% in the real data. The observer found no co-dominant synthetic scan. Errors in the four excluded volumes included a vessel disconnected from the aortic root.</p>
+      <details><summary>Read the reported statistical tests</summary><p>The real-cohort comparison with population data gave <i>p</i> = 0.335. For the synthetic data, the abstract gives <i>p</i> &lt; 0.005 and Figure 2 labels <i>p</i> = 0.011. Both indicate a departure at the 0.05 level.</p></details>
+    </div>
+  </div>
+  <a class="v-next" href="#resources">Read and cite the abstract <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

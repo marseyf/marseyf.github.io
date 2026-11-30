@@ -1,0 +1,28 @@
+<div class="med-samples" data-switcher>
+  <h2 class="med-gallery-title">Two ways to generate a CT volume</h2>
+  <div class="study-controls" role="group" aria-label="Select a CT dataset">
+    <button type="button" data-show="pccta">Coronary CT</button>
+    <button type="button" data-show="luna">Lung CT</button>
+  </div>
+  <figure data-view="pccta">
+    <div class="med-film">
+      <div class="med-film-labels"><span>Unconditional</span><span>Mask-guided</span></div>
+      <video controls muted playsinline preload="none" poster="assets/pccta.jpg" width="644" height="320" aria-label="Axial sweeps through two synthetic coronary CT examples, unconditional on the left and mask-guided on the right">
+        <source src="assets/pccta.webm" type="video/webm">
+        <a href="assets/pccta.webm">Open the coronary CT sweeps</a>
+      </video>
+    </div>
+    <figcaption>Two independent synthetic coronary CT angiograms. The colors mark conditioning masks.</figcaption>
+  </figure>
+  <figure data-view="luna">
+    <div class="med-film">
+      <div class="med-film-labels"><span>Unconditional</span><span>Mask-guided</span></div>
+      <video controls muted playsinline preload="none" poster="assets/luna.jpg" width="644" height="320" aria-label="Axial sweeps through two synthetic lung CT examples, unconditional on the left and mask-guided on the right">
+        <source src="assets/luna.webm" type="video/webm">
+        <a href="assets/luna.webm">Open the lung CT sweeps</a>
+      </video>
+    </div>
+    <figcaption>Two independent synthetic lung CTs from LUNA16. Teal marks the conditioning mask.</figcaption>
+  </figure>
+  <p class="study-source med-credit">Axial sweeps released by the authors, paired for playback. <a href="https://github.com/Cardio-AI/medlord/tree/ee9f3596a7c88fb83abfd59e934990bf41bcfd76/figures">Original examples</a></p>
+</div>

@@ -1,0 +1,40 @@
+{
+  "collection": "CT-ORG, version 1, volume 0",
+  "datasetCitation": "Rister B, Shivakumar K, Nobashi T, Rubin DL. CT-ORG: A Dataset of CT Volumes With Multiple Organ Segmentations. The Cancer Imaging Archive, 2019.",
+  "datasetUrl": "https://doi.org/10.7937/tcia.2019.tt7f4v7o",
+  "collectionUrl": "https://www.cancerimagingarchive.net/collection/ct-org/",
+  "collectionPaper": "https://doi.org/10.1038/s41597-020-00715-8",
+  "archiveCitation": "Clark K et al. The Cancer Imaging Archive (TCIA): Maintaining and Operating a Public Information Repository. Journal of Digital Imaging, 2013.",
+  "archivePaper": "https://doi.org/10.1007/s10278-013-9622-7",
+  "license": "Creative Commons Attribution 3.0 Unported, as specified by the TCIA collection",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+  "sourceFile": "volumes/volume-0.nii.gz",
+  "sourceUrl": "https://huggingface.co/datasets/MedOtter/ct-org/blob/968fed156ec1a10e204792d8b0f7d25f011bd855/volumes/volume-0.nii.gz",
+  "sourceSha256": "7cd876e2f6d050dcf6ae6b2fb9f4b3053a7aeeb145374db7db3755c3532e9522",
+  "adaptation": "17 sampled axial levels, 15 mm apart, ascending from lower abdomen to lower chest. Canonical RAS volume displayed in radiological convention. Window center 40 HU, width 400 HU. Full image resized to 320 × 320 (Lanczos) and encoded as WebP quality 90.",
+  "canonicalSourceShape": [
+    512,
+    512,
+    75
+  ],
+  "canonicalAxialIndicesZeroBased": [
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72
+  ],
+  "use": "Independent example of slices within a clinical CT acquisition. The published carbon benchmark used 120 in-house CTs."
+}

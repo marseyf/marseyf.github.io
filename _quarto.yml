@@ -5,6 +5,15 @@ project:
     - assets/fonts/*LICENSE.md
     - assets/fonts/InterVariable.woff2
     - assets/project-pages.css
+    - assets/paper-study.css
+    - assets/paper-study.js
+    - projects/*/citation.bib
+    - projects/wad-div/assets/**
+    - projects/latent-pollution/assets/**
+    - projects/memorization-ldm/assets/**
+    - projects/coronary-dominance-diversity/assets/**
+    - projects/single-pass-4d-cmr/assets/**
+    - projects/medlord/assets/**
     - assets/homepage.css
     - assets/homepage.js
     - projects/cardiodit/assets/**

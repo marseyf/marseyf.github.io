@@ -1,0 +1,14 @@
+---
+title: "Rethinking Diversity Metrics in Medical Imaging with Wasserstein Distance"
+description: "A feature-space diversity metric for medical-image datasets."
+page-layout: full
+body-classes: research-project-page paper-study-page wad-div-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-wad-div >}}

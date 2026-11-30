@@ -1,0 +1,36 @@
+<div class="wad-film" aria-labelledby="wad-film-heading">
+  <div class="wad-film-head"><div><h2 id="wad-film-heading">Find the nearest images</h2><p>Choose an image. Its closest neighbours each contribute one distance.</p></div>
+    <div class="wad-image-controls" data-wad-interactive hidden><label>Selected image<select data-wad-image aria-label="Choose the source image"></select></label><label>Neighbours (<i>k</i>)<select data-wad-count aria-label="Number of nearest neighbours"></select></label></div>
+  </div>
+  <div class="wad-film-body" id="wad-film-body">
+    <div class="wad-original"><h3>Selected image</h3><figure id="wad-anchor"><span class="wad-image-frame"><img src="assets/radiograph-01.webp" alt="" width="160" height="160"></span><figcaption>Radiograph 01</figcaption></figure></div>
+    <div class="wad-neighbours"><div class="wad-rank-head"><h3>Nearest neighbours <small>by feature distance</small></h3><div class="wad-rank-nav" id="wad-rank-nav" hidden><button type="button" id="wad-previous" aria-label="Trace the previous nearest neighbour" aria-controls="wad-neighbours wad-image-rug">‹</button><output id="wad-rank-position" aria-label="Traced rank"></output><button type="button" id="wad-next" aria-label="Trace the next nearest neighbour" aria-controls="wad-neighbours wad-image-rug">›</button></div></div><ol id="wad-neighbours" aria-label="Ranked nearest images"><li><div class="wad-portrait wad-static-trace"><span class="wad-image-frame"><img src="assets/radiograph-06.webp" alt="" width="160" height="160"><span class="wad-rank-tag">1</span></span><span class="wad-image-name">Radiograph 06</span><span class="wad-image-distance">1.687</span></div></li>
+<li><div class="wad-portrait"><span class="wad-image-frame"><img src="assets/radiograph-07.webp" alt="" width="160" height="160"><span class="wad-rank-tag">2</span></span><span class="wad-image-name">Radiograph 07</span><span class="wad-image-distance">1.947</span></div></li>
+<li><div class="wad-portrait"><span class="wad-image-frame"><img src="assets/radiograph-08.webp" alt="" width="160" height="160"><span class="wad-rank-tag">3</span></span><span class="wad-image-name">Radiograph 08</span><span class="wad-image-distance">2.134</span></div></li></ol></div>
+  </div>
+  <div class="wad-rug-panel"><div class="wad-rug-label"><h3>Distance from the selected image</h3><span class="wad-trace-hint" data-wad-interactive hidden>Select a neighbour to trace its distance.</span></div>
+    <svg id="wad-image-rug" viewBox="0 0 790 75" role="img" aria-label="Nearest neighbours positioned on the feature-distance axis"><line x1="14" x2="776" y1="40" y2="40" class="wad-axis-rule"/>
+<line x1="14.00" x2="14.00" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="14.00" y="58" text-anchor="start" class="wad-axis-text">0</text>
+<line x1="90.20" x2="90.20" y1="40" y2="44" class="wad-axis-rule"/>
+<line x1="166.40" x2="166.40" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="166.40" y="58" text-anchor="middle" class="wad-axis-text">0.6</text>
+<line x1="242.60" x2="242.60" y1="40" y2="44" class="wad-axis-rule"/>
+<line x1="318.80" x2="318.80" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="318.80" y="58" text-anchor="middle" class="wad-axis-text">1.2</text>
+<line x1="395.00" x2="395.00" y1="40" y2="44" class="wad-axis-rule"/>
+<line x1="471.20" x2="471.20" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="471.20" y="58" text-anchor="middle" class="wad-axis-text">1.8</text>
+<line x1="547.40" x2="547.40" y1="40" y2="44" class="wad-axis-rule"/>
+<line x1="623.60" x2="623.60" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="623.60" y="58" text-anchor="middle" class="wad-axis-text">2.4</text>
+<line x1="699.80" x2="699.80" y1="40" y2="44" class="wad-axis-rule"/>
+<line x1="776.00" x2="776.00" y1="40" y2="44" class="wad-axis-rule"/>
+<text x="776.00" y="58" text-anchor="end" class="wad-axis-text">3</text>
+<g class="wad-rug-mark wad-active"><line x1="442.54" x2="442.54" y1="31" y2="40"/><circle cx="442.54" cy="26" r="8"/><text x="442.54" y="29.7" text-anchor="middle">1</text></g>
+<g class="wad-rug-mark"><line x1="508.43" x2="508.43" y1="31" y2="40"/><circle cx="508.43" cy="26" r="8"/><text x="508.43" y="29.7" text-anchor="middle">2</text></g>
+<g class="wad-rug-mark"><line x1="556.13" x2="556.13" y1="31" y2="40"/><circle cx="556.13" cy="26" r="8"/><text x="556.13" y="29.7" text-anchor="middle">3</text></g></svg>
+  </div>
+  <svg class="wad-connect" id="wad-connect" aria-hidden="true" focusable="false" hidden><path pathLength="1"/></svg>
+  <p class="wad-film-source" id="wad-film-source">Twelve public chest radiographs from the <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH Clinical Center</a>. Neighbour distances use <a href="https://doi.org/10.1148/ryai.210315">RadImageNet ResNet-50</a> features.</p>
+</div>

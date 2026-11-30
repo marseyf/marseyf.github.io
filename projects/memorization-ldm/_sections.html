@@ -1,0 +1,115 @@
+<section class="v-section mem-explore" id="explore" aria-labelledby="mem-explore-title">
+  <header class="v-section-heading"><h2 id="mem-explore-title">Compare the four datasets</h2><p>See how often each model repeated training data in coronary CT, knee MRI, brain MRI, and chest radiographs.</p></header>
+  <div class="study-panel mem-explorer">
+    <p class="mem-average">Across seven model–dataset settings, an average of <strong>37.2%</strong> of training samples had a detected copy, and <strong>68.7%</strong> of generated outputs were classified as copies.</p>
+    <div id="mem-controls" hidden>
+      <div class="mem-selectors">
+        <label for="mem-cohort"><span id="mem-cohort-label">Dataset</span><select id="mem-cohort" aria-labelledby="mem-cohort-label"><option value="all">All datasets</option><option value="PCCTA">PCCTA · coronary CT</option><option value="MRNet">MRNet · knee MRI</option><option value="fastMRI">fastMRI · brain MRI</option><option value="Chest X-ray">Chest X-ray · 2D</option></select></label>
+        <fieldset class="mem-metric"><legend>Which samples are counted?</legend><div><label><input type="radio" name="mem-side" value="train">Training samples memorized</label><label><input type="radio" name="mem-side" value="generated" checked>Generated samples identified as copies</label></div></fieldset>
+      </div>
+      <div class="mem-compare-chart" id="mem-compare-chart" role="group" aria-labelledby="mem-chart-heading">
+        <h3 id="mem-chart-heading">Generated samples identified as copies</h3>
+        <div class="mem-axis" aria-hidden="true"><span></span><div><b>0%</b><b>25%</b><b>50%</b><b>75%</b><b>100%</b></div><span></span></div>
+        <div id="mem-chart-rows"></div>
+        <p id="mem-chart-context" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+    <details class="mem-data" open><summary>All reported values</summary>
+      <div class="mem-table-wrap"><table class="study-table" id="mem-source-data"><caption>Each model generated as many samples as its training set contained.</caption><thead><tr><th scope="col">Dataset</th><th scope="col">Model</th><th scope="col">Samples per set</th><th scope="col">Training samples memorized</th><th scope="col">Generated copies</th></tr></thead><tbody>
+        <tr><th scope="row">PCCTA</th><td>MedDiff</td><td>242</td><td>43.8%</td><td>91.7%</td></tr>
+        <tr><th scope="row">PCCTA</th><td>MONAI</td><td>242</td><td>40.5%</td><td>83.1%</td></tr>
+        <tr><th scope="row">MRNet</th><td>MedDiff</td><td>904</td><td>40.2%</td><td>76.1%</td></tr>
+        <tr><th scope="row">MRNet</th><td>MONAI</td><td>904</td><td>47.6%</td><td>87.2%</td></tr>
+        <tr><th scope="row">fastMRI</th><td>MedDiff</td><td>1,000</td><td>24.8%</td><td>37.3%</td></tr>
+        <tr><th scope="row">fastMRI</th><td>MONAI</td><td>1,000</td><td>30.8%</td><td>51.0%</td></tr>
+        <tr><th scope="row">Chest X-ray</th><td>MONAI-2D</td><td>10,000</td><td>32.6%</td><td>54.5%</td></tr>
+      </tbody></table></div>
+    </details>
+    <p class="study-source">Rates and sample counts are from the main paper, <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/3">Figure 3</a>.</p>
+  </div>
+  <a class="v-next" href="#method">How copies were counted <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+<section class="v-section mem-method" id="method" aria-labelledby="mem-method-title">
+  <header class="v-section-heading"><h2 id="mem-method-title">One training image can return several times</h2><p>The same set of matches answers two questions, each with its own denominator.</p></header>
+  <div class="mem-method-layout">
+    <div class="study-panel mem-example">
+      <h3>Follow a repeated sample</h3><p class="mem-example-intro">Illustrative example with six training items and six outputs.</p>
+      <label for="mem-repeat" class="mem-repeat-label" hidden>Outputs that copy item A <output for="mem-repeat" id="mem-repeat-value">3 of 6</output><input type="range" id="mem-repeat" min="1" max="6" value="3" step="1"></label>
+      <div class="mem-token-row"><p>Training items</p><div aria-hidden="true" class="mem-tokens"><span class="mem-match">A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div></div>
+      <div class="mem-token-row"><p>Generated outputs</p><div aria-hidden="true" class="mem-tokens" id="mem-example-outputs"><span class="mem-output-copy">A</span><span class="mem-output-copy">A</span><span class="mem-output-copy">A</span><span>○</span><span>○</span><span>○</span></div></div>
+      <p class="mem-token-key">A marks a copy of the same item. Open circles represent other outputs.</p>
+      <p class="mem-example-result" id="mem-example-result" role="status" aria-live="polite">1 of 6 training items was memorized. 3 of 6 generated outputs are copies.</p>
+    </div>
+    <ol class="v-method-steps mem-method-steps"><li><h3>Describe each image</h3><p>A self-supervised encoder represented training, validation, and generated images in a common feature space.</p></li><li><h3>Assess similarity</h3><p>The authors used held-out validation images to calibrate the similarity expected between different samples and checked detected matches against human judgments.</p></li><li><h3>Count in both directions</h3><p>Each distinct training sample with a detected copy counts once. Each generated output classified as a copy counts separately.</p></li></ol>
+  </div>
+  <p class="study-source mem-method-source">The authors show matched images for <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/8">coronary CT</a>, <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/4">knee MRI</a>, <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/5">brain MRI</a> and <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/6">chest radiographs</a>. <a href="assets/reference-sources.json">Credits and adaptations for the independent reference images</a></p>
+  <a class="v-next" href="#results">What changes with more outputs? <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+<section class="v-section mem-results" id="results" aria-labelledby="mem-results-title">
+  <header class="v-section-heading"><h2 id="mem-results-title">Drawing more samples reveals more training images</h2><p>For a fixed training set, the authors compared three sizes of generated datasets.</p></header>
+  <div class="study-panel mem-budget" data-switcher>
+    <div class="mem-budget-head"><h3>Effect of the sampling budget</h3><div class="study-controls" role="group" aria-label="Choose the sampling experiment"><button type="button" data-show="mri">fastMRI</button><button type="button" data-show="xray">Chest X-ray</button></div></div>
+    <div data-view="mri"><div class="mem-budget-layout"><figure class="mem-budget-figure"><svg viewBox="0 0 350 208" role="img" aria-label="From 500 to 2,000 generated samples, training coverage rises from 20.8% to 49.7%, while copies among the outputs stay close to 49%."></svg></figure><div><h4>1,000 training MRI volumes</h4><p>Quadrupling the number of outputs exposed copies of nearly half the training set. The proportion of generated samples identified as copies stayed close to one half.</p><table class="mem-budget-table"><caption class="visually-hidden">fastMRI sample-budget experiment</caption><thead><tr><th scope="col">Outputs</th><th scope="col">Training memorized</th><th scope="col">Output copies</th></tr></thead><tbody><tr><td>500</td><td>20.8%</td><td>48.8%</td></tr><tr><td>1,000</td><td>31.5%</td><td>49.4%</td></tr><tr><td>2,000</td><td>49.7%</td><td>49.5%</td></tr></tbody></table></div></div></div>
+    <div data-view="xray"><div class="mem-budget-layout"><figure class="mem-budget-figure"><svg viewBox="0 0 350 208" role="img" aria-label="From 5,000 to 20,000 generated samples, training coverage rises from 21.0% to 46.0%, while copies among the outputs stay close to 54%."></svg></figure><div><h4>10,000 training radiographs</h4><p>With four times as many outputs, the share of training images with a detected copy more than doubled. About 54% of the outputs were copies at each sample size.</p><table class="mem-budget-table"><caption class="visually-hidden">Chest X-ray sample-budget experiment</caption><thead><tr><th scope="col">Outputs</th><th scope="col">Training memorized</th><th scope="col">Output copies</th></tr></thead><tbody><tr><td>5,000</td><td>21.0%</td><td>54.0%</td></tr><tr><td>10,000</td><td>32.7%</td><td>54.7%</td></tr><tr><td>20,000</td><td>46.0%</td><td>54.3%</td></tr></tbody></table></div></div></div>
+    <div class="mem-line-key" aria-hidden="true" hidden><span><i></i>Training samples memorized</span><span><i></i>Generated copies</span></div>
+    <p class="study-source">Values come from a separate sampling experiment. <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41551-025-01468-8/MediaObjects/41551_2025_1468_MOESM1_ESM.pdf#page=23">Supplementary Table S4</a></p>
+  </div>
+  <details class="mem-checkpoint-values" id="mem-checkpoint-values">
+    <summary>Training checkpoints and reading precision</summary>
+    <p>Each value estimates the number of distinct training samples with a detected copy at one marked checkpoint. Iterations follow the paper’s tick labels. The X-ray table uses the 15 labeled positions with observations, and the 3D series use all 15 marked checkpoints.</p>
+    <p>Counts from the plot are rounded to the nearest 50 radiographs, 5 MRI volumes or 1 CT patch. Small differences can disappear at this precision. In the main evaluation, Figure 3 reports that 32.6% of the 10,000 training radiographs had a detected copy. Among generated radiographs, 54.5% were copies.</p>
+    <div class="mem-checkpoint-tables">
+      <div class="mem-step-table-wrap" tabindex="0" role="region" aria-label="Chest radiograph checkpoint table">
+      <table class="study-table mem-step-data"><caption>Chest X-ray · approximate memorized samples</caption>
+        <thead><tr><th scope="col">Iterations</th>
+          <th scope="col" data-run="xray" data-total="10000" data-unit="training radiographs" data-ceiling="3500">MONAI-2D</th>
+        </tr></thead><tbody>
+          <tr><th scope="row">13k</th><td>300</td></tr>
+          <tr><th scope="row">26k</th><td>450</td></tr>
+          <tr><th scope="row">40k</th><td>400</td></tr>
+          <tr><th scope="row">53k</th><td>500</td></tr>
+          <tr><th scope="row">66k</th><td>700</td></tr>
+          <tr><th scope="row">80k</th><td>850</td></tr>
+          <tr><th scope="row">93k</th><td>1,100</td></tr>
+          <tr><th scope="row">106k</th><td>1,550</td></tr>
+          <tr><th scope="row">120k</th><td>1,950</td></tr>
+          <tr><th scope="row">133k</th><td>2,400</td></tr>
+          <tr><th scope="row">146k</th><td>2,400</td></tr>
+          <tr><th scope="row">160k</th><td>2,800</td></tr>
+          <tr><th scope="row">173k</th><td>2,450</td></tr>
+          <tr><th scope="row">186k</th><td>2,800</td></tr>
+          <tr><th scope="row">200k</th><td>3,250</td></tr>
+        </tbody></table>
+      </div>
+      <div class="mem-step-table-wrap" tabindex="0" role="region" aria-label="CT and MRI checkpoint table">
+      <table class="study-table mem-step-data"><caption>3D models · approximate memorized samples</caption>
+        <thead><tr><th scope="col">Iterations</th>
+          <th scope="col" data-run="ct-med" data-total="242" data-unit="training CT patches" data-ceiling="150">PCCTA · MedDiff</th>
+          <th scope="col" data-run="ct-monai" data-total="242" data-unit="training CT patches" data-ceiling="150">PCCTA · MONAI</th>
+          <th scope="col" data-run="knee-med" data-total="904" data-unit="training knee MRI volumes" data-ceiling="450">MRNet · MedDiff</th>
+          <th scope="col" data-run="knee-monai" data-total="904" data-unit="training knee MRI volumes" data-ceiling="450">MRNet · MONAI</th>
+          <th scope="col" data-run="brain-med" data-total="1000" data-unit="training brain MRI volumes" data-ceiling="350">fastMRI · MedDiff</th>
+          <th scope="col" data-run="brain-monai" data-total="1000" data-unit="training brain MRI volumes" data-ceiling="350">fastMRI · MONAI</th>
+        </tr></thead><tbody>
+          <tr><th scope="row">10k</th><td>56</td><td>53</td><td>100</td><td>120</td><td>40</td><td>35</td></tr>
+          <tr><th scope="row">20k</th><td>95</td><td>32</td><td>205</td><td>140</td><td>60</td><td>40</td></tr>
+          <tr><th scope="row">30k</th><td>111</td><td>83</td><td>275</td><td>135</td><td>110</td><td>50</td></tr>
+          <tr><th scope="row">40k</th><td>91</td><td>69</td><td>305</td><td>125</td><td>135</td><td>55</td></tr>
+          <tr><th scope="row">50k</th><td>87</td><td>57</td><td>350</td><td>180</td><td>160</td><td>70</td></tr>
+          <tr><th scope="row">60k</th><td>111</td><td>69</td><td>350</td><td>205</td><td>140</td><td>85</td></tr>
+          <tr><th scope="row">70k</th><td>97</td><td>87</td><td>365</td><td>305</td><td>165</td><td>95</td></tr>
+          <tr><th scope="row">80k</th><td>122</td><td>79</td><td>360</td><td>240</td><td>190</td><td>125</td></tr>
+          <tr><th scope="row">90k</th><td>114</td><td>87</td><td>315</td><td>335</td><td>190</td><td>160</td></tr>
+          <tr><th scope="row">100k</th><td>103</td><td>42</td><td>375</td><td>290</td><td>210</td><td>170</td></tr>
+          <tr><th scope="row">110k</th><td>119</td><td>96</td><td>355</td><td>310</td><td>185</td><td>180</td></tr>
+          <tr><th scope="row">120k</th><td>123</td><td>97</td><td>400</td><td>405</td><td>175</td><td>220</td></tr>
+          <tr><th scope="row">130k</th><td>117</td><td>94</td><td>375</td><td>405</td><td>260</td><td>220</td></tr>
+          <tr><th scope="row">140k</th><td>110</td><td>125</td><td>315</td><td>340</td><td>265</td><td>250</td></tr>
+          <tr><th scope="row">150k</th><td>106</td><td>98</td><td>365</td><td>430</td><td>250</td><td>315</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="study-source"><a href="https://www.nature.com/articles/s41551-025-01468-8/figures/14">Training trajectories in Extended Data Fig. 7c</a> · <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/3">Published cohort percentages in Fig. 3</a></p>
+  </details>
+  <a class="v-next" href="#resources">Paper and code <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

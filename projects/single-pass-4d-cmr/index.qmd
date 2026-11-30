@@ -1,0 +1,14 @@
+---
+title: "Latent diffusion for single-pass full 4D cine cardiac magnetic resonance imaging synthesis with spatiotemporal autoencoding"
+description: "Single-pass full 4D cine cardiac MRI synthesis with spatiotemporal autoencoding."
+page-layout: full
+body-classes: research-project-page paper-study-page single-pass-4d-cmr-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-single-pass-4d-cmr >}}

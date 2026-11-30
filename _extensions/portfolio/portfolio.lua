@@ -2,7 +2,9 @@
 return {
   ["portfolio"] = function(args)
     local name = pandoc.utils.stringify(args[1])
-    if name ~= "home" then error("Unknown portfolio section: " .. name) end
+    if name ~= "home" and not name:match("^study%-[a-z0-9%-]+$") then
+      error("Unknown portfolio section: " .. name)
+    end
     local path = quarto.project.directory .. "/_generated/" .. name .. ".html"
     local file = assert(io.open(path, "r"), "Run tools/build-content.py before rendering")
     local html = file:read("*all")

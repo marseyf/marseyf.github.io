@@ -1,0 +1,92 @@
+{
+  "use": "Local teaching example for the WAD-Div companion page. These twelve public radiographs form a separate demonstration cohort.",
+  "source": "NIH Clinical Center, ChestX-ray14",
+  "sourceUrl": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "sampleRelease": "https://www.kaggle.com/datasets/nih-chest-xrays/sample",
+  "citation": "Wang X, Peng Y, Lu L, Lu Z, Bagheri M, Summers R. ChestX-ray8. CVPR 2017.",
+  "citationUrl": "https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html",
+  "imageUseAndAttribution": "https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest#license_and_attribution",
+  "selection": "First available image for each of the first twelve distinct patient identifiers in the file-name-sorted NIH sample release.",
+  "thumbnails": "Full grayscale field resized to 512 × 512 with Lanczos. WebP quality 90.",
+  "encoder": "RadImageNet ResNet-50",
+  "encoderPaper": "https://doi.org/10.1148/ryai.210315",
+  "encoderImplementation": "https://github.com/BMEII-AI/RadImageNet/blob/main/pytorch_example.ipynb",
+  "weightsUrl": "https://huggingface.co/Lab-Rasool/RadImageNet/resolve/14460ee4c1276f6925611a63aa9a54a05d39eae0/ResNet50.pt",
+  "weightsSha256": "08629f7e7bd3e29b8ee9522ca3f65ce4d010a7ddf74f0ea3c7e3f3d0bbab0734",
+  "preprocessing": "Original PNG converted to grayscale, resized to 224 × 224 with Pillow bilinear resampling, scaled to [−1, 1] and replicated across three channels.",
+  "features": "The 2,048 global-average-pooled backbone activations before the classifier, saved to eight significant digits. Distances are Euclidean on these vectors.",
+  "files": [
+    {
+      "id": "radiograph-01",
+      "original": "00000013_005.png",
+      "originalSha256": "a9d6ed8ab6aab55ec35611941a8e26336554c342901147bc134847e54ad3afe5",
+      "thumbnailSha256": "1703e7515e36d7cfcdce3676ee12b3cf2675cf6ba131ee3d288bdc3295f2dcb3"
+    },
+    {
+      "id": "radiograph-02",
+      "original": "00000017_001.png",
+      "originalSha256": "b4f8698d6549939151639d253b0eb2603bb838ca61e910242d5e22589e927b39",
+      "thumbnailSha256": "5fd2c78dcee319c27c68cdd5ade0bcfbb3070aafcd69d5883fc272f723d1d20b"
+    },
+    {
+      "id": "radiograph-03",
+      "original": "00000030_001.png",
+      "originalSha256": "2c4f38a1dd01e18b49c56bc31e76417e064bc381e74193d5a6bc6b25e00d14d5",
+      "thumbnailSha256": "8c894260414c84a4f927f1ed6d856c1977b0adf4d1b5956e5342ae4661b861ac"
+    },
+    {
+      "id": "radiograph-04",
+      "original": "00000032_001.png",
+      "originalSha256": "b564631ca38e2abfc0734ab2ff904d50505023a85c75daafe3cf22427931fc79",
+      "thumbnailSha256": "c725d510273c712301ad783a9efec10a1479912b68b2e78142314d863deb7046"
+    },
+    {
+      "id": "radiograph-05",
+      "original": "00000040_003.png",
+      "originalSha256": "572cfbbd18832b92b793d7140feac8a152d33487a423e9240cd344b2d3d1e7f1",
+      "thumbnailSha256": "63e665c6f00b495d27d2fd567548e267653d98bd1c2dd9d2488c31bb8c91fd2b"
+    },
+    {
+      "id": "radiograph-06",
+      "original": "00000042_002.png",
+      "originalSha256": "6abb0db33eeb44927305389329159bf7ad55b5d904e58d9750b57b4e16544028",
+      "thumbnailSha256": "56c631b261d669158c3e6fd7987ed021d31fce42ee8b9f8813db650b5f02b72d"
+    },
+    {
+      "id": "radiograph-07",
+      "original": "00000057_001.png",
+      "originalSha256": "236e829881148e5112818d973729206279df854aecc08aa83303ba21d1c4bf02",
+      "thumbnailSha256": "bc38302e361f57852d5ee3c5ecc900b197f8a62b49112472704a631957653e66"
+    },
+    {
+      "id": "radiograph-08",
+      "original": "00000061_002.png",
+      "originalSha256": "568c65fc0b33edd56aa9e4ccf61d57d35335713363d0d89928fc9c4065dd1d49",
+      "thumbnailSha256": "71f16e4338503a65c4e386513b6268514d53724bf85280b66e16668cf33d08cd"
+    },
+    {
+      "id": "radiograph-09",
+      "original": "00000079_000.png",
+      "originalSha256": "37154f8242729dd872d9623aff5bf2416b5d279726bc303a1ca03b5e42029a07",
+      "thumbnailSha256": "e9aeef47f7d17c50290fee6f6d4790267d197453aa0da92e7365e9ca5cd6ebde"
+    },
+    {
+      "id": "radiograph-10",
+      "original": "00000080_005.png",
+      "originalSha256": "723bb02ee3fb67adbb4a2895b96f7d104793052d2c3d54eaf1051faa945b2b4c",
+      "thumbnailSha256": "a60c59ef247d55a0cddf3a93d945a647e41021280bf1df3b272b24f86006fb7e"
+    },
+    {
+      "id": "radiograph-11",
+      "original": "00000083_000.png",
+      "originalSha256": "8ec6d45a060b9dc65aace779f4dabda94abf1c812e413641b1c63216d6a458b0",
+      "thumbnailSha256": "22f560eda816fc5bde82b5a60a233cb4e639c9387cd71ddd34a0cf5811575b20"
+    },
+    {
+      "id": "radiograph-12",
+      "original": "00000084_000.png",
+      "originalSha256": "5d48445bb1671c3501ebc37eaa9ed6996329c06c7c580571a9563ed9b68d854b",
+      "thumbnailSha256": "1ddb7fa1e801cf05a624065e800cdfc428f8f48bd6c9daa7a5e10c1ff5055a10"
+    }
+  ]
+}

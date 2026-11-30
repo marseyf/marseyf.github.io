@@ -1,0 +1,34 @@
+<div class="cd-anatomy" data-switcher>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="cd-symbols">
+    <defs>
+      <g id="cd-heart">
+        <path class="cd-heart-shape" d="M158 43c-15-4-30-7-50-4-21 2-40 11-47 25-11 21-6 44 5 68 11 26 30 52 45 67 6 6 13 5 23-2 24-17 45-32 63-57 16-23 25-43 23-62-2-18-11-31-27-37-11-4-23-3-35 2Z"/>
+        <g class="cd-surface"><path d="M79 69c-7 43 10 81 38 122M91 95c-9 11-11 26-8 40m46-26c-2 27-6 59-12 82m81-91c-9 19-26 39-43 53m-36 33c25-26 46-58 57-94"/><path d="M66 81c22 14 47 23 76 21 26-1 45-10 63-19M86 56c14 6 41 8 57 3m24-4c17 5 24 13 24 22"/></g>
+        <g class="cd-small-vessels"><path d="M74 77c2 14 4 24 12 39l7 13m-8-15-8-5m14 16 1 10m112-58c2 13-2 24-10 33m-10-17c-1 12-6 25-12 34m29-38 8-4"/></g>
+        <path class="cd-vessel-base" d="M67 70c9 14 24 19 47 21M209 66c-3 13-12 21-23 26"/>
+        <path class="cd-label-line" d="M31 58h21l15 12m142-4 16-14h18"/>
+        <g class="cd-svg-label"><text x="5" y="59">LCx</text><text x="246" y="55">RCA</text></g>
+      </g>
+      <path id="cd-right-path" d="M209 66c-4 16-15 27-42 34l-14 5c-9 15-15 40-22 62l-6 18"/>
+      <path id="cd-left-path" d="M67 70c9 14 24 19 47 21 19 3 31 6 39 14-9 15-15 40-22 62l-6 18"/>
+      <path id="cd-pla-path" d="M79 81c11 9 17 19 23 34 5 13 9 24 11 37"/>
+      <path id="cd-pda-label" class="cd-label-line" d="M136 153h24l10 8h17"/>
+    </defs>
+  </svg>
+  <div class="study-controls cd-choices" role="group" aria-label="Choose a coronary dominance pattern">
+    <button type="button" data-show="right">Right dominance</button><button type="button" data-show="left">Left dominance</button><button type="button" data-show="co">Co-dominance</button>
+  </div>
+  <div class="cd-pattern" data-view="right">
+    <svg viewBox="0 20 284 194" role="img" aria-label="Schematic showing the right coronary artery continuing into the posterior descending artery"><use href="#cd-heart"/><use class="cd-artery" href="#cd-right-path"/><use href="#cd-pda-label"/><text class="cd-svg-label" x="190" y="165">PDA</text></svg>
+    <div class="cd-pattern-copy"><h2>Right dominance</h2><p>The right coronary artery (RCA) gives rise to the posterior descending artery (PDA), which runs between the ventricles on the back of the heart.</p></div>
+  </div>
+  <div class="cd-pattern" data-view="left">
+    <svg viewBox="0 20 284 194" role="img" aria-label="Schematic showing the left circumflex artery continuing into the posterior descending artery"><use href="#cd-heart"/><use class="cd-artery" href="#cd-left-path"/><use href="#cd-pda-label"/><text class="cd-svg-label" x="190" y="165">PDA</text></svg>
+    <div class="cd-pattern-copy"><h2>Left dominance</h2><p>The left circumflex artery (LCx) travels around the left side of the heart and gives rise to the posterior descending artery.</p></div>
+  </div>
+  <div class="cd-pattern" data-view="co">
+    <svg viewBox="0 20 284 194" role="img" aria-label="Illustrative co-dominant pattern with a right-sided posterior descending artery and a left-sided posterolateral branch"><use href="#cd-heart"/><use class="cd-artery" href="#cd-right-path"/><path class="cd-artery cd-branch" d="M67 70c4 5 7 8 12 11"/><use class="cd-artery cd-branch" href="#cd-pla-path"/><use href="#cd-pda-label"/><text class="cd-svg-label" x="190" y="165">PDA</text><path class="cd-label-line" d="M109 139H85l-9 6H55"/><text class="cd-svg-label" x="24" y="149">PL</text></svg>
+    <div class="cd-pattern-copy"><h2>Co-dominance</h2><p>Both coronary systems contribute to the posterior supply. In the variant shown, the right artery supplies the PDA and the circumflex supplies a posterolateral (PL) branch.</p></div>
+  </div>
+  <p class="study-source">Posterior anatomy schematics. <a href="https://doi.org/10.1016/j.jacc.2014.12.018">ACC/AHA coronary dominance definitions</a></p>
+</div>

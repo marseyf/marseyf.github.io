@@ -1,0 +1,14 @@
+---
+title: "Latent Pollution Model: The Hidden Carbon Footprint in 3D Image Synthesis"
+description: "An analysis of carbon emissions in 2D and 3D latent diffusion synthesis."
+page-layout: full
+body-classes: research-project-page paper-study-page latent-pollution-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-latent-pollution >}}

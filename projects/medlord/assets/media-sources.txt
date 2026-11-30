@@ -1,0 +1,16 @@
+MedLoRD media by Marvin Seyfarth, Salman Ul Hassan Dar, Isabelle Ayx,
+Matthias Alexander Fink, Stefan O. Schoenberg, Hans-Ulrich Kauczor
+and Sandy Engelhardt. Source: Cardio-AI/medlord, revision
+ee9f3596a7c88fb83abfd59e934990bf41bcfd76.
+
+https://github.com/Cardio-AI/medlord/tree/ee9f3596a7c88fb83abfd59e934990bf41bcfd76/figures
+
+The released example GIFs were paired and re-encoded as WebM video, with one
+still from frame 51 of each pair used as the poster. All 100 frames from each
+original animation are shown at the original size (320 × 320 per example)
+and the original cadence (10 frames per second). Frames have a 4-pixel gutter.
+The separate examples in each pair are different synthetic volumes.
+pccta.webm and pccta.jpg: pccta_uncond.gif (left), pccta_cond.gif (right).
+luna.webm and luna.jpg: lung_uncond.gif (left), luna_cond.gif (right).
+architecture.png is an unchanged copy of figures/medlord.png.
+The upstream repository license accompanies these files as LICENSE.txt.

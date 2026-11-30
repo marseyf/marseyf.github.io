@@ -1,0 +1,40 @@
+<div class="lp-atlas" data-carbon-calculator>
+  <h2 id="lp-trip-heading">How far could the same emissions drive a car?</h2>
+  <div class="lp-journey" aria-labelledby="lp-trip-heading">
+    <div class="lp-instruments" id="lp-calculation">
+      <div class="lp-count-dial">
+        <label id="lp-count-label" for="lp-count">Generated 3D volumes</label>
+        <output id="lp-count-out" for="lp-count">2,500</output>
+        <div class="lp-slider-ui" hidden>
+          <input id="lp-count" type="range" min="0" max="10000" step="1" value="2500" aria-valuetext="2,500 3D volumes" aria-controls="lp-calculation lp-map-position">
+          <div aria-hidden="true" class="lp-range-labels"><span>0</span><span id="lp-count-max">10,000</span></div>
+        </div>
+      </div>
+      <dl class="lp-headlines">
+        <div><dt>Driving equivalent</dt><dd><strong id="lp-road-distance" data-km="837.1072088724584">837.1</strong> <span id="lp-distance-unit">km</span></dd></div>
+        <div><dt>Estimated emissions</dt><dd><strong id="lp-emissions" data-kg="90.575">90.6</strong> <span id="lp-mass-unit">kg CO₂e</span></dd></div>
+      </dl>
+      <button id="lp-play" type="button" hidden><i class="bi bi-play-fill" aria-hidden="true"></i><span>Play sweep</span></button>
+    </div>
+    <figure class="lp-trip-figure">
+      <div class="lp-map-box">
+        <object id="lp-map" type="image/svg+xml" data="assets/road-atlas.svg" tabindex="-1" aria-label="Illustrative Lisbon–Yerevan road route with a car marking the equivalent distance"><span>Map of the Lisbon–Yerevan route</span></object>
+        <button type="button" id="lp-map-follow" hidden aria-pressed="false" aria-label="Follow the car on the map"><i class="bi bi-crosshair" aria-hidden="true"></i><span>Follow car</span></button>
+      </div>
+      <figcaption><span id="lp-map-position">Between Granada and Valencia</span><span class="lp-map-credit">Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://www.naturalearthdata.com/">Natural Earth</a></span></figcaption>
+    </figure>
+  </div>
+  <details class="lp-settings">
+    <summary><strong>Model and electricity mix</strong><span id="lp-settings-summary">3D synthesis · 256² × 192 · EU-27</span></summary>
+    <div class="lp-settings-body">
+      <div class="lp-inputs" hidden>
+        <label>Workload<select id="lp-phase" aria-controls="lp-calculation"><option value="generate">Synthesis</option><option value="train">Training</option></select></label>
+        <label>Resolution<select id="lp-resolution" aria-controls="lp-calculation"></select></label>
+        <label>2022 electricity mix<select id="lp-grid" aria-controls="lp-calculation"></select></label>
+      </div>
+      <p class="study-note">Estimated facility energy <b id="lp-energy">360.9</b> kWh · selected grid intensity <b id="lp-intensity">251</b> g CO₂e/kWh.</p>
+    </div>
+  </details>
+  <p class="study-source lp-trip-source">The illustration converts estimated emissions at the paper’s 108.2 g CO₂ per car-kilometre. The road distance follows a mapped itinerary from Lisbon to Yerevan. <a href="https://arxiv.org/html/2407.14892v1#S3.SS1">Study conversion</a> · <a href="assets/map-sources.txt">Map sources</a></p>
+  <span id="lp-status" class="visually-hidden" role="status"></span>
+</div>

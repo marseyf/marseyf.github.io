@@ -1,0 +1,65 @@
+.med-samples { display: grid; justify-items: center; gap: .7rem; width: 100%; }
+.med-samples .med-gallery-title { font-size: clamp(1.4rem, 2.15vw, 2rem); }
+.med-samples figure { max-width: 100%; width: min(100%, 690px, 73vh); }
+.med-film { overflow: hidden; color: #f7f8f6; background: #101b20; border: 1px solid #324850; border-radius: .5rem; }
+.med-film-labels { display: grid; grid-template-columns: 1fr 1fr; font-size: .86rem; font-weight: 550; line-height: 1.35; text-align: center; }
+.med-film-labels span { padding: .4rem .35rem; }
+.med-film-labels span + span { border-left: 1px solid #4d636a; }
+.med-film video { display: block; width: 100%; height: auto; aspect-ratio: 644 / 320; background: #000; }
+.med-samples figcaption, .med-method-figure figcaption { color: var(--v-muted); font: 400 var(--v-meta)/1.4 var(--font-body); margin-top: .4rem; padding: 0; }
+.med-samples .med-credit { font-size: var(--v-meta); margin: 0; }
+.med-dice, .med-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+.med-dice-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.med-dice-toolbar label { font-size: var(--v-control); font-weight: 600; }
+.med-dice-toolbar select { color: var(--v-ink); background-color: #fff; border: 1px solid #8ca7b0; border-radius: .3rem; padding: .55rem .8rem; max-width: 100%; font: 500 1rem/1.35 var(--font-body); }
+.med-dice-display, .med-result-view { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.3rem; align-items: center; }
+.med-dice-display { border-top: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); padding-block: 1.25rem; }
+.med-dice-display h3, .med-finding h3 { font-size: var(--v-item); }
+.med-dice-focus .med-overline { color: var(--v-teal); font-weight: 650; font-size: var(--v-meta); margin-bottom: .25rem; }
+.med-dice-focus .med-dice-number { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; letter-spacing: -.02em; margin: .3rem 0; }
+.med-dice-number strong { font-size: clamp(3.1rem, 5.6vw, 5rem); color: var(--v-teal); font-weight: 650; line-height: 1.02; font-variant-numeric: tabular-nums; }
+.med-dice-number span { color: var(--v-muted); font-size: var(--v-control); }
+.med-bar-row { margin-top: 1rem; }
+.med-bar-row > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: var(--v-control); }
+.med-bar-row strong { font-variant-numeric: tabular-nums; }
+.med-bar-track { height: .68rem; margin-block: .4rem; background: #e3eaeb; border-radius: 2px; overflow: hidden; }
+.med-bar-track i { display: block; height: 100%; background: #708992; }
+.med-bar-track #med-synthetic-bar { background: var(--v-teal); }
+.med-bar-scale { display: flex; justify-content: space-between; font-size: var(--v-meta); color: var(--v-muted); }
+.med-data { min-width: 0; font-size: var(--v-control); }
+.med-data summary { color: var(--v-teal); cursor: pointer; width: fit-content; max-width: 100%; padding-block: .32rem; font-weight: 600; }
+.med-data summary:focus-visible { outline: 2px solid var(--v-teal); outline-offset: 4px; }
+.med-table-scroll { overflow-x: auto; max-width: 100%; margin-top: .7rem; }
+.med-dice .study-table { min-width: 540px; }
+.medlord-page .med-dice .study-table caption, .medlord-page .med-fid-table caption { caption-side: top; padding: 0 0 .6rem; color: var(--v-muted); font-size: var(--v-meta); }
+.medlord-page .med-fid-table caption { color: var(--v-ink); font-weight: 650; font-size: var(--v-control); }
+.med-results .study-controls { justify-self: start; }
+.med-results .med-result-view { border-top: 1px solid var(--v-line); padding-top: 1.2rem; }
+.med-finding { align-self: start; }
+.med-finding p { font-size: var(--v-control); color: var(--v-muted); line-height: 1.55; margin-top: .8rem; }
+.med-our-model { background: var(--v-tint); }
+.med-our-model th, .med-our-model td { font-weight: 700; }
+.med-real-row { color: var(--v-muted); }
+.med-method-layout { width: min(100%, 1070px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: clamp(1.4rem,4vw,3.5rem); }
+.med-method-figure { min-width: 0; }
+.med-method-figure img { display: block; width: 100%; max-height: 46vh; height: auto; object-fit: contain; }
+.med-method-figure figcaption { text-align: center; }
+.med-method-layout .med-method-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.med-method-steps h3 { font-size: clamp(1.1rem, 1.75vw, 1.45rem); }
+.med-method-steps p { font-size: var(--v-control); line-height: 1.45; color: var(--v-muted); margin-top: .3rem; }
+.medlord-page #method > .study-source { text-align: center; }
+@media (min-width: 761px) and (max-height: 820px) {
+  .med-samples { gap: .4rem; }
+  .med-samples figure { width: min(100%, 65vh); }
+}
+@media (max-width: 760px) {
+  .med-samples { gap: .7rem; }
+  .med-samples figure { width: min(100%, 620px); }
+  .med-dice-display, .med-result-view, .med-method-layout { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .med-method-figure img { max-height: none; }
+  .med-film-labels { font-size: .8rem; }
+  .med-dice-toolbar { align-items: start; flex-direction: column; gap: .32rem; }
+  .med-dice-toolbar select { width: 100%; }
+  .med-dice, .med-results { gap: .9rem; min-width: 0; }
+  .med-finding { padding-top: .85rem; border-top: 1px solid var(--v-line); }
+}

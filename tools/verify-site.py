@@ -120,6 +120,16 @@ for paper in data:
         project_page = (SITE / paper['project_url'] / 'index.html').resolve()
         if project_page not in pages or pages[project_page].h1 != 1:
             errors.append(f'Missing project page or invalid H1: {paper["id"]}')
+        elif pages[project_page].project_hero_h1 != 1 or paper['project_url'] not in home_page.links:
+            errors.append(f'Missing landing title or homepage project link: {paper["id"]}')
+        if (ROOT / paper['project_url'] / '_overview.html').is_file() and project_page in pages:
+            required = {'overview', 'explore', 'method', 'results', 'resources', 'citation'}
+            if required - pages[project_page].ids:
+                errors.append(f'Missing research section on {paper["id"]}')
+            citation = project_page.parent / 'citation.bib'
+            doi = paper['paper_url'].removeprefix('https://doi.org/')
+            if not citation.is_file() or doi not in citation.read_text():
+                errors.append(f'Missing or mismatched citation for {paper["id"]}')
     if home.count(f'id="{paper["id"]}"') != 1:
         errors.append(f'Homepage must include publication exactly once: {paper["id"]}')
 for key in ['linkedin', 'github', 'lab_github']:

@@ -1,0 +1,31 @@
+<div class="mem-duration study-panel" id="mem-duration">
+  <figure class="mem-reference">
+    <a class="mem-reference-image" id="mem-reference-full" href="../wad-div/assets/radiograph-01.webp" aria-label="Open the full reference chest radiograph"><img id="mem-reference-scan" src="../wad-div/assets/radiograph-01.webp" width="512" height="512" alt="Frontal chest radiograph from the public NIH ChestX-ray14 collection."></a>
+    <figcaption><strong id="mem-reference-title">Chest radiograph</strong>
+      <span><span id="mem-reference-note">Independent example</span> · <a id="mem-reference-credit" href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH Clinical Center</a> · <a id="mem-reference-license" href="https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html">Dataset paper</a></span>
+      <a id="mem-reference-pairs" href="https://www.nature.com/articles/s41551-025-01468-8/figures/6">Published chest X-ray pairs</a>
+    </figcaption>
+  </figure>
+  <div class="mem-training">
+    <h2>How many training images reappear?</h2>
+    <div class="mem-run-select" hidden><label for="mem-training-run">Dataset and model</label>
+      <select id="mem-training-run">
+        <option value="xray">Chest X-ray · MONAI-2D</option>
+        <option value="ct-med">Coronary CT · MedDiff</option><option value="ct-monai">Coronary CT · MONAI</option>
+        <option value="knee-med">Knee MRI · MedDiff</option><option value="knee-monai">Knee MRI · MONAI</option>
+        <option value="brain-med">Brain MRI · MedDiff</option><option value="brain-monai">Brain MRI · MONAI</option>
+      </select>
+    </div>
+    <div class="mem-trajectory">
+      <div class="mem-check-count"><strong id="mem-current-count">≈300</strong><span id="mem-current-denominator">of 10,000 training radiographs</span><span>had a detected copy.</span></div>
+      <svg viewBox="0 0 338 112" class="mem-trajectory-plot" id="mem-trajectory-plot" hidden aria-hidden="true"></svg>
+    </div>
+    <div class="mem-check-control" hidden>
+      <div class="mem-slider-label"><label for="mem-training-step">Training iterations</label><output id="mem-step-label" for="mem-training-step" aria-live="off">13k</output></div>
+      <input type="range" id="mem-training-step" min="0" max="14" value="0" step="1" aria-describedby="mem-check-source">
+    </div>
+    <p id="mem-check-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="study-note">From 13k to 200k iterations, detected training images rose from about 300 to about 3,250. All checkpoint values are available below.</p></noscript>
+    <p class="study-source" id="mem-check-source">Counts are estimates from the labeled checkpoints in <a href="https://www.nature.com/articles/s41551-025-01468-8/figures/14">Extended Data Fig. 7c</a>. <a href="#mem-checkpoint-values">View values and precision</a></p>
+  </div>
+</div>

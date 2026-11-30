@@ -1,0 +1,74 @@
+<section class="v-section wad-explore" id="explore" aria-labelledby="wad-explore-title">
+  <header class="v-section-heading"><h2 id="wad-explore-title">Build the distance distribution</h2><p>Each image contributes its <i>k</i> nearest neighbours. See exactly where their distances enter the histogram.</p></header>
+  <div class="study-panel wad-image-explorer">
+    <div id="wad-pool-live" hidden>
+      <div class="wad-pool-controls"><div class="wad-image-controls"><label>Selected image<select data-wad-image aria-label="Source image for the distance distribution"></select></label><label>Neighbours (<i>k</i>)<select data-wad-count aria-label="Neighbour count for the distance distribution"></select></label></div>
+        <fieldset class="wad-pool-choice"><legend>Distances to include</legend><div><label><input type="radio" name="wad-scope" value="one">Selected image</label><label><input type="radio" name="wad-scope" value="all" checked>Whole dataset</label></div></fieldset>
+      </div>
+      <div class="wad-build-row">
+        <div class="wad-build-controls"><button type="button" id="wad-build" aria-controls="wad-image-histogram wad-build-status">Build histogram</button><button type="button" id="wad-step" aria-controls="wad-image-histogram wad-build-status">Step through</button></div>
+        <div class="wad-build-state"><img id="wad-build-image" src="assets/radiograph-01.webp" alt="" width="38" height="38" hidden><div><p id="wad-build-status" role="status" aria-live="polite" aria-atomic="true"></p><small id="wad-build-detail">Each image’s neighbours are measured against the full dataset.</small></div></div>
+      </div>
+      <div class="wad-pool-layout">
+        <div class="wad-pair"><label class="wad-trace-select">Trace a neighbour<select id="wad-trace-rank"></select></label>
+          <div class="wad-pair-images"><figure><img id="wad-pair-anchor" src="assets/radiograph-01.webp" alt=""><figcaption id="wad-pair-anchor-label"></figcaption></figure><span aria-hidden="true">→</span><figure><img id="wad-pair-neighbour" src="assets/radiograph-06.webp" alt=""><figcaption id="wad-pair-neighbour-label"></figcaption></figure></div>
+          <div class="wad-pair-readout"><strong id="wad-pair-distance"></strong><span>feature distance</span></div><p id="wad-bin-readout"></p>
+        </div>
+        <figure class="wad-hist"><div class="wad-hist-head"><h3>Neighbour-distance histogram</h3><span id="wad-pool-count"></span></div>
+          <svg id="wad-image-histogram" viewBox="0 0 580 222" role="img" aria-labelledby="wad-hist-desc"><title id="wad-hist-desc">Pooled feature distances</title></svg>
+          <figcaption class="wad-hist-key"><span><i class="wad-key-traced"></i>Traced pair</span><span><i class="wad-key-selected"></i>Other neighbours of this image</span><span class="wad-key-added" hidden><i></i>Latest image</span><span class="wad-key-others"><i></i>Other images</span></figcaption>
+        </figure>
+      </div>
+      <div class="wad-pool-summary"><p id="wad-pool-equation"></p><p id="wad-pool-score"></p></div>
+      <p class="visually-hidden" id="wad-pool-report" role="status" aria-live="polite" aria-atomic="true"></p>
+      <details class="wad-count-table"><summary>Read the bin counts</summary><table class="study-table"><caption>Each directed distance contributes once. If two images are each other’s neighbours, both directions count. Boundary values enter the bin to their right, except at the upper end of the axis.</caption><thead><tr><th scope="col">Feature distance</th><th scope="col">Selected image</th><th scope="col">Other images shown</th><th scope="col">Total shown</th></tr></thead><tbody id="wad-bins-table"></tbody></table></details>
+    </div>
+    <div id="wad-pool-default"><h3>Radiograph 01 and its three neighbours</h3><p>Radiograph 06 (1.687), Radiograph 07 (1.947), Radiograph 08 (2.134) enter the histogram once each. Across the twelve images, three neighbours per image contribute 36 directed distances. Their mean is 1.591, the WAD-Div score against a zero reference.</p><details class="wad-count-table"><summary>Read the bin counts for this example</summary><table class="study-table"><thead><tr><th scope="col">Feature distance</th><th scope="col">Radiograph 01</th><th scope="col">All twelve images</th></tr></thead><tbody><tr><th scope="row">0–0.3</th><td>0</td><td>0</td></tr><tr><th scope="row">0.3–0.6</th><td>0</td><td>0</td></tr><tr><th scope="row">0.6–0.9</th><td>0</td><td>0</td></tr><tr><th scope="row">0.9–1.2</th><td>0</td><td>2</td></tr><tr><th scope="row">1.2–1.5</th><td>0</td><td>14</td></tr><tr><th scope="row">1.5–1.8</th><td>1</td><td>9</td></tr><tr><th scope="row">1.8–2.1</th><td>1</td><td>10</td></tr><tr><th scope="row">2.1–2.4</th><td>1</td><td>1</td></tr><tr><th scope="row">2.4–2.7</th><td>0</td><td>0</td></tr><tr><th scope="row">2.7–3</th><td>0</td><td>0</td></tr></tbody></table></details></div>
+    <p class="study-source" id="wad-cohort-source">This teaching example uses a separate set of twelve radiographs and 2,048 pooled features per image. The NIH Clinical Center provided the images. <a href="https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html">Wang et al., ChestX-ray8 (CVPR 2017)</a> · <a href="https://docs.cloud.google.com/healthcare-api/docs/resources/public-datasets/nih-chest#license_and_attribution">NIH image use and attribution</a> · <a href="assets/image-sources.json">Image sources and feature extraction</a></p>
+  </div>
+  <a class="v-next" href="#method">How the reference changes the score <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+<section class="v-section wad-method" id="method" aria-labelledby="wad-method-title">
+  <header class="v-section-heading"><h2 id="wad-method-title">Choose what distance means</h2><p>The feature encoder defines what counts as similar. The reference determines how to read the score.</p></header>
+  <div class="wad-method-layout">
+    <ol class="v-method-steps wad-method-steps"><li><h3>Embed the images</h3><p>Map each image or volume into a feature space with an encoder suited to its modality.</p></li><li><h3>Collect local distances</h3><p>For each sample, take its distances to the <i>k</i> nearest other samples. Pool them into one distribution.</p></li><li><h3>Compare distributions</h3><p>Use the one-dimensional Wasserstein distance to measure the separation between the pooled distances and the chosen reference.</p></li></ol>
+    <div class="study-panel wad-references" data-switcher>
+      <h3>Reference distributions</h3>
+      <div class="study-controls" role="group" aria-label="Choose a reference distribution"><button type="button" data-show="zero">Zero</button><button type="button" data-show="exponential">Exponential</button><button type="button" data-show="empirical">Empirical</button></div>
+      <div data-view="zero"><svg viewBox="0 0 260 80" aria-hidden="true"><path class="wad-ref-axis" d="M18 64H246"/><path class="wad-ref-fill" d="M32 62V11h6v51z"/></svg><h4>Complete collapse</h4><p>Every reference distance is zero. In this case the raw score equals the mean observed neighbour distance. Larger values indicate more spread in that feature space.</p></div>
+      <div data-view="exponential"><svg viewBox="0 0 260 80" aria-hidden="true"><path class="wad-ref-axis" d="M18 64H246"/><path class="wad-ref-fill" d="M28 13C53 35 76 47 112 54S190 62 239 63V64H28Z"/></svg><h4>A low-variability baseline</h4><p>An exponential distribution places most of its weight near zero and allows some larger distances. The paper tests how the reference choice affects the diversity curves.</p></div>
+      <div data-view="empirical"><svg viewBox="0 0 260 80" aria-hidden="true"><path class="wad-ref-axis" d="M18 64H246"/><path class="wad-ref-fill" d="M26 64v-7h15v7m4 0V45h15v19m4 0V29h15v35m4 0V19h15v45m4 0V26h15v38m4 0V38h15v26m4 0V34h15v30m4 0V45h15v19m4 0V53h15v11m4 0V56h15v8m4 0V60h15v4"/></svg><h4>A comparison dataset</h4><p>Compute a second dataset’s neighbour-distance distribution using the same encoder and <i>k</i>. A smaller distance means the two distributions of local spacing are more alike.</p></div>
+      <p class="study-source"><a href="https://github.com/Cardio-AI/wad-div#method">Authors’ method and reference definitions</a></p>
+    </div>
+  </div>
+  <details class="wad-toy"><summary>Try the metric on repeated feature positions</summary><p class="wad-toy-intro">Keep 24 observations and vary how many distinct positions they occupy.</p>
+  <div class="study-panel wad-lab">
+    <div class="wad-lab-live" hidden>
+      <div class="wad-settings">
+        <label for="wad-unique">Distinct positions <output id="wad-unique-value" for="wad-unique">12 of 24</output><input id="wad-unique" type="range" min="1" max="24" step="1" value="12"></label>
+        <label for="wad-k">Neighbours per observation<select id="wad-k"><option value="1">1 neighbour</option><option value="3" selected>3 neighbours</option><option value="5">5 neighbours</option></select></label>
+        <label for="wad-baseline">Reference distribution<select id="wad-baseline"><option value="zero">All distances zero</option><option value="distinct">All 24 positions distinct</option></select></label>
+      </div>
+      <div class="wad-lab-views">
+        <div class="wad-plot-box"><h3>Feature positions</h3><svg viewBox="0 0 360 182" id="wad-cloud" role="img" aria-label="Locations occupied by the 24 illustrative observations"></svg><p>A larger circle holds more observations.</p></div>
+        <div class="wad-plot-box"><h3>Cumulative neighbour distances</h3><svg viewBox="0 0 360 182" id="wad-cdf" role="img" aria-label="Cumulative distributions of observed and reference distances"></svg><div class="wad-plot-key"><span><i></i>Observed</span><span><i></i>Reference</span></div></div>
+      </div>
+      <div class="wad-reading" role="status" aria-live="polite" aria-atomic="true"><div><span>Raw WAD-Div</span><strong id="wad-score"></strong></div><p id="wad-interpretation"></p></div>
+    </div>
+    <noscript><p>This illustrative set contains 24 observations. If they all coincide, every neighbour distance is zero. Its raw WAD-Div against a zero reference is exactly 0. With 24 distinct positions the distances are positive. Comparing that set against itself gives 0 again.</p></noscript>
+    <p class="study-source">This example uses invented coordinates. Distances are in arbitrary feature units. <a href="https://github.com/Cardio-AI/wad-div/blob/main/waddiv.py">Metric implementation</a></p>
+  </div>
+  </details>
+  <a class="v-next" href="#results">Read the experiments <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+<section class="v-section wad-results" id="results" aria-labelledby="wad-results-title">
+  <header class="v-section-heading"><h2 id="wad-results-title">Diversity rises with unique samples</h2><p>The study varied how many distinct chest radiographs and lung CT volumes were present in each dataset.</p></header>
+  <div class="wad-results-layout">
+    <figure class="wad-paper-figure"><a href="../../assets/paper-figures/wad-div-figure-2-intrinsic-diversity.png" aria-label="Open the complete WAD-Div Figure 2 at full resolution"><img src="../../assets/paper-figures/wad-div-figure-2-intrinsic-diversity.png" alt="Four plots show raw and normalized WAD-Div increasing with the number of unique chest radiographs and lung CTs under zero and exponential references." loading="lazy" width="1615" height="1016"></a><figcaption>Figure 2 from <a href="https://doi.org/10.1007/978-3-658-51100-5_83">Rethinking Diversity Metrics in Medical Imaging with Wasserstein Distance</a>. <a href="../../assets/paper-figures/wad-div-figure-2-intrinsic-diversity.png">Full-resolution figure</a></figcaption></figure>
+    <div class="wad-figure-guide" data-switcher><h3>Read the figure</h3><div class="study-controls" role="group" aria-label="Choose a view of the published results"><button data-show="raw" type="button">Raw</button><button data-show="normalized" type="button">Normalized</button></div>
+      <div data-view="raw"><h4>Left column</h4><p>Raw scores generally rise as unique samples are added. The lung CT curves fluctuate above 50 unique volumes, and the two modalities have different scales.</p></div><div data-view="normalized"><h4>Right column</h4><p>The normalized scores approach one as the number of unique samples increases. The transformation compresses differences near the upper end of the scale.</p></div>
+      <div class="wad-contrast"><h4>Why use features?</h4><p>In separate augmentation experiments, small image changes moved pixel-based MS-SSIM even when the underlying anatomy was the same.</p></div>
+    </div>
+  </div>
+  <a class="v-next" href="#resources">Paper and code <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

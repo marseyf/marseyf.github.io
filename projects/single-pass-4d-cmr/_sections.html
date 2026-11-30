@@ -1,0 +1,82 @@
+<section class="v-section" id="explore" aria-labelledby="explore-title">
+  <header class="v-section-heading"><h2 id="explore-title">Locate a slice in time</h2><p>Follow one short-axis plane through a heartbeat, or inspect all six planes at one frame.</p></header>
+  <div class="study-panel cmr-explorer" id="cmr-explorer" data-mode="time">
+    <div class="cmr-toolbar">
+      <h3>Slice–time map</h3>
+      <div class="study-controls" role="group" aria-label="Highlight a dimension" data-map-controls hidden>
+        <button type="button" data-mode="time" aria-pressed="true">Follow a slice</button>
+        <button type="button" data-mode="depth" aria-pressed="false">Freeze a frame</button>
+      </div>
+    </div>
+    <div class="cmr-instrument">
+      <div class="cmr-stack">
+        <svg viewBox="0 0 210 235" role="img" aria-label="Schematic of six parallel short-axis planes with slice 3 selected" id="cmr-planes">
+          <defs>
+            <g id="cmr-plane">
+              <path class="cmr-plane-fill" d="M18 32 93 6 190 38 115 66Z"/>
+              <path class="cmr-plane-mesh" d="m37 26 97 33m-78-40 97 33M75 12l96 33M42 40l74-26M67 48l74-26M91 57l75-27"/>
+            </g>
+          </defs>
+          <g data-plane="6" transform="translate(0 152)"><use href="#cmr-plane"/></g>
+          <g data-plane="5" transform="translate(0 123)"><use href="#cmr-plane"/></g>
+          <g data-plane="4" transform="translate(0 94)"><use href="#cmr-plane"/></g>
+          <g data-plane="3" class="is-selected" transform="translate(0 65)"><use href="#cmr-plane"/></g>
+          <g data-plane="2" transform="translate(0 36)"><use href="#cmr-plane"/></g>
+          <g data-plane="1" transform="translate(0 7)"><use href="#cmr-plane"/></g>
+        </svg>
+        <span>Short-axis stack</span>
+      </div>
+      <div class="cmr-grid-area">
+        <div class="cmr-grid-title"><span>Depth</span><strong id="cmr-position">Slice 3 · Frame 1</strong></div>
+        <div class="cmr-grid-wrapper">
+          <div class="cmr-row-labels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+          <div id="cmr-matrix" class="cmr-matrix" aria-hidden="true"><i class="cmr-row"></i><i class="cmr-column"></i><i class="cmr-position"></i></div>
+        </div>
+        <div class="cmr-ticks" aria-hidden="true"><span>1</span><span>8</span><span>16</span><span>24</span><span>32</span></div>
+        <span class="cmr-axis-title">Cine frame</span>
+      </div>
+    </div>
+    <div class="cmr-controls" data-map-controls hidden>
+      <label for="cmr-slice"><span>Slice <strong id="cmr-slice-value">3 / 6</strong></span><input type="range" min="1" max="6" value="3" id="cmr-slice"></label>
+      <label for="cmr-frame"><span>Frame <strong id="cmr-frame-value">1 / 32</strong></span><input type="range" min="1" max="32" value="1" id="cmr-frame"></label>
+      <button type="button" class="cmr-play" id="cmr-play" aria-pressed="false"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Play frames</span></button>
+    </div>
+    <p class="study-note" id="cmr-mode-note">Each row is one slice over 32 frames. The autoencoder encodes its spatial and temporal structure together.</p>
+  </div>
+  <p class="study-source cmr-centered">This coordinate diagram illustrates the input dimensions reported in the <a href="https://doi.org/10.1093/ehjdh/ztaf143.028">ESC abstract</a>.</p>
+  <a class="v-next" href="#method">How the latent volume is built <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="method" aria-labelledby="method-title">
+  <header class="v-section-heading"><h2 id="method-title">Build one latent volume</h2><p>Six slice sequences share a diffusion trajectory in a compact representation.</p></header>
+  <div class="cmr-method">
+    <figure>
+      <a class="cmr-paper-figure" href="assets/figure-1-method.jpg" aria-label="Open the full published training and synthesis diagram"><img src="assets/figure-1-method.jpg" loading="lazy" width="790" height="820" alt="Published diagram tracing the encoder, merged quantized embeddings, denoising and depth-wise decoding of six CMR slices."></a>
+      <figcaption class="study-source">Figure 1, Seyfarth et al. © 2026 The Authors. <a href="https://doi.org/10.1093/ehjdh/ztaf143.028">Abstract</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></figcaption>
+    </figure>
+    <div class="cmr-method-notes">
+      <details name="cmr-method-step" open><summary>Encode each cine slice</summary><p>The vector-quantized autoencoder sees a 384 × 384 crop across 32 frames. Each slice becomes an eight-channel embedding with a fourfold reduction along each in-plane and temporal axis.</p></details>
+      <details name="cmr-method-step"><summary>Stack six embeddings</summary><p>The feature channels of six consecutive slices are concatenated. The diffusion model receives 48 channels and denoises the complete stack jointly.</p></details>
+      <details name="cmr-method-step"><summary>Decode the full sequence</summary><p>After iterative denoising, the generated representation is split into six eight-channel embeddings. The decoder reconstructs the cine sequence at each depth.</p></details>
+      <p class="study-note">The ACDC and M&amp;M2 datasets supplied 390 training volumes and 108 test volumes. Images were resampled to 1 × 1 mm in plane with 10 mm slice thickness.</p>
+    </div>
+  </div>
+  <a class="v-next" href="#results">Compare the FID measurements <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="results" aria-labelledby="results-title">
+  <header class="v-section-heading"><h2 id="results-title">Spatial fidelity across depth</h2><p>At each slice, a pretrained 2D network extracted features across time for a Fréchet Inception Distance comparison.</p></header>
+  <div class="study-panel cmr-fid">
+    <h3>Mean FID across slices</h3>
+    <p class="study-note">Lower values indicate closer feature distributions.</p>
+    <div class="cmr-fid-chart">
+      <div class="cmr-fid-row"><div><b>Real to real</b><strong>0.29 ± 0.06</strong></div><div class="cmr-fid-ruler" style="--low:11.5%;--point:14.5%;--high:17.5%" aria-hidden="true"><i></i><b></b></div></div>
+      <div class="cmr-fid-row cmr-synthetic"><div><b>Synthetic to real</b><strong>1.67 ± 0.24</strong></div><div class="cmr-fid-ruler" style="--low:71.5%;--point:83.5%;--high:95.5%" aria-hidden="true"><i></i><b></b></div></div>
+      <div class="cmr-fid-ticks" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span></div>
+    </div>
+    <p class="study-note">Dots mark the means. Whiskers show the ± values printed in the abstract, which leaves the type of spread unspecified.</p>
+  </div>
+  <div class="cmr-results-end"><p>Temporal behavior was assessed separately. Left ventricular segmentations from 20 synthetic sequences produced the normalized volume curves shown above.</p><a href="#overview">View the volume curves</a></div>
+  <p class="study-source cmr-centered">Seyfarth et al., <a href="https://doi.org/10.1093/ehjdh/ztaf143.028">ESC Digital &amp; AI Summit abstract and Figure 2</a>.</p>
+  <a class="v-next" href="#resources">Read and cite the abstract <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

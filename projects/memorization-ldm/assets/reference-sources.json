@@ -1,0 +1,40 @@
+{
+  "use": "These openly released anatomical examples identify the selected modality. Published training/copy pairs are linked on the project page.",
+  "images": {
+    "coronary": {
+      "title": "Intraatrialer Verlauf der rechten Koronararterie 43M – CT – 001",
+      "creator": "Hellerhoff",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intraatrialer_Verlauf_der_rechten_Koronararterie_43M_-_CT_-_001.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation": "The upper-left contrast-enhanced CT panel was cropped from the original composite. Resized as needed and encoded in WebP. This image retains the stated source license.",
+      "originalSha256": "5c6c7579ec31cb37c98d28dd6a5583b50d2c3a33df2f7990099df2a271f895b3",
+      "localFile": "reference-coronary.webp"
+    },
+    "knee": {
+      "title": "Knie mr",
+      "creator": "Test21",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Knie_mr.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "adaptation": "Full published knee MRI. Resized as needed and encoded in WebP. This image retains the stated source license.",
+      "originalSha256": "3094c4c30af94dee5f307bd7f886964c61dcdefb3bef0b0947a1f1dd614704fd",
+      "localFile": "reference-knee.webp"
+    },
+    "brain": {
+      "title": "Normal axial T2-weighted MR image of the brain",
+      "creator": "Novaksean",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Normal_axial_T2-weighted_MR_image_of_the_brain.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "adaptation": "Full published axial brain MRI. Resized as needed and encoded in WebP. This image retains the stated source license.",
+      "originalSha256": "3ceab6190d93957c6ace30db10bece675890215a08249cceaf72a3eddda4cc23",
+      "localFile": "reference-brain.webp"
+    }
+  },
+  "chestXray": {
+    "source": "NIH Clinical Center, ChestX-ray14, original image 00000013_005.png",
+    "sourceUrl": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+    "provenance": "../../wad-div/assets/image-sources.json"
+  }
+}

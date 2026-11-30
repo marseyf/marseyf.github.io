@@ -1,0 +1,31 @@
+Driving-equivalent map for Latent Pollution Model
+
+Roads © OpenStreetMap contributors, under the Open Data Commons Open
+Database License (ODbL) 1.0. The map SVG contains projected road coordinates
+and the distance from the origin in kilometres in its road-data metadata.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Routing by OSRM using the driving profile. Each of the 23 legs returned driving
+as its only travel mode. The route totals 9,165.4943 km. Detailed road geometry
+was simplified for display, preserving OSRM cumulative road distances and the
+cities below. This illustrative itinerary is an emissions comparison.
+
+Lisbon – Seville – Málaga – Granada – Valencia – Barcelona – Marseille –
+Lyon – Paris – Heidelberg – Berlin – Prague – Vienna – Budapest – Dubrovnik –
+Nikšić – Tirana – Thessaloniki – Istanbul – Ankara – Sivas – Erzurum –
+Tbilisi – Yerevan.
+
+OSRM route query:
+https://router.project-osrm.org/route/v1/driving/-9.1366,38.7142;-5.9933,37.3901;-4.4207,36.7201;-3.6012,37.1762;-0.3763,39.4699;2.1698,41.3872;5.3798,43.2963;4.832,45.7576;2.3455,48.8583;8.6907,49.4098;13.4037,52.5198;14.4225,50.0828;16.3711,48.2045;19.0485,47.4971;18.0901,42.6454;18.9494,42.7733;19.8174,41.3267;22.9407,40.6344;28.9656,41.016;32.857,39.9256;37.0165,39.748;41.2751,39.9047;44.8001,41.6939;44.5125,40.1796?overview=full&geometries=geojson&annotations=distance&steps=true
+
+Country polygons from Natural Earth's public-domain 1:50m admin 0 countries,
+shown in a Lambert conformal conic projection centered at 17° E with standard
+parallels 35° N and 60° N. City locations are the snapped OSRM waypoints.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_admin_0_countries.geojson
+
+The paper compares 1 km of car travel to 108.2 g of CO₂. The visual divides
+the unrounded estimated kg CO₂e by 0.1082 kg/km. The largest benchmark uses
+362.3 kg CO₂e for 10,000 volumes under the paper's EU-27 mean (251 g/kWh).
+https://arxiv.org/html/2407.14892v1#S3.SS1

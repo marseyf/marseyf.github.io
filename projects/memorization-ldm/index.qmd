@@ -1,0 +1,14 @@
+---
+title: "Unconditional latent diffusion models memorize patient imaging data"
+description: "An assessment of patient-data memorization in unconditional latent diffusion models."
+page-layout: full
+body-classes: research-project-page paper-study-page memorization-ldm-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-memorization-ldm >}}

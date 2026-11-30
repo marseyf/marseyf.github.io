@@ -1,0 +1,108 @@
+<section class="v-section" id="explore" aria-labelledby="explore-title">
+  <header class="v-section-heading">
+    <h2 id="explore-title">How closely does a scan follow its mask?</h2>
+    <p>Compare anatomical overlap and downstream segmentation for seven structures.</p>
+  </header>
+  <div class="study-panel med-dice" data-dice-explorer>
+    <div class="med-dice-toolbar" hidden>
+      <label for="med-region">Anatomical structure</label>
+      <select id="med-region" aria-controls="med-dice-display"></select>
+    </div>
+    <div class="med-dice-display" id="med-dice-display" hidden>
+      <div class="med-dice-focus">
+        <p id="med-cohort" class="med-overline"></p>
+        <h3 id="med-structure"></h3>
+        <p class="med-dice-number"><strong id="med-dice-score"></strong><span>median Dice</span></p>
+        <p class="study-note">Overlap between the input mask and a fresh segmentation of the generated CT.</p>
+      </div>
+      <div class="med-dice-bars">
+        <h3>Downstream segmentation</h3>
+        <p class="study-note">nnU-Net tested on held-out cases</p>
+        <div class="med-bar-row"><div><span>Trained on real CT</span><strong id="med-real-score"></strong></div><div class="med-bar-track"><i id="med-real-bar"></i></div></div>
+        <div class="med-bar-row"><div><span>Trained on synthetic CT</span><strong id="med-synthetic-score"></strong></div><div class="med-bar-track"><i id="med-synthetic-bar"></i></div></div>
+        <div class="med-bar-scale"><span>0</span><span>Dice overlap</span><span>1</span></div>
+      </div>
+    </div>
+    <details class="med-data" open>
+      <summary>All structures and interquartile ranges</summary>
+      <div class="med-table-scroll" tabindex="0" role="region" aria-label="Regional Dice measurements">
+        <table class="study-table" id="med-dice-table">
+          <caption>Dice scores, median (IQR). The lung is from LUNA16 and all other structures are from coronary CT.</caption>
+          <thead><tr><th scope="col">Structure</th><th scope="col">Mask overlap</th><th scope="col">Real-trained</th><th scope="col">Synthetic-trained</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aorta</th><td>0.87 (0.09)</td><td>0.97 (0.04)</td><td>0.95 (0.05)</td></tr>
+            <tr><th scope="row">Left atrium</th><td>0.85 (0.11)</td><td>0.98 (0.01)</td><td>0.95 (0.02)</td></tr>
+            <tr><th scope="row">Right atrium</th><td>0.81 (0.09)</td><td>0.97 (0.01)</td><td>0.94 (0.04)</td></tr>
+            <tr><th scope="row">Left ventricular myocardium</th><td>0.73 (0.15)</td><td>0.97 (0.02)</td><td>0.92 (0.03)</td></tr>
+            <tr><th scope="row">Left ventricle</th><td>0.89 (0.13)</td><td>0.98 (0.01)</td><td>0.95 (0.03)</td></tr>
+            <tr><th scope="row">Right ventricle</th><td>0.80 (0.08)</td><td>0.98 (0.02)</td><td>0.94 (0.04)</td></tr>
+            <tr><th scope="row">Lung</th><td>0.98 (0.00)</td><td>0.99 (0.00)</td><td>0.98 (0.01)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="study-source">A Dice score of 1 indicates complete overlap. Both downstream training sets contained the same number of examples. <a href="https://arxiv.org/html/2503.13211v2#S3.T2">Table 2</a></p>
+    <span id="med-dice-status" class="visually-hidden" role="status"></span>
+  </div>
+  <a class="v-next" href="#method">How the model works <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="method" aria-labelledby="method-title">
+  <header class="v-section-heading">
+    <h2 id="method-title">Full volumes on a 24 GB GPU</h2>
+    <p>A compact representation makes 512 × 512 × 256 voxel synthesis possible on one RTX 3090.</p>
+  </header>
+  <div class="med-method-layout">
+    <figure class="med-method-figure">
+      <a href="assets/architecture.png" aria-label="Open the full-resolution MedLoRD architecture figure"><img src="assets/architecture.png" width="1066" height="862" loading="lazy" alt="In the top panel the autoencoder and a diffusion U-Net learn to generate volumes. The lower panel adds an encoder for a segmentation mask and freezes the diffusion U-Net."></a>
+      <figcaption>MedLoRD architecture. <a href="https://github.com/Cardio-AI/medlord/blob/ee9f3596a7c88fb83abfd59e934990bf41bcfd76/figures/medlord.png">Authors’ figure</a> · <a href="assets/architecture.png">Full resolution</a></figcaption>
+    </figure>
+    <ol class="study-steps med-method-steps">
+      <li><h3>Encode the CT</h3><p>A vector-quantized autoencoder maps the scan to a grid of eight-dimensional features. It finds their nearest codebook entries in batches to keep memory use low.</p></li>
+      <li><h3>Generate a latent volume</h3><p>A 3D U-Net learns to reverse noise in this grid. Memory-efficient attention lets the model process the full latent volume.</p></li>
+      <li><h3>Guide the anatomy</h3><p>For conditional synthesis, a second encoder reads a segmentation mask. It uses half the channel width and modulates the frozen U-Net before the volume is decoded.</p></li>
+    </ol>
+  </div>
+  <p class="study-source">The study used 120 training and 16 test coronary CTs, and 800 training and 88 test lung CTs. <a href="https://arxiv.org/html/2503.13211v2#S2">Methods</a></p>
+  <a class="v-next" href="#results">Compare the generators <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>
+
+<section class="v-section" id="results" aria-labelledby="results-title">
+  <header class="v-section-heading">
+    <h2 id="results-title">Image quality across two CT datasets</h2>
+    <p>The same memory budget produced different model rankings on coronary and lung CT.</p>
+  </header>
+  <div class="study-panel med-results" data-switcher>
+    <div class="study-controls" role="group" aria-label="Compare models by dataset">
+      <button type="button" data-show="coronary">Coronary CT</button>
+      <button type="button" data-show="lung">Lung CT</button>
+    </div>
+    <div class="med-result-view" data-view="coronary">
+      <div class="med-fid-table">
+        <table class="study-table"><caption>Coronary CT · 2.5D FID</caption><thead><tr><th scope="col">Model</th><th scope="col">FID ↓</th></tr></thead><tbody>
+          <tr class="med-our-model"><th scope="row">MedLoRD</th><td>1.50</td></tr>
+          <tr><th scope="row">MAISI, pretrained encoder</th><td>5.40</td></tr>
+          <tr><th scope="row">HA-GAN</th><td>9.01</td></tr>
+          <tr><th scope="row">VQ-Transformer</th><td>10.67</td></tr>
+          <tr><th scope="row">MAISI, trained from scratch</th><td>16.76</td></tr>
+          <tr class="med-real-row"><th scope="row">Real-data reference</th><td>0.35</td></tr>
+        </tbody></table>
+      </div>
+      <div class="med-finding"><h3>What did the reader see?</h3><p>The radiologist rated 8 of 10 MedLoRD coronary angiograms indistinguishable from real scans in the blinded assessment.</p><p>MedLoRD’s regional volumes generally fell within the real-data range, with less variation across synthetic cases.</p></div>
+    </div>
+    <div class="med-result-view" data-view="lung">
+      <div class="med-fid-table">
+        <table class="study-table"><caption>Lung CT · 2.5D FID</caption><thead><tr><th scope="col">Model</th><th scope="col">FID ↓</th></tr></thead><tbody>
+          <tr><th scope="row">MAISI, pretrained encoder</th><td>3.33</td></tr>
+          <tr class="med-our-model"><th scope="row">MedLoRD</th><td>3.62</td></tr>
+          <tr><th scope="row">HA-GAN</th><td>5.07</td></tr>
+          <tr><th scope="row">VQ-Transformer</th><td>5.87</td></tr>
+          <tr class="med-real-row"><th scope="row">Real-data reference</th><td>0.28</td></tr>
+        </tbody></table>
+      </div>
+      <div class="med-finding"><h3>A different ordering in lung CT</h3><p>MAISI with a pretrained encoder achieved the lowest FID. The authors report that chest scans made up 96% of its encoder pretraining set.</p><p>For this cohort the paper evaluated only the pretrained MAISI variant.</p></div>
+    </div>
+    <p class="study-source">Lower FID means closer distributions in RadImageNet feature space. Baselines were adapted for 24 GB of GPU memory. <a href="https://arxiv.org/html/2503.13211v2#S3.T1">Table 1 and reader study</a></p>
+  </div>
+  <a class="v-next" href="#resources">Paper and code <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+</section>

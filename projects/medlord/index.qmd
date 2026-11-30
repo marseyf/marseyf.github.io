@@ -1,0 +1,14 @@
+---
+title: "MedLoRD: A Medical Low-Resource Diffusion Model for High-Resolution 3D CT Image Synthesis"
+description: "High-resolution 3D CT image synthesis under limited computational resources."
+page-layout: full
+body-classes: research-project-page paper-study-page medlord-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-medlord >}}
