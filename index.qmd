@@ -1,6 +1,9 @@
 ---
 title: "Marvin Seyfarth"
 description: "Generative medical imaging research by Marvin Seyfarth at University Hospital Heidelberg: publications, news, talks, and research notes."
+include-in-header:
+  text: |
+    <meta name="google-site-verification" content="XG9D_CDVkFMSYfkjE_YF9MpXsjy8aN7MssPA0emBIgc" />
 page-layout: full
 body-classes: portfolio-index slate-homepage
 navbar: false
