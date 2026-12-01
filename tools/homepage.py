@@ -73,20 +73,19 @@ def render_homepage(site, papers):
         return e(', '.join(authors))
 
     def publication(paper):
-        title = e(paper['title'])
-        if paper.get('project_url'):
-            title = f'<a href="{link(paper["project_url"])}">{title} {icon("arrow-up-right")}</a>'
         meta = paper['publication_type']
         if str(paper.get('conference_year', paper['year'])) not in paper['display_venue']:
             meta = f'{paper["year"]} · {meta}'
         resources = ''.join(
             f'<a href="{link(paper[key])}" aria-label="{label}: {e(paper["short_title"])}">{icon(symbol)}<span>{label}</span></a>'
-            for key, label, symbol in [('paper_url', 'Paper', 'file-earmark-text'), ('code_url', 'Code', 'github')]
+            for key, label, symbol in [('project_url', 'Project page', 'globe'),
+                                       ('paper_url', 'Paper', 'file-earmark-text'),
+                                       ('code_url', 'Code', 'github')]
             if paper.get(key)
         )
         return f'''<article class="h-publication" id="{e(paper['id'])}">
         <div class="h-publication-meta"><p>{e(paper['display_venue'])}</p><span>{e(meta)}</span></div>
-        <div class="h-publication-copy"><h3>{title}</h3><p class="h-authors">{short_authors(paper)}</p><div class="h-resources">{resources}</div></div></article>'''
+        <div class="h-publication-copy"><h3>{e(paper['title'])}</h3><p class="h-authors">{short_authors(paper)}</p><div class="h-resources">{resources}</div></div></article>'''
 
     def news_rows(items, start=1):
         return f'<ol class="h-news-list" start="{start}">' + ''.join(
@@ -104,7 +103,7 @@ def render_homepage(site, papers):
         <h3><a href="{link(talk['url'])}">{e(content['talk_preview_title'])} {icon('arrow-up-right')}</a></h3>
         <p>{e(talk['event'])} · {e(talk['location'].split(',')[0])}</p></article>'''
 
-    markup = f'''<link rel="stylesheet" href="assets/homepage.css?v=4">
+    markup = f'''<link rel="stylesheet" href="assets/homepage.css?v=5">
     <a class="skip-link h-skip-link" href="#main-content">Skip to main content</a>
     {render_masthead(profile)}
     <div class="h-home" id="main-content" tabindex="-1">
