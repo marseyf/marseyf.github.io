@@ -1,6 +1,6 @@
 # Maintaining the portfolio
 
-The site stays on Quarto and GitHub Pages. Install Quarto and Python 3, then use `quarto preview` or `quarto render`. No Python packages or JavaScript dependency installation are required for the website.
+The site stays on Quarto and GitHub Pages. Install Quarto and Python 3, then use `quarto preview` or `quarto render`. For a visual comparison with the live site, use the Quarto version recorded in its HTML generator tag and set both browser windows to the same viewport width and height. No Python packages or JavaScript dependency installation are required for the website.
 
 ## Shared content
 
@@ -14,7 +14,7 @@ ISO dates (`YYYY-MM-DD`) keep sorting reliable; the upcoming talk label is calcu
 
 ### Typography
 
-The homepage uses self-hosted Source Sans 3, flat slate backgrounds, and pale teal accents. Its desktop type scale is fixed by role: name 52 px, section headings 36 px, subheadings 24 px, item titles 20 px, body 17 px, metadata/authors 14 px, and controls 15 px. Headings use semibold weight with restrained tracking; descriptive copy uses regular weight. Mobile reduces the larger heading sizes and keeps body text at 16 px. Do not introduce viewport-dependent desktop scaling or per-section font sizes. The homepage loads `assets/homepage.js`. Research notes also load `assets/homepage.css` for the shared masthead. Their article layout, figures, citations and table of contents use the Quarto post template. At shorter desktop heights, publication resource links sit alongside author lines to preserve readable text and viewport fit.
+The homepage uses self-hosted Source Sans 3, a chalk background, plum headings and burgundy accents. Its desktop type scale is fixed by role: name 52 px, section headings 36 px, subheadings 24 px, item titles 20 px, body 17 px, metadata/authors 14 px, and controls 15 px. Headings use semibold weight with restrained tracking; descriptive copy uses regular weight. Mobile reduces the larger heading sizes and keeps body text at 16 px. Do not introduce viewport-dependent desktop scaling or per-section font sizes. The homepage loads `assets/homepage.js`. Research notes also load `assets/homepage.css` for the shared masthead. Their article layout, figures, citations and table of contents use the Quarto post template. At shorter desktop heights, publication resource links sit alongside author lines to preserve readable text and viewport fit.
 
 The research notes use Source Serif 4 and Source Sans 3 through `styles.css`. Project pages retain their independent shared stylesheet, `assets/project-pages.css`. Do not change those styles to adjust the homepage. Font provenance and licenses are recorded in `assets/fonts/`.
 
@@ -75,11 +75,11 @@ Existing article URLs and research-note media remain intact. The excluded draft 
 
 ### Shared project-page layout
 
-VolDiT and CardioDiT share the approved September 2026 design through `assets/project-pages.css`, imported by each page's `project.css`. They use the `research-project-page` body class; the rest of the portfolio is unaffected. Inter is self-hosted, with provenance recorded in `assets/fonts/README.md`. Keep shared typography, spacing, and colors in that common stylesheet and content-specific fit adjustments in the page stylesheet.
+All nine paper pages use the Chalk design in `assets/project-pages.css` and the `research-project-page` body class. Match the homepage’s type scale, line heights, content width, navigation and section spacing at the same viewport width and height. Paper titles follow the homepage name, section titles follow the Publications heading, and author lines follow the publication metadata. Each paper’s stylesheet handles its figures and interactive tools.
 
 Edit text in `projects/<project>/index.qmd`. VolDiT's five sections are `overview` (paper identity and samples), `explore`, `method`, `results`, and `resources` (including citation and ongoing work). CardioDiT has the same structure with a separate `development` section before `resources`. The title's header must keep `id="title-block-header"` so Quarto does not move the H1 outside its hero.
 
-At desktop sizes of at least 1000 × 740 CSS pixels for VolDiT and 1200 × 740 for CardioDiT, each section occupies the viewport below the 54px navigation bar. Shorter desktop layouts reduce gaps and media size. Smaller windows and mobile use normal document flow; content is never hidden to force a fixed height. Test changes at 1440 × 900, 1366 × 768, 1920 × 1080 and a narrow mobile viewport.
+At desktop sizes of at least 1000 × 740 CSS pixels for VolDiT and 1200 × 740 for CardioDiT, each section occupies the viewport below the navigation bar. Like the homepage, the bar is 68 px tall above 900 px wide and 112 px tall in the two-row layout. Desktop windows up to 950 px tall use the homepage’s compact section spacing. Smaller windows and mobile use normal document flow. Test changes at 1440 × 900, 1366 × 768, 1920 × 1080 and a narrow mobile viewport.
 
 VolDiT's Resources section may grow beyond one desktop viewport to accommodate the proceedings citation and ongoing-research text without overlap. Its page stylesheet keeps the footer below this content.
 

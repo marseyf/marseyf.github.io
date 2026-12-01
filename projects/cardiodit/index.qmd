@@ -13,12 +13,12 @@ filters:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="project.css?v=2">
+<link rel="stylesheet" href="project.css?v=4">
 <header class="v-nav">
   <nav class="v-nav-inner" aria-label="CardioDiT project">
     <a class="v-wordmark" href="#overview" aria-label="CardioDiT overview">CardioDiT</a>
     <div class="v-nav-sections">
-      <a href="#overview" aria-current="location">Overview</a>
+      <a class="v-nav-overview" href="#overview" aria-current="location"><span class="v-nav-project-name">CardioDiT </span>Overview</a>
       <a href="#explore">Explore</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -37,7 +37,7 @@ filters:
     <p class="v-venue">MICCAI 2026</p>
     <p class="v-authors"><span><a href="../../index.html#about">Marvin Seyfarth</a> · Sarah Kaye Müller · Arman Ghanaat · Isabelle Ayx · Fabian Fastenrath</span><span>Philipp Wild · Alexander Hertel · Theano Papavassiliu · Salman Ul Hassan Dar<sup aria-label="joint last author">†</sup> · <a href="https://www.klinikum.uni-heidelberg.de/chirurgische-klinik-zentrum/herzchirurgie/forschung/institute-for-artificial-intelligence-in-cardiovascular-medicine-aicm/#layer=/personen/prof-dr-sandy-engelhardt-7654/">Sandy Engelhardt</a><sup aria-label="joint last author">†</sup></span></p>
     <p class="c-author-note"><span aria-hidden="true">†</span> Joint last authorship</p>
-    <p class="v-affiliation">University Hospital Heidelberg <span aria-hidden="true">·</span> Institute for Artificial Intelligence in Cardiovascular Medicine</p>
+    <p class="v-affiliation">Led by the Institute for Artificial Intelligence in Cardiovascular Medicine at Heidelberg University</p>
     <div class="v-resource-buttons">
       <a class="v-button v-button-primary" href="https://doi.org/10.1007/978-3-032-38189-7_7"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Paper <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       <a class="v-button" href="https://github.com/Cardio-AI/cardiodit"><i class="bi bi-github" aria-hidden="true"></i> Code <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>

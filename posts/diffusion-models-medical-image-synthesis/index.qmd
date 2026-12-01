@@ -3,6 +3,7 @@ title: "Diffusion Models for Medical Image Synthesis: From Noise to Anatomy"
 description: "A foundations-focused explanation of why denoising, conditioning, latent spaces, and evaluation matter for synthetic medical images."
 author: "Marvin Seyfarth"
 date: "2026-07-27"
+date-modified: "2026-10-03"
 categories: [medical-imaging, generative-models, diffusion-models]
 draft: false
 bibliography: references.bib

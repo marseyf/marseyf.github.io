@@ -21,6 +21,10 @@ class Page(HTMLParser):
         self.path = path
         self.ids = set()
         self.links = []
+        self.first_anchor = None
+        self.skip_targets = []
+        self.focusable_title = None
+        self.needs_title_skip = False
         self.h1 = 0
         self.sections = []
         self.profile_h1 = 0
@@ -31,6 +35,17 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if attrs.get('id'):
             self.ids.add(attrs['id'])
+        if tag == 'body':
+            classes = set(attrs.get('class', '').split())
+            self.needs_title_skip = bool(classes & {'slate-homepage', 'research-project-page', 'research-note'})
+        if tag == 'a' and 'href' in attrs:
+            if self.first_anchor is None:
+                self.first_anchor = attrs['href']
+            if ('skip-link' in attrs.get('class', '').split() or
+                    attrs.get('id') == 'quarto-skip-link'):
+                self.skip_targets.append(attrs['href'])
+        if tag == 'h1' and attrs.get('tabindex') == '-1':
+            self.focusable_title = attrs.get('id')
         if tag == 'section':
             self.sections.append(attrs.get('class', '').split())
         self.h1 += tag == 'h1'
@@ -54,6 +69,9 @@ class Page(HTMLParser):
 pages = {p.resolve(): Page(p) for p in SITE.rglob('*.html')}
 assert pages, 'Render the website first'
 for path, page in pages.items():
+    if page.needs_title_skip and (not page.focusable_title or page.skip_targets != [page.first_anchor]
+                                  or page.first_anchor != f'#{page.focusable_title}'):
+        errors.append(f'{path.relative_to(SITE)}: the first link must skip to the focusable title')
     for link in page.links:
         parsed = urlsplit(link)
         if parsed.scheme or parsed.netloc:

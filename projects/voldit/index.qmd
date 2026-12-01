@@ -13,13 +13,13 @@ filters:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="project.css?v=6">
-<link rel="stylesheet" href="viewer.css?v=4">
+<link rel="stylesheet" href="project.css?v=8">
+<link rel="stylesheet" href="viewer.css?v=5">
 <header class="v-nav">
   <nav class="v-nav-inner" aria-label="VolDiT project">
     <a class="v-wordmark" href="#overview" aria-label="VolDiT overview">VolDiT</a>
     <div class="v-nav-sections">
-      <a href="#overview" aria-current="location">Overview</a>
+      <a class="v-nav-overview" href="#overview" aria-current="location"><span class="v-nav-project-name">VolDiT </span>Overview</a>
       <a href="#explore">Explore</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
@@ -33,10 +33,10 @@ filters:
 <section class="v-section v-landing" id="overview" aria-labelledby="v-title">
   <header class="v-hero quarto-title-block" id="title-block-header">
     <h1 id="v-title">VolDiT</h1>
-    <p class="v-subtitle">Controllable Volumetric Medical Image Synthesis<br>with Diffusion Transformers</p>
+    <p class="v-subtitle">Controllable Volumetric Medical Image Synthesis<br> with Diffusion Transformers</p>
     <p class="v-venue">MICCAI 2026</p>
     <p class="v-authors"><span><a href="../../index.html#about">Marvin Seyfarth</a> <b aria-hidden="true">·</b> Salman Ul Hassan Dar <b aria-hidden="true">·</b> Yannik Frisch <b aria-hidden="true">·</b> Philipp Wild</span><span>Norbert Frey <b aria-hidden="true">·</b> Florian André <b aria-hidden="true">·</b> <a href="https://www.klinikum.uni-heidelberg.de/chirurgische-klinik-zentrum/herzchirurgie/forschung/institute-for-artificial-intelligence-in-cardiovascular-medicine-aicm/#layer=/personen/prof-dr-sandy-engelhardt-7654/">Sandy Engelhardt</a></span></p>
-    <p class="v-affiliation">University Hospital Heidelberg <span aria-hidden="true">·</span> Institute for Artificial Intelligence in Cardiovascular Medicine</p>
+    <p class="v-affiliation">Led by the Institute for Artificial Intelligence in Cardiovascular Medicine at Heidelberg University</p>
     <div class="v-resource-buttons">
       <a class="v-button v-button-primary" href="https://doi.org/10.1007/978-3-032-38189-7_57"><i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Paper <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
       <a class="v-button" href="https://github.com/Cardio-AI/voldit"><i class="bi bi-github" aria-hidden="true"></i> Code <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>

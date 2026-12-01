@@ -73,8 +73,15 @@ def render_homepage(site, papers):
         return e(', '.join(authors))
 
     def publication(paper):
+        venue = paper['display_venue']
         meta = paper['publication_type']
-        if str(paper.get('conference_year', paper['year'])) not in paper['display_venue']:
+        if meta == 'Conference abstract':
+            meeting_year = paper.get('conference_year')
+            if meeting_year and str(meeting_year) not in venue:
+                venue = f'{venue} {meeting_year}'
+            if paper.get('online_date'):
+                meta = f'Abstract published {date.fromisoformat(paper["online_date"]):%b %Y}'
+        elif str(paper.get('conference_year', paper['year'])) not in venue:
             meta = f'{paper["year"]} · {meta}'
         resources = ''.join(
             f'<a href="{link(paper[key])}" aria-label="{label}: {e(paper["short_title"])}">{icon(symbol)}<span>{label}</span></a>'
@@ -84,7 +91,7 @@ def render_homepage(site, papers):
             if paper.get(key)
         )
         return f'''<article class="h-publication" id="{e(paper['id'])}">
-        <div class="h-publication-meta"><p>{e(paper['display_venue'])}</p><span>{e(meta)}</span></div>
+        <div class="h-publication-meta"><p>{e(venue)}</p><span>{e(meta)}</span></div>
         <div class="h-publication-copy"><h3>{e(paper['title'])}</h3><p class="h-authors">{short_authors(paper)}</p><div class="h-resources">{resources}</div></div></article>'''
 
     def news_rows(items, start=1):
@@ -152,14 +159,14 @@ def render_homepage(site, papers):
         title, separator, subtitle = talk['title'].partition(': ')
         subtitle = subtitle[:1].upper() + subtitle[1:] if separator else ''
         media = ''.join(f'<a href="{link(talk[key])}">{label} {icon("arrow-up-right")}</a>' for key, label in [('slides', 'Slides'), ('video', 'Recording')] if talk.get(key))
-        session_link = f'<a href="{link(talk["url"])}">View session {icon("arrow-up-right")}</a>'
+        presentation_link = f'<a href="{link(talk["url"])}">View presentation {icon("arrow-up-right")}</a>'
         if talk.get('workflow_guide'):
             guide_link = f'<a href="{link(talk["workflow_guide"])}">Read the workflow guide {icon("arrow-right")}</a>'
-            session_link = f'<div class="h-session-links">{session_link}{guide_link}</div>'
+            presentation_link = f'<div class="h-session-links">{presentation_link}{guide_link}</div>'
         talk_card = f'''<article class="h-talk-card"><p class="h-eyebrow">{talk_status} · <time datetime="{e(talk['date'])}">{date.fromisoformat(talk['date']):%d %b %Y}</time></p>
         <h4>{e(title)}</h4>{f'<p class="h-talk-subtitle">{e(subtitle)}</p>' if subtitle else ''}
         <p class="h-talk-place">{e(talk['event'])}<br>{e(talk['location'])}</p>
-        <div class="h-talk-links">{session_link}{media}</div></article>'''
+        <div class="h-talk-links">{presentation_link}{media}</div></article>'''
     note_previews = ''.join(
         f'''<li><a class="h-note-preview" href="{link(note['url'])}">
         <img src="{link(note['url'] + note['thumbnail'])}" width="320" height="200" loading="lazy" decoding="async" alt="">

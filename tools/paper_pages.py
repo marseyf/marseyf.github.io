@@ -26,10 +26,9 @@ def render_paper(paper, project):
         else:
             author_links.append(escape(name))
     byline = ' <b aria-hidden="true">·</b> '.join(f'<span>{name}</span>' for name in author_links)
-    nav = ''.join(
-        f'<a href="#{section.lower()}"' + (' aria-current="location"' if section == 'Overview' else '')
-        + f'>{section}</a>' for section in ('Overview', 'Explore', 'Method', 'Results', 'Resources')
-    )
+    nav_title = escape(paper.get('project_nav_title', short))
+    section_links = ''.join(f'<a href="#{section.lower()}">{section}</a>'
+                            for section in ('Explore', 'Method', 'Results', 'Resources'))
     paper_button = f'<a class="v-button v-button-primary" href="{link(journal)}">{icon("file-earmark-text-fill")} {paper_label} {icon("arrow-up-right")}</a>'
     code_button = f'<a class="v-button" href="{link(code)}">{icon("github")} Code {icon("arrow-up-right")}</a>' if code else ''
 
@@ -46,17 +45,20 @@ def render_paper(paper, project):
     citation = escape((project / 'citation.bib').read_text().strip())
     overview = (project / '_overview.html').read_text()
     sections = (project / '_sections.html').read_text()
-    style = '<link rel="stylesheet" href="project.css">' if (project / 'project.css').exists() else ''
+    style = '<link rel="stylesheet" href="project.css?v=3">' if (project / 'project.css').exists() else ''
     image_data = '<script src="assets/image-cohort.js" defer></script>' if (project / 'assets' / 'image-cohort.js').is_file() else ''
     script = '<script src="project.js" defer></script>' if (project / 'project.js').exists() else ''
     explore_label = paper.get('project_explore_label', 'Explore the study')
-    return f'''<link rel="stylesheet" href="../../assets/project-pages.css">
-<link rel="stylesheet" href="../../assets/paper-study.css">
+    return f'''<link rel="stylesheet" href="../../assets/project-pages.css?v=3">
+<link rel="stylesheet" href="../../assets/paper-study.css?v=3">
 {style}
 <header class="v-nav">
   <nav class="v-nav-inner" aria-label="{escape(short)} project">
-    <a class="v-wordmark" href="#overview">{escape(paper.get('project_nav_title', short))}</a>
-    <div class="v-nav-sections">{nav}</div>
+    <a class="v-wordmark" href="#overview">{nav_title}</a>
+    <div class="v-nav-sections">
+      <a class="v-nav-overview" href="#overview" aria-current="location"><span class="v-nav-project-name">{nav_title} </span>Overview</a>
+      {section_links}
+    </div>
     <a class="v-personal-link" href="../../index.html">Marvin Seyfarth {icon('arrow-right')}</a>
   </nav>
 </header>

@@ -8,7 +8,7 @@
 .volume-viewer .volume-load-button { display: inline-flex; align-items: center; gap: 18px; border: 1px solid #afd4d7; border-radius: 4px; padding: 10px 20px; background: #e4eff0; color: var(--v-ink); }
 .volume-viewer .volume-load-button:hover:not(:disabled) { background: #fff; }
 .volume-viewer :disabled { cursor: default; opacity: .5; }
-.volume-viewer :focus-visible { outline: 2px solid var(--v-teal); outline-offset: 3px; }
+.volume-viewer :focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
 .volume-viewer .volume-status { margin: 0; color: #b6c7cf; font-size: var(--v-meta); }
 .volume-viewer.is-ready .volume-viewer-launch { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .volume-viewer:has(.volume-viewer-stage:not([hidden])):not(.is-ready) .volume-viewer-launch { position: absolute; inset: 0; z-index: 5; }
@@ -18,12 +18,12 @@
 .volume-field { display: grid; gap: 3px; color: var(--v-ink); font-size: var(--v-meta); }
 .volume-field + .volume-field { border-left: 1px solid var(--v-line); padding-left: 26px; }
 .volume-viewer select { appearance: none; color: var(--v-ink); border: 1px solid var(--v-line); border-radius: 3px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23142b34' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; padding: 4px 34px 4px 12px; min-width: 144px; max-width: 100%; }
-.volume-viewer select:hover { border-color: var(--v-teal); }
+.volume-viewer select:hover { border-color: var(--v-accent); }
 .volume-viewer option { background: #fff; color: var(--v-ink); }
-.volume-modes { display: inline-flex; border: 1px solid #8ca7b0; border-radius: 24px; overflow: hidden; }
+.volume-modes { display: inline-flex; border: 1px solid var(--v-line); border-radius: 24px; overflow: hidden; }
 .volume-modes button { color: var(--v-ink); background: transparent; border: 0; padding: 8px 24px; font-size: var(--v-meta); }
 .volume-modes button:hover:not(:disabled) { background: var(--v-tint); }
-.volume-modes button[aria-pressed='true'] { color: var(--v-teal); background: var(--v-tint); font-weight: 650; }
+.volume-modes button[aria-pressed='true'] { color: var(--v-accent); background: var(--v-tint); font-weight: 650; }
 .volume-modes button:focus-visible { outline-offset: -4px; }
 .volume-canvas-wrap { position: relative; width: 100%; min-height: 0; background: var(--viewer-bg); }
 .volume-canvas { display: block; width: 100%; height: 100%; outline-offset: -4px !important; }
@@ -35,10 +35,10 @@
 .volume-controls { display: flex; align-items: center; justify-content: flex-end; gap: 24px; border: 1px solid var(--v-line); border-top: 0; border-radius: 0 0 5px 5px; padding: 8px 24px; }
 .volume-cutaway { display: grid; grid-template-columns: auto minmax(50px,1fr) 3ch; flex: 1; align-items: center; gap: 24px; color: var(--v-ink); font-size: var(--v-control); }
 .volume-range { display: flex; flex-direction: column; min-width: 0; }
-.volume-viewer input[type='range'] { width: 100%; min-width: 50px; height: 25px; margin: 0; accent-color: var(--v-teal); cursor: pointer; }
+.volume-viewer input[type='range'] { width: 100%; min-width: 50px; height: 25px; margin: 0; accent-color: var(--v-accent); cursor: pointer; }
 .volume-range-endpoints { display: flex; justify-content: space-between; color: var(--v-muted); font-size: .8125rem; line-height: 1.2; }
 .volume-cutaway output { width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
-.volume-viewer .volume-reset { color: var(--v-ink); border: 1px solid #8ca7b0; border-radius: 3px; background: transparent; display: inline-flex; align-items: center; gap: 10px; padding: 7px 20px; font-size: var(--v-meta); }
+.volume-viewer .volume-reset { color: var(--v-ink); border: 1px solid var(--v-line); border-radius: 3px; background: transparent; display: inline-flex; align-items: center; gap: 10px; padding: 7px 20px; font-size: var(--v-meta); }
 .volume-viewer .volume-reset:hover { background: var(--v-tint); }
 .volume-footer { display: flex; justify-content: space-between; align-items: end; gap: 8px; }
 .volume-viewer .volume-help, .volume-viewer .volume-metadata { margin: 0; color: var(--v-muted); font-size: var(--v-meta); line-height: 1.3; }

@@ -5,6 +5,7 @@ author: "Marvin Seyfarth"
 image: assets/home-preview.webp
 image-alt: "An image and a document map to nearby points in a shared representation."
 date: "2026-11-27"
+date-modified: "2026-12-01"
 categories: [medical-imaging, multimodal-learning, generative-models]
 draft: false
 bibliography: references.bib

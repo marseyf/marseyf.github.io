@@ -7,6 +7,7 @@ project:
     - assets/project-pages.css
     - assets/paper-study.css
     - assets/paper-study.js
+    - projects/*/project.css
     - projects/*/citation.bib
     - projects/medical-latent-diffusion-evaluation/assets/**
     - projects/wad-div/assets/**
@@ -26,6 +27,8 @@ project:
     - assets/vendor/niivue/**
   pre-render:
     - python3 tools/build-content.py
+  post-render:
+    - python3 tools/skip_links.py
   render:
     - index.qmd
     - "projects/**/*.qmd"

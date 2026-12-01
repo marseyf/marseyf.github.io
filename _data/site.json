@@ -13,6 +13,13 @@
   },
   "news": [
     {
+      "date": "2026-11-27",
+      "title": "Evaluating latent diffusion",
+      "text": "Across 51 lung CT and chest X-ray pipelines, the autoencoder with the lowest reconstruction error did not produce the lowest generative FID in either modality.",
+      "url": "https://arxiv.org/abs/2611.38239",
+      "homepage_text": "Our preprint compares 51 lung CT and chest X-ray pipelines."
+    },
+    {
       "date": "2026-03-26",
       "title": "CardioDiT preprint released",
       "text": "Joint spatial and temporal modeling for 4D cardiac MRI synthesis with diffusion transformers.",
@@ -55,7 +62,7 @@
       "location": "Basel, Switzerland",
       "session": "How to design the flow with OpenClaw and Co: vibe coding across agencies",
       "workflow_guide": "projects/ai-empowered-scientist/",
-      "url": "https://esc365.escardio.org/ESC-Digital-AI-Summit/sessions/20891-how-to-design-the-flow-with-openclaw-and-co-vibe-coding-across-agencies",
+      "url": "https://esc365.escardio.org/presentation/325313",
       "slides": null,
       "video": null
     }
@@ -77,10 +84,10 @@
     "talk_preview_title": "AI-empowered science",
     "milestone": {
       "venue": "MICCAI 2026",
-      "preview_title": "CardioDiT and VolDiT accepted",
-      "preview_text": "Two perspectives on generative medical imaging.",
-      "title": "CardioDiT and VolDiT accepted at MICCAI 2026",
-      "text": "Our work on 4D cardiac MRI and controllable 3D synthesis will appear at MICCAI.",
+      "preview_title": "CardioDiT and VolDiT published",
+      "preview_text": "4D cardiac MRI and controllable 3D CT synthesis.",
+      "title": "CardioDiT and VolDiT in the MICCAI proceedings",
+      "text": "Our 4D cardiac MRI and 3D CT papers appeared online on 25 September 2026.",
       "publications": [
         "cardiodit",
         "voldit"
