@@ -1,0 +1,325 @@
+{
+  "article": "The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion",
+  "authors": [
+    "Marvin Seyfarth",
+    "Yannik Frisch",
+    "Sandy Engelhardt",
+    "Salman Ul Hassan Dar"
+  ],
+  "source": "https://arxiv.org/src/2611.38239v1",
+  "note": "Prepared from the image objects already embedded in the author-supplied supplementary figures. Orientation and display aspect follow the PDF transforms. WebP encoding is lossless. The coronal tiles are resampled vertically to the physical aspect shown in the figure.",
+  "figures": {
+    "S11": {
+      "publication": "https://arxiv.org/html/2611.38239v1#S3.F11",
+      "source_artwork": "paired_reconstruction_examples.pdf",
+      "tiles": [
+        {
+          "file": "ct-input.webp",
+          "pdf_image_object": "/I1",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "ct-input-inset.webp",
+          "pdf_image_object": "/I2",
+          "source_pixels": [
+            32,
+            32
+          ],
+          "display_pixels": [
+            32,
+            32
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f4.webp",
+          "pdf_image_object": "/I3",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f4-inset.webp",
+          "pdf_image_object": "/I4",
+          "source_pixels": [
+            32,
+            32
+          ],
+          "display_pixels": [
+            32,
+            32
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f8.webp",
+          "pdf_image_object": "/I5",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f8-inset.webp",
+          "pdf_image_object": "/I6",
+          "source_pixels": [
+            32,
+            32
+          ],
+          "display_pixels": [
+            32,
+            32
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f16.webp",
+          "pdf_image_object": "/I7",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "ct-reconstruction-f16-inset.webp",
+          "pdf_image_object": "/I8",
+          "source_pixels": [
+            32,
+            32
+          ],
+          "display_pixels": [
+            32,
+            32
+          ]
+        },
+        {
+          "file": "radiograph-input.webp",
+          "pdf_image_object": "/I9",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-input-inset.webp",
+          "pdf_image_object": "/I10",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f4.webp",
+          "pdf_image_object": "/I11",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f4-inset.webp",
+          "pdf_image_object": "/I12",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f8.webp",
+          "pdf_image_object": "/I13",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f8-inset.webp",
+          "pdf_image_object": "/I14",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f16.webp",
+          "pdf_image_object": "/I15",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-reconstruction-f16-inset.webp",
+          "pdf_image_object": "/I16",
+          "source_pixels": [
+            192,
+            192
+          ],
+          "display_pixels": [
+            192,
+            192
+          ]
+        }
+      ]
+    },
+    "S12": {
+      "publication": "https://arxiv.org/html/2611.38239v1#S3.F12",
+      "source_artwork": "configuration_examples.pdf",
+      "tiles": [
+        {
+          "file": "ct-sample-f4-axial.webp",
+          "pdf_image_object": "/I1",
+          "source_pixels": [
+            512,
+            342
+          ],
+          "display_pixels": [
+            512,
+            342
+          ]
+        },
+        {
+          "file": "ct-sample-f8-axial.webp",
+          "pdf_image_object": "/I2",
+          "source_pixels": [
+            447,
+            394
+          ],
+          "display_pixels": [
+            447,
+            394
+          ]
+        },
+        {
+          "file": "ct-sample-f16-axial.webp",
+          "pdf_image_object": "/I3",
+          "source_pixels": [
+            512,
+            441
+          ],
+          "display_pixels": [
+            512,
+            441
+          ]
+        },
+        {
+          "file": "ct-sample-f4-coronal.webp",
+          "pdf_image_object": "/I4",
+          "source_pixels": [
+            505,
+            256
+          ],
+          "display_pixels": [
+            505,
+            457
+          ]
+        },
+        {
+          "file": "ct-sample-f8-coronal.webp",
+          "pdf_image_object": "/I5",
+          "source_pixels": [
+            448,
+            216
+          ],
+          "display_pixels": [
+            448,
+            386
+          ]
+        },
+        {
+          "file": "ct-sample-f16-coronal.webp",
+          "pdf_image_object": "/I6",
+          "source_pixels": [
+            512,
+            253
+          ],
+          "display_pixels": [
+            512,
+            452
+          ]
+        },
+        {
+          "file": "radiograph-sample-f4.webp",
+          "pdf_image_object": "/I7",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-sample-f8.webp",
+          "pdf_image_object": "/I8",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "file": "radiograph-sample-f16.webp",
+          "pdf_image_object": "/I9",
+          "source_pixels": [
+            1024,
+            1024
+          ],
+          "display_pixels": [
+            1024,
+            1024
+          ]
+        }
+      ]
+    }
+  }
+}

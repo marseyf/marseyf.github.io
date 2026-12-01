@@ -1,0 +1,351 @@
+{
+  "use": "We applied our published operators to two public images for this interactive illustration. The metric responses beside these images are the cohort measurements reported in the study. Figure S7 supplies the separate published examples.",
+  "paper": "https://arxiv.org/abs/2611.38239",
+  "studySettings": {
+    "CT": "https://arxiv.org/html/2611.38239v1#S1.T2",
+    "radiography": "https://arxiv.org/html/2611.38239v1#S1.T3"
+  },
+  "implementation": "https://github.com/Cardio-AI/medical-latent-diffusion-evaluation/blob/a6a8814fa73b69bb7fe9a84fe20a50ef8656edf1/benchmark/transforms.py",
+  "settingsRegistry": {
+    "file": "condition_manifest.tsv",
+    "sha256": "73323bf498817e7fbaabc6ec08b01dc904a2ea2d3e3cd527c190100257d9bf5b"
+  },
+  "publishedFigure": "https://arxiv.org/html/2611.38239v1#S2.F7",
+  "sources": {
+    "xray": {
+      "collection": "NIH Clinical Center, ChestX-ray14",
+      "originalFile": "00000030_001.png",
+      "sourceSha256": "2c4f38a1dd01e18b49c56bc31e76417e064bc381e74193d5a6bc6b25e00d14d5",
+      "providerUrl": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+      "distribution": "https://www.kaggle.com/datasets/nih-chest-xrays/sample",
+      "citation": "Wang X, Peng Y, Lu L, Lu Z, Bagheri M, Summers R. ChestX-ray8. CVPR 2017.",
+      "citationUrl": "https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html",
+      "imageUse": "Public NIH Clinical Center image release.",
+      "nativePixels": [
+        1024,
+        1024
+      ],
+      "nativeIntensityRange": [
+        0,
+        255
+      ],
+      "normalization": "We took the first channel when applicable and scaled its per-image minimum and maximum linearly to 0 and 1 before the operators ran. We kept [0,1] as the display range for every rank."
+    },
+    "ct": {
+      "collection": "CT-ORG, version 1, volume 0",
+      "sourceFile": "volumes/volume-0.nii.gz",
+      "sourceSha256": "7cd876e2f6d050dcf6ae6b2fb9f4b3053a7aeeb145374db7db3755c3532e9522",
+      "sourceUrl": "https://huggingface.co/datasets/MedOtter/ct-org/blob/968fed156ec1a10e204792d8b0f7d25f011bd855/volumes/volume-0.nii.gz",
+      "datasetCitation": "Rister B, Shivakumar K, Nobashi T, Rubin DL. CT-ORG: A Dataset of CT Volumes With Multiple Organ Segmentations. The Cancer Imaging Archive, 2019.",
+      "datasetUrl": "https://doi.org/10.7937/tcia.2019.tt7f4v7o",
+      "collectionPaper": "https://doi.org/10.1038/s41597-020-00715-8",
+      "archiveCitation": "Clark K et al. The Cancer Imaging Archive (TCIA): Maintaining and Operating a Public Information Repository. Journal of Digital Imaging, 2013.",
+      "archivePaper": "https://doi.org/10.1007/s10278-013-9622-7",
+      "license": "Creative Commons Attribution 3.0 Unported, as specified by the TCIA collection",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "nativeShape": [
+        512,
+        512,
+        75
+      ],
+      "voxelSpacingMm": [
+        0.703125,
+        0.703125,
+        5.0
+      ],
+      "nativeAxes": [
+        "L",
+        "A",
+        "S"
+      ],
+      "axialIndexZeroBased": 72,
+      "nativeAxialAxis": 2,
+      "rawToHU": {
+        "slope": 0.06765850633382797,
+        "intercept": -806.9661865234375
+      },
+      "display": "We applied the NIfTI slope and intercept to recover physical HU and clamped the clean condition to [−1000,1000]. We displayed the full lower-chest axial slice in radiological convention with anterior at the top and the patient’s right on the left. The fixed display window is centered at 0 HU with width 2,000 HU."
+    }
+  },
+  "rendering": "Each operator ran at the source resolution before the display crop or resize. The same geometry and grayscale range are used at every rank of a given option. We rounded normalized display intensities to 8-bit grayscale and saved the 512 × 512 panels as lossless WebP. Bounds below are half-open [left, top, right, bottom] in source-image display coordinates.",
+  "conditions": [
+    {
+      "filePrefix": "xray-noise",
+      "filePattern": "xray-noise-{rank}.webp",
+      "source": "xray",
+      "registrySubtype": "gaussian_noise",
+      "displayCropXYXY": [
+        384,
+        256,
+        896,
+        768
+      ],
+      "description": "We added zero-mean Gaussian noise scaled to the specified fraction of the normalized range, with a fixed source-keyed random field across ranks. The displayed crop spans lung and mediastinum at native pixel scale.",
+      "ranks": [
+        {
+          "rank": 0,
+          "conditionId": "chestxray__local_degradation__gaussian_noise__s0_0p0",
+          "parameters": {
+            "std_normalised_range": 0.0
+          },
+          "displayedFile": "xray-noise-0.webp"
+        },
+        {
+          "rank": 1,
+          "conditionId": "chestxray__local_degradation__gaussian_noise__s1_0p01",
+          "parameters": {
+            "std_normalised_range": 0.01
+          },
+          "displayedFile": "xray-noise-1.webp"
+        },
+        {
+          "rank": 2,
+          "conditionId": "chestxray__local_degradation__gaussian_noise__s2_0p025",
+          "parameters": {
+            "std_normalised_range": 0.025
+          },
+          "displayedFile": "xray-noise-2.webp"
+        },
+        {
+          "rank": 3,
+          "conditionId": "chestxray__local_degradation__gaussian_noise__s3_0p05",
+          "parameters": {
+            "std_normalised_range": 0.05
+          },
+          "displayedFile": "xray-noise-3.webp"
+        },
+        {
+          "rank": 4,
+          "conditionId": "chestxray__local_degradation__gaussian_noise__s4_0p1",
+          "parameters": {
+            "std_normalised_range": 0.1
+          },
+          "displayedFile": "xray-noise-4.webp"
+        }
+      ],
+      "noiseSeed": {
+        "protocolSeed": 61001,
+        "sourceId": "00000030_001.png",
+        "parts": [
+          "chestxray",
+          "00000030_001.png",
+          "gaussian_noise",
+          61001
+        ],
+        "derivedSeed": 3862981671,
+        "generator": "NumPy default_rng (PCG64)"
+      }
+    },
+    {
+      "filePrefix": "xray-contrast",
+      "filePattern": "xray-contrast-{rank}.webp",
+      "source": "xray",
+      "registrySubtype": "contrast_lower",
+      "displayCropXYXY": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "description": "We multiplied the deviation from 0.5 by the specified factor and added 0.5 back. The entire radiograph was resized to 512 × 512 with Lanczos for display.",
+      "ranks": [
+        {
+          "rank": 0,
+          "conditionId": "chestxray__global_intensity__contrast_lower__s0_1p0",
+          "parameters": {
+            "centre": 0.5,
+            "factor": 1.0
+          },
+          "displayedFile": "xray-contrast-0.webp"
+        },
+        {
+          "rank": 1,
+          "conditionId": "chestxray__global_intensity__contrast_lower__s1_0p9",
+          "parameters": {
+            "centre": 0.5,
+            "factor": 0.9
+          },
+          "displayedFile": "xray-contrast-1.webp"
+        },
+        {
+          "rank": 2,
+          "conditionId": "chestxray__global_intensity__contrast_lower__s2_0p75",
+          "parameters": {
+            "centre": 0.5,
+            "factor": 0.75
+          },
+          "displayedFile": "xray-contrast-2.webp"
+        },
+        {
+          "rank": 3,
+          "conditionId": "chestxray__global_intensity__contrast_lower__s3_0p5",
+          "parameters": {
+            "centre": 0.5,
+            "factor": 0.5
+          },
+          "displayedFile": "xray-contrast-3.webp"
+        },
+        {
+          "rank": 4,
+          "conditionId": "chestxray__global_intensity__contrast_lower__s4_0p25",
+          "parameters": {
+            "centre": 0.5,
+            "factor": 0.25
+          },
+          "displayedFile": "xray-contrast-4.webp"
+        }
+      ]
+    },
+    {
+      "filePrefix": "xray-checkerboard",
+      "filePattern": "xray-checkerboard-{rank}.webp",
+      "source": "xray",
+      "registrySubtype": "checkerboard_patch",
+      "displayCropXYXY": [
+        256,
+        256,
+        768,
+        768
+      ],
+      "description": "We applied alternating negative and positive offsets to 16 × 16-pixel blocks within the central 256 × 256 native pixels. The displayed central 512 × 512 crop contains the complete affected patch.",
+      "ranks": [
+        {
+          "rank": 0,
+          "conditionId": "chestxray__local_degradation__checkerboard_patch__s0_0p0",
+          "parameters": {
+            "amplitude_normalised_range": 0.0,
+            "block_shape_yx": [
+              16,
+              16
+            ]
+          },
+          "displayedFile": "xray-checkerboard-0.webp"
+        },
+        {
+          "rank": 1,
+          "conditionId": "chestxray__local_degradation__checkerboard_patch__s1_0p025",
+          "parameters": {
+            "amplitude_normalised_range": 0.025,
+            "block_shape_yx": [
+              16,
+              16
+            ]
+          },
+          "displayedFile": "xray-checkerboard-1.webp"
+        },
+        {
+          "rank": 2,
+          "conditionId": "chestxray__local_degradation__checkerboard_patch__s2_0p05",
+          "parameters": {
+            "amplitude_normalised_range": 0.05,
+            "block_shape_yx": [
+              16,
+              16
+            ]
+          },
+          "displayedFile": "xray-checkerboard-2.webp"
+        },
+        {
+          "rank": 3,
+          "conditionId": "chestxray__local_degradation__checkerboard_patch__s3_0p1",
+          "parameters": {
+            "amplitude_normalised_range": 0.1,
+            "block_shape_yx": [
+              16,
+              16
+            ]
+          },
+          "displayedFile": "xray-checkerboard-3.webp"
+        },
+        {
+          "rank": 4,
+          "conditionId": "chestxray__local_degradation__checkerboard_patch__s4_0p2",
+          "parameters": {
+            "amplitude_normalised_range": 0.2,
+            "block_shape_yx": [
+              16,
+              16
+            ]
+          },
+          "displayedFile": "xray-checkerboard-4.webp"
+        }
+      ],
+      "affectedRegionXYXY": [
+        384,
+        384,
+        640,
+        640
+      ]
+    },
+    {
+      "filePrefix": "ct-window",
+      "filePattern": "ct-window-{rank}.webp",
+      "source": "ct",
+      "registrySubtype": "window_narrowing",
+      "displayCropXYXY": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "description": "We clipped the native HU values to the rank-specific lower and upper bounds and displayed the result on the same −1,000 to +1,000 HU scale at every rank.",
+      "ranks": [
+        {
+          "rank": 0,
+          "conditionId": "luna__global_intensity__window_narrowing__s0_m1000_1000",
+          "parameters": {
+            "clip_hu": [
+              -1000,
+              1000
+            ]
+          },
+          "displayedFile": "ct-window-0.webp"
+        },
+        {
+          "rank": 1,
+          "conditionId": "luna__global_intensity__window_narrowing__s1_m900_900",
+          "parameters": {
+            "clip_hu": [
+              -900,
+              900
+            ]
+          },
+          "displayedFile": "ct-window-1.webp"
+        },
+        {
+          "rank": 2,
+          "conditionId": "luna__global_intensity__window_narrowing__s2_m750_750",
+          "parameters": {
+            "clip_hu": [
+              -750,
+              750
+            ]
+          },
+          "displayedFile": "ct-window-2.webp"
+        },
+        {
+          "rank": 3,
+          "conditionId": "luna__global_intensity__window_narrowing__s3_m500_500",
+          "parameters": {
+            "clip_hu": [
+              -500,
+              500
+            ]
+          },
+          "displayedFile": "ct-window-3.webp"
+        },
+        {
+          "rank": 4,
+          "conditionId": "luna__global_intensity__window_narrowing__s4_m250_250",
+          "parameters": {
+            "clip_hu": [
+              -250,
+              250
+            ]
+          },
+          "displayedFile": "ct-window-4.webp"
+        }
+      ]
+    }
+  ]
+}

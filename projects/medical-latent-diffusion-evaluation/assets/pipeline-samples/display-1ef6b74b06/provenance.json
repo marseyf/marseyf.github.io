@@ -1,0 +1,9 @@
+{
+  "study": "The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion",
+  "paper": "https://arxiv.org/abs/2611.38239v1",
+  "source": "We exported one generated sample from each of the 51 baseline pipelines in Tables S6 and S7.",
+  "ct": "We display 24 equally spaced axial slices in stored volume order, with a window of −1,000 to 400 HU. Patient-space orientation was not recorded in the source arrays.",
+  "xray": "We display one generated frontal projection per pipeline. For three radiographs, we selected a different stored sample to avoid text-like marks near the border.",
+  "sample_selection": "The catalog records the stored sample index for each configuration. Individual examples were not selected using a per-image training-proximity test.",
+  "display_archive_sha256": "1ef6b74b06e93652e08e6d160839d42d01d20f877841c803fe8bd23a7123e5a7"
+}

@@ -1,0 +1,64 @@
+<div class="ae-gallery" id="ae-image-gallery" role="region" aria-labelledby="ae-gallery-title">
+  <div class="ae-gallery-head">
+    <div class="ae-gallery-intro">
+      <h2 id="ae-gallery-title">Reconstruction and synthesis</h2>
+      <p class="ae-finding"><span id="ae-finding">Across 27 CT pipelines, this 16× model ranked first by MedicalNet FID and 25th by reconstruction error.</span> <a id="ae-finding-source" href="https://arxiv.org/html/2611.38239v1#S3.T1">Table 1</a></p>
+    </div>
+    <div class="ae-settings" hidden>
+      <div class="ae-field" role="group" aria-labelledby="ae-modality-label">
+        <span id="ae-modality-label">Imaging modality</span>
+        <div class="ae-buttons"><button type="button" data-ae-modality="ct" aria-pressed="true">Lung CT</button><button type="button" data-ae-modality="radiograph" aria-pressed="false">Chest X-ray</button></div>
+      </div>
+      <div class="ae-field" role="group" aria-labelledby="ae-factor-label">
+        <span id="ae-factor-label">Spatial compression</span>
+        <div class="ae-buttons"><button type="button" data-ae-factor="4" aria-pressed="false">4×</button><button type="button" data-ae-factor="8" aria-pressed="false">8×</button><button type="button" data-ae-factor="16" aria-pressed="true">16×</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ae-panels">
+    <figure class="ae-panel" aria-labelledby="ae-paired-title">
+      <figcaption class="ae-panel-caption"><h3 id="ae-paired-title">Input and reconstruction</h3><span id="ae-pair-geometry">Held-out LUNA16 scan · central axial crop</span></figcaption>
+      <div class="ae-well ae-well-paired">
+        <div class="ae-pair-board" id="ae-pair-board">
+          <div class="ae-layer ae-input"><img id="ae-input-image" src="assets/examples/ct-input.webp" width="192" height="192" alt="Central axial lung CT crop from the held-out LUNA16 case in Figure S11."><span class="ae-image-label">Input</span></div>
+          <div class="ae-layer ae-reconstruction"><img id="ae-reconstruction-image" src="assets/examples/ct-reconstruction-f16.webp" width="192" height="192" alt="Autoencoder reconstruction of the same axial crop at 16× spatial compression."><span class="ae-image-label">Reconstruction</span></div>
+          <span class="ae-inset-box" aria-hidden="true" hidden></span>
+          <span class="ae-divider" aria-hidden="true" hidden><span>‹&nbsp;›</span></span>
+          <input type="range" id="ae-wipe" min="0" max="100" value="50" step="1" aria-label="Reveal the held-out input over its reconstruction" aria-valuetext="50% input and 50% reconstruction" aria-describedby="ae-wipe-help" hidden>
+        </div>
+      </div>
+      <div class="ae-panel-foot" id="ae-pair-foot" hidden>
+        <span id="ae-wipe-help">Drag the divider or use the arrow keys.</span>
+        <button type="button" id="ae-inset" aria-pressed="false" aria-controls="ae-pair-board" title="Magnify the outlined region from Figure S11">Figure inset</button>
+      </div>
+    </figure>
+
+    <figure class="ae-panel" aria-labelledby="ae-generated-title">
+      <figcaption class="ae-panel-caption"><h3 id="ae-generated-title">Independent synthesis</h3><span>Sample 0 · a separate draw for each model</span></figcaption>
+      <div class="ae-well"><img class="ae-generated-image" id="ae-generated-image" src="assets/examples/ct-sample-f16-axial.webp" width="512" height="441" alt="Central axial slice from the independent synthetic CT volume in Figure S12, generated with the 16× configuration."></div>
+      <div class="ae-panel-foot">
+        <span id="ae-plane-label">Central axial slice</span>
+        <div class="ae-plane-buttons" role="group" aria-label="Synthetic CT plane" hidden><button type="button" data-ae-plane="axial" aria-pressed="true">Axial</button><button type="button" data-ae-plane="coronal" aria-pressed="false">Coronal</button></div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="ae-gallery-notes">
+    <p><span id="ae-configuration">16× compression · 8,192 codebook entries · 8 dimensions per entry.</span> <span id="ae-display">CT window −1,000 to 400 HU.</span></p>
+    <p>From our supplementary figures. <a href="https://arxiv.org/html/2611.38239v1#S3.F11">Reconstructions (S11)</a> · <a href="https://arxiv.org/html/2611.38239v1#S3.F12">Generations (S12)</a></p>
+  </div>
+  <p class="visually-hidden" id="ae-gallery-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <noscript>
+    <details class="ae-static-radiography">
+      <summary>View the chest radiograph comparison at 16× compression</summary>
+      <div class="ae-static-images">
+        <figure><img src="assets/examples/radiograph-input.webp" loading="lazy" width="1024" height="1024" alt="Held-out frontal chest radiograph from NIH ChestX-ray14."><figcaption>Held-out input</figcaption></figure>
+        <figure><img src="assets/examples/radiograph-reconstruction-f16.webp" loading="lazy" width="1024" height="1024" alt="Reconstruction of the same held-out chest radiograph."><figcaption>Paired reconstruction</figcaption></figure>
+        <figure><img src="assets/examples/radiograph-sample-f16.webp" loading="lazy" width="1024" height="1024" alt="Independently generated frontal chest radiograph."><figcaption>Independent synthesis</figcaption></figure>
+      </div>
+      <p>The radiographic model used 16,384 codebook entries with 8 dimensions per entry. It ranked first by RadImageNet FID and 16th by reconstruction error across 24 pipelines. The linked figures also show the 4× and 8× configurations.</p>
+    </details>
+  </noscript>
+</div>

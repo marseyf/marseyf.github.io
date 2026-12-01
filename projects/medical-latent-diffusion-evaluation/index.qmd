@@ -1,0 +1,14 @@
+---
+title: "The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion"
+description: "Explore 51 medical image synthesis pipelines, compare paired CT and X-ray reconstructions, and see how evaluation metrics respond to controlled failures."
+page-layout: full
+body-classes: research-project-page paper-study-page ldm-evaluation-page
+navbar: false
+sidebar: false
+page-footer: false
+toc: false
+filters:
+  - ../../tools/remove-home-title.lua
+---
+
+{{< portfolio study-medical-latent-diffusion-evaluation >}}

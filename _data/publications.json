@@ -1,5 +1,35 @@
 [
   {
+    "id": "medical-latent-diffusion-evaluation",
+    "short_title": "Evaluating latent diffusion",
+    "title": "The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion",
+    "authors": [
+      "Marvin Seyfarth",
+      "Yannik Frisch",
+      "Sandy Engelhardt",
+      "Salman Ul Hassan Dar"
+    ],
+    "year": 2026,
+    "status": "arXiv preprint, version 1",
+    "topic": "Evaluation of medical image synthesis",
+    "summary": "How the choice of autoencoder and evaluation metric changes which generator looks best in lung CT and chest radiography.",
+    "citation": "Seyfarth M, Frisch Y, Engelhardt S, Dar SUH. The limits of reconstruction fidelity and evaluation in medical image synthesis with latent diffusion. arXiv:2611.38239v1. 27 November 2026.",
+    "abstract": "We introduced known failures into lung CT scans and chest radiographs to test which evaluation metrics detect them. Detection depended on the failure and the features we used to represent the images. We then trained a separate latent diffusion model for each of 27 CT and 24 radiographic autoencoders. In both modalities, reconstruction error and the primary generative metric favoured different configurations. Our results support evaluating each autoencoder together with its generator and reporting complementary measurements.",
+    "paper_url": "https://arxiv.org/abs/2611.38239",
+    "code_url": "https://github.com/Cardio-AI/medical-latent-diffusion-evaluation",
+    "project_url": "projects/medical-latent-diffusion-evaluation/",
+    "project_nav_title": "LDM evaluation",
+    "project_explore_label": "Compare the 51 pipelines",
+    "project_resources": [
+      {"title": "Read the paper with figures", "detail": "Full text and supplementary material", "url": "https://arxiv.org/html/2611.38239v1", "icon": "journal-text"},
+      {"title": "Read the PDF", "detail": "45 pages · version 1", "url": "https://arxiv.org/pdf/2611.38239", "icon": "file-earmark-pdf"}
+    ],
+    "featured": false,
+    "display_venue": "arXiv · November 2026",
+    "publication_type": "Preprint",
+    "online_date": "2026-11-27"
+  },
+  {
     "id": "cardiodit",
     "short_title": "CardioDiT",
     "title": "CardioDiT: Latent Diffusion Transformers for 4D Cardiac MRI Synthesis",

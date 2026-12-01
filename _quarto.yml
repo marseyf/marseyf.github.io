@@ -8,6 +8,7 @@ project:
     - assets/paper-study.css
     - assets/paper-study.js
     - projects/*/citation.bib
+    - projects/medical-latent-diffusion-evaluation/assets/**
     - projects/wad-div/assets/**
     - projects/latent-pollution/assets/**
     - projects/memorization-ldm/assets/**

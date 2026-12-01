@@ -1,0 +1,55 @@
+{
+  "source": "Figure S7, Seyfarth, Frisch, Engelhardt and Dar, arXiv:2611.38239v1 (2026).",
+  "figureUrl": "https://arxiv.org/html/2611.38239v1#S2.F7",
+  "sourceArchive": "https://arxiv.org/src/2611.38239v1",
+  "sourceFile": "perturbation_examples.pdf",
+  "sourceSha256": "31a1f04050f29bd740c07d328cef7cc6c0fa210daf289dfb5bafbb256a1d7636",
+  "adaptation": "The 16 published image panels were cropped from a 288 dpi rendering of the figure and encoded in lossless WebP. Windowing, spatial aspect and the published inset annotations are preserved.",
+  "displayedSeverityRanks": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "rows": [
+    {
+      "filePrefix": "ct-intensity",
+      "settings": [
+        "0 HU",
+        "+25 HU",
+        "+50 HU",
+        "+200 HU"
+      ]
+    },
+    {
+      "filePrefix": "ct-repetition",
+      "settings": [
+        "0%",
+        "5%",
+        "10%",
+        "40%"
+      ]
+    },
+    {
+      "filePrefix": "xray-blur",
+      "settings": [
+        "0 mm",
+        "0.5 mm",
+        "1 mm",
+        "4 mm"
+      ]
+    },
+    {
+      "filePrefix": "xray-deformation",
+      "settings": [
+        "0 pixels",
+        "4 pixels",
+        "8 pixels",
+        "32 pixels"
+      ]
+    }
+  ],
+  "ctSource": "https://doi.org/10.5281/zenodo.2595812",
+  "radiographSource": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "radiographCitation": "https://openaccess.thecvf.com/content_cvpr_2017/html/Wang_ChestX-ray8_Hospital-Scale_Chest_CVPR_2017_paper.html"
+}
